@@ -50,9 +50,8 @@ The 0.3.0 API naming changes are described in the [MP argument migration guide](
 
 ## 0.5.1 (for Server 0.10.x)
 
-Client 0.5.1 adds to 0.5.0 without breaking it: an application written for
-0.5.0 compiles and behaves the same, except in the four differences listed
-below. It works with Server 0.10.0, 0.10.1, 0.10.2, and 0.11.0; it uses what
+Client 0.5.1 adds to 0.5.0 without breaking it: applications written for
+Client 0.5.0 still compile with Client 0.5.1. It works with Server 0.10.0, 0.10.1, 0.10.2, and 0.11.0; it uses what
 Server 0.10.1 adds and works with Server 0.10.0 unchanged, where an unset
 startup budget stays at two minutes and each added value below reports that the
 server sent nothing:
