@@ -11,21 +11,26 @@ Independent exact-target clients for the [Briosa SpatialAnalyzer bridge](https:/
 
 Choose the package for your exact SA installation. Clients 0.5.0 and 0.5.1 work
 with Briosa Server 0.10.0, 0.10.1, 0.10.2, and 0.11.0 for the same exact
-SpatialAnalyzer release and do not work with Server 0.9.x or earlier (clients
-0.4.x and earlier do not work with Server 0.10.0 or later and stay on Server
-0.9.x). Server 0.11.0 leaves the server, the worker, and the public protocol
-unchanged from Server 0.10.2; it adds a read-only command-line tool and local
+SpatialAnalyzer release and do not work with Server 0.9.x or earlier. Clients
+0.4.x and earlier do not work with Server 0.10.0 or later; use Client 0.4.0
+with Server 0.9.x.
+
+Server 0.11.0 leaves the server, the worker, and the public protocol unchanged
+from Server 0.10.2. It adds a read-only command-line tool and local
 Model Context Protocol (MCP) server, `Briosa.Cli.exe`, to the SpatialAnalyzer
 2026.1.0529.7 Windows package only, so no client release accompanies it and no
 client package changed. The Server 0.11.0 release run tested the published
 clients against the new server; see the
 [Server 0.11.0 release notes](https://github.com/spatialanalyzer/briosa/releases/tag/v0.11.0).
-A server patch release changes the third number and keeps working with clients
-that supported the preceding release on that server line. A server minor release
+
+Starting with Server 0.10.1, a server patch release changes the third number and
+keeps working with clients that supported the preceding release on that server
+line. A server minor release
 changes the second number. It can add features while keeping the same clients,
 as Server 0.11.0 does, or it can require a client upgrade. Each release's notes
 state which client versions work with it; see the
 [server version convention and compatibility table](https://github.com/spatialanalyzer/briosa/blob/main/docs/versioning.md).
+
 Each product pins its own generation artifact, retains Server 0.9.2 as a tested
 rejection baseline, and tests the released Server 0.10.0 as a baseline that must
 keep working unchanged. Client package versions are independent of the Briosa
@@ -48,8 +53,9 @@ The 0.3.0 API naming changes are described in the [MP argument migration guide](
 Client 0.5.1 adds to 0.5.0 without breaking it: an application written for
 0.5.0 compiles and behaves the same, except in the four differences listed
 below. It works with Server 0.10.0, 0.10.1, 0.10.2, and 0.11.0; it uses what
-Server 0.10.1 adds and works with Server 0.10.0 unchanged, where each addition
-below reports that the server sent nothing:
+Server 0.10.1 adds and works with Server 0.10.0 unchanged, where an unset
+startup budget stays at two minutes and each added value below reports that the
+server sent nothing:
 
 - with Server 0.10.1 and later, a startup whose
   `BriosaStartOptions.StartupTimeout` is left unset sizes its budget from the
@@ -82,8 +88,9 @@ below reports that the server sent nothing:
   which shows a 1 MiB result received whole, and conformance runs keep the
   server logs of a failed scenario as a CI artifact.
 
-With any compatible server, it differs from 0.5.0 in exactly four ways: three
-failure cases, each a fix, and what serializers see:
+Apart from those additions, it differs from 0.5.0 in four ways that apply with
+every compatible server: three failure cases, each a fix, and what serializers
+see:
 
 - a start that fails before the client owns the server it launched stops that
   server itself, whether it ended through its budget, another failure, or

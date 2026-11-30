@@ -189,7 +189,7 @@ needs updating. Code that enumerates public members also sees
 `Briosa.Client.Transport.GetServerInfoResponse`, `OperationCapability` and
 `OperationError`.
 
-See the [Briosa documentation](https://spatialanalyzer.github.io/briosa-docs/api/dotnet/)
+See the [Briosa documentation](https://briosa.dev/api/dotnet)
 for the client API overview. The target-specific source and locked protocol define
 this package's exact API.
 
@@ -290,17 +290,21 @@ SpatialAnalyzer 2026.1.0529.7 Windows package only, so no client release
 accompanies it and no client package changed. The Server 0.11.0 release run
 tested the published clients against the new server; see the
 [Server 0.11.0 release notes](https://github.com/spatialanalyzer/briosa/releases/tag/v0.11.0).
+
 On a fresh start, automatic selection chooses Server 0.11.0 when it is the
-newest eligible installation for this target; an explicit version or path takes
-precedence, and an application that pins a server version or path keeps that
-server until the pin is updated. Before launch, discovery checks that the
+newest eligible installation for this target. An explicit version or executable
+path takes precedence: a version pin keeps the requested version, and a path pin
+keeps using the installation at that path, whichever version it holds. Before
+launch, discovery checks that the
 installation matches the exact SA target and declares support for this client:
 Server 0.9.x and earlier releases (including Server 0.9.2) and installations
 with missing compatibility information (including Server 0.6.1) are rejected
 before launch, and clients 0.4.x and earlier do not work with Server 0.10.0 or
-later. Use client 0.4.0 with Server 0.9.x releases. A server patch release
-changes the third number and keeps working with clients that supported the
-preceding release on that server line. A server minor release changes the second
+later. Use client 0.4.0 with Server 0.9.x releases.
+
+Starting with Server 0.10.1, a server patch release changes the third number and
+keeps working with clients that supported the preceding release on that server
+line. A server minor release changes the second
 number. It can add features while keeping the same clients, as Server 0.11.0
 does, or it can require a client upgrade. Each release's notes state which
 client versions work with it; see the
