@@ -21,9 +21,10 @@ Clients 0.5.0 and 0.5.1 work with Server 0.10.0, 0.10.1, 0.10.2, and 0.11.0.
 Before launch, the client checks that the installation matches the exact SA
 target and declares support for this client. On a fresh start, automatic
 selection chooses Server 0.11.0 when it is the newest eligible installation for
-its target. An explicit version or executable path takes precedence: a version
-pin keeps the requested version, and a path pin keeps using the installation at
-that path, whichever version it holds. The client rejects Server 0.9.x and earlier (with
+its target. An explicit version or executable path takes precedence.
+A version pin requires an exact version match. A path pin considers only
+the installation at that path. Both must satisfy the selection criteria.
+The client rejects Server 0.9.x and earlier (with
 `server-installation-incompatible` during discovery). Clients 0.4.x and earlier
 do not work with Server 0.10.0 or later; keep client 0.4.0 for applications that
 must run against Server 0.9.x.

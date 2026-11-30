@@ -290,8 +290,10 @@ tested the published clients against the new server; see the
 
 On a fresh start, automatic selection chooses Server 0.11.0 when it is the
 newest eligible installation for this target. An explicit version or executable
-path takes precedence: a version pin keeps the requested version, and a path pin
-keeps using the installation at that path, whichever version it holds. Before
+path takes precedence.
+A version pin requires an exact version match. A path pin considers only
+the installation at that path. Both must satisfy the selection criteria.
+Before
 launch, discovery checks that the
 installation matches the exact SA target and declares support for this client:
 Server 0.9.x and earlier releases (including Server 0.9.2) and installations
