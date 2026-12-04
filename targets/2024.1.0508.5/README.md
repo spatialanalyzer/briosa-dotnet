@@ -284,14 +284,16 @@ and 0.12.0 for this exact SpatialAnalyzer release. Client 0.5.0 was tested with
 Server 0.10.0. Client 0.5.1 is tested with the released Server 0.10.0 and with
 Server 0.10.1 built from the source it pins, and it keeps working with Server
 0.10.0 unchanged. No client release accompanies Server 0.11.0 or Server 0.12.0,
-and no client package changed. Starting with Server 0.12.0 (published
-2026-12-04), the server reads the connected SpatialAnalyzer version by itself on
-both targets, so nothing has to be saved in Control Center **Connection setup**
-first. A saved value remains a fallback for version text the server does not
-recognize, while Server 0.10.x and 0.11.x still need the saved value. If the
-connected SpatialAnalyzer is a different release from the server's target,
-Server 0.12.0 refuses to connect. The Server 0.12.0 release run tested the
-published clients against the new server; see the
+and no client package changed. On both targets, Server 0.12.0 (published
+2026-12-04) reads the connected SpatialAnalyzer version after establishing that
+the activated SDK matches the target. If the reading matches, you can leave the
+connected SpatialAnalyzer fields in Control Center **Connection setup** empty.
+If the server reads a different release, it refuses Connect even when a matching
+value was saved. If it cannot recognize the version text, it requires an
+independently verified matching version and an evidence reference. Server 0.10.x
+and 0.11.x require that connected-version evidence before reporting ready. The
+Server 0.12.0 release run tested the published clients against the new server;
+see the
 [Server 0.12.0 release notes](https://github.com/spatialanalyzer/briosa/releases/tag/v0.12.0).
 
 On a fresh start, automatic selection chooses Server 0.12.0 when it is the
