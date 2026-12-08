@@ -10,30 +10,44 @@ Independent exact-target clients for the [Briosa SpatialAnalyzer bridge](https:/
 | 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.5.1 |
 
 Choose the package for your exact SA installation. Clients 0.5.0 and 0.5.1 work
-with Briosa Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, and 0.12.0 for the same
-exact SpatialAnalyzer release and do not work with Server 0.9.x or earlier.
+with Briosa Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, and 0.13.0 for the
+same exact SpatialAnalyzer release and do not work with Server 0.9.x or earlier.
 Clients 0.4.x and earlier do not work with Server 0.10.0 or later; published
-Client 0.4.0 rejects Server 0.12.0 before launch. Use Client 0.4.0 with Server
+Client 0.4.0 rejects Server 0.13.0 before launch. Use Client 0.4.0 with Server
 0.9.x.
 
-No client release accompanies Server 0.11.0 or Server 0.12.0, and no client
-package changed. On both targets, Server 0.12.0 (published 2026-12-04) reads the
-connected SpatialAnalyzer version after establishing that the activated SDK
-matches the target. If the reading matches, you can leave the connected
-SpatialAnalyzer fields in Control Center **Connection setup** empty. If the
-server reads a different release, it refuses Connect even when a matching value
-was saved. If it cannot recognize the version text, it requires an independently
-verified matching version and an evidence reference. Server 0.10.x and 0.11.x
-require that connected-version evidence before reporting ready. The Server
-0.12.0 release run tested the published clients against the new server; see the
-[Server 0.12.0 release notes](https://github.com/spatialanalyzer/briosa/releases/tag/v0.12.0).
+No client release accompanies Server 0.11.0, Server 0.12.0, or Server 0.13.0,
+and no client package changed. Server 0.13.0 (published 2026-12-08) leaves the
+public protocol unchanged from Server 0.12.0. Server 0.13.0 adds
+`Briosa.Cli.exe` to the SpatialAnalyzer 2024.1.0508.5 Windows package. Tests of
+the 2024 CLI used both a fake server and the packaged Briosa Server with a fake
+worker and a simulated SpatialAnalyzer application. Licensed CLI testing on that
+target is still pending. On both targets, Server 0.13.0 builds its
+protocol descriptors at start-up; this took about one second longer in an
+unsigned SA 2026.1.0529.7 before-and-after measurement on one machine (with
+signed-package start-up medians of about two seconds recorded for each target
+separately in the release notes), well within the clients' default start-up
+limit of 120 s. The Server 0.13.0 release run tested the published clients
+against the new server with a fake worker; see the
+[Server 0.13.0 release notes](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0).
+
+Starting with Server 0.12.0 (published 2026-12-04), on both targets the server
+reads the connected SpatialAnalyzer version after establishing that the
+activated SDK matches the target. If the reading matches, you can leave the
+connected SpatialAnalyzer fields in Control Center **Connection setup** empty.
+If the server reads a different release, it refuses Connect even when a
+matching value was saved. If it cannot recognize the version text, it requires
+an independently verified matching version and an evidence reference. Server
+0.10.x and 0.11.x require that connected-version evidence before reporting
+ready.
 
 Starting with Server 0.10.1, a server patch release changes the third number and
 keeps working with clients that supported the preceding release on that server
 line. A server minor release
 changes the second number. It can add features while keeping the same clients,
-as Server 0.11.0 and Server 0.12.0 do, or it can require a client upgrade. Each
-release's notes state which client versions work with it; see the
+as Server 0.11.0, Server 0.12.0, and Server 0.13.0 do, or it can require a
+client upgrade. Each release's notes state which client versions work with it;
+see the
 [server version convention and compatibility table](https://github.com/spatialanalyzer/briosa/blob/main/docs/versioning.md).
 
 Each product pins its own generation artifact, retains Server 0.9.2 as a tested
@@ -56,7 +70,7 @@ The 0.3.0 API naming changes are described in the [MP argument migration guide](
 ## 0.5.1 (for Server 0.10.x)
 
 Client 0.5.1 adds to 0.5.0 without breaking it: applications written for
-Client 0.5.0 still compile with Client 0.5.1. It works with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, and 0.12.0; it uses what
+Client 0.5.0 still compile with Client 0.5.1. It works with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, and 0.13.0; it uses what
 Server 0.10.1 adds and works with Server 0.10.0 unchanged, where an unset
 startup budget stays at two minutes and each added value below reports that the
 server sent nothing:
@@ -83,8 +97,8 @@ server sent nothing:
   capabilities carry the same detail, and every capability lists its reviewed
   request options (`RequestOptions`, `null` when the server does not describe
   them). None of it changes a failure's kind or a capability's admission;
-- the client accepts Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, and 0.12.0
-  (choosing Server 0.12.0 on a fresh start with automatic selection when it is
+- the client accepts Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, and 0.13.0
+  (choosing Server 0.13.0 on a fresh start with automatic selection when it is
   the newest eligible installation for its target; an explicit version or path
   takes precedence), and still checks that the running server matches the
   installation it selected;
@@ -133,7 +147,7 @@ The product guides describe each addition:
 
 ## 0.5.0 (for Server 0.10.x)
 
-Clients 0.5.0 and 0.5.1 work with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, and 0.12.0.
+Clients 0.5.0 and 0.5.1 work with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, and 0.13.0.
 Before launch, the client checks that the installation matches the exact SA
 target and declares support for this client. It rejects Server 0.9.x and
 earlier. Client 0.5.0 breaks source compatibility on purpose in both products;
