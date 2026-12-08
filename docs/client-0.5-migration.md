@@ -1,7 +1,7 @@
 # Client 0.5.0 migration
 
 Clients 0.5.0 and 0.5.1 work with Briosa Server 0.10.0, 0.10.1, 0.10.2, 0.11.0,
-and 0.12.0 for the same exact SpatialAnalyzer release. Both exact-target products,
+0.12.0, and 0.13.0 for the same exact SpatialAnalyzer release. Both exact-target products,
 `Briosa.2024.1.0508.5` and `Briosa.2026.1.0529.7`, change the same way. Several
 changes break source compatibility on purpose; the compiler finds most of them.
 
@@ -17,26 +17,26 @@ migrations.
 
 ## Server selection
 
-Clients 0.5.0 and 0.5.1 work with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, and
-0.12.0.
+Clients 0.5.0 and 0.5.1 work with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0,
+and 0.13.0.
 Before launch, the client checks that the installation matches the exact SA
 target and declares support for this client. On a fresh start, automatic
-selection chooses Server 0.12.0 when it is the newest eligible installation for
+selection chooses Server 0.13.0 when it is the newest eligible installation for
 its target. An explicit version or executable path takes precedence.
 A version pin requires an exact version match. A path pin considers only
 the installation at that path. Both must satisfy the selection criteria.
 The client rejects Server 0.9.x and earlier (with
 `server-installation-incompatible` during discovery). Clients 0.4.x and earlier
 do not work with Server 0.10.0 or later; published Client 0.4.0 rejects Server
-0.12.0 before launch, so keep Client 0.4.0 for applications that must run
+0.13.0 before launch, so keep Client 0.4.0 for applications that must run
 against Server 0.9.x.
 
 Starting with Server 0.10.1, a server patch release changes the third number and
 keeps working with clients that supported the preceding release on that server
 line. A server minor release changes the second number. It can add
-features while keeping the same clients, as Server 0.11.0 and Server 0.12.0 do,
-or it can require a client upgrade. Each release's notes state which client
-versions work with it; see the
+features while keeping the same clients, as Server 0.11.0, Server 0.12.0, and
+Server 0.13.0 do, or it can require a client upgrade. Each release's notes state
+which client versions work with it; see the
 [server version convention and compatibility table](https://github.com/spatialanalyzer/briosa/blob/main/docs/versioning.md).
 The two clients and servers install side by side.
 
