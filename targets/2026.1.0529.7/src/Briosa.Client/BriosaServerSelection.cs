@@ -3,7 +3,7 @@ namespace Briosa;
 /// <summary>Constrains server discovery for one application startup.</summary>
 public sealed record BriosaServerSelection
 {
-    /// <summary>Gets an absolute explicit server executable; invalid choices never fall back.</summary>
+    /// <summary>Gets an absolute server executable, always in portable scope. Use InstallationId to retain store scope.</summary>
     public string? ExecutablePath { get; init; }
     /// <summary>Gets an explicit installation ID, mutually exclusive with ExecutablePath.</summary>
     public string? InstallationId { get; init; }
@@ -94,6 +94,11 @@ public static class BriosaInstallations
     public static BriosaInstallation Resolve(BriosaServerSelection? selection = null)
     {
         var report = Discover(selection);
-        return report.Selected ?? throw new BriosaStartupException(report.DiagnosticCode ?? "server-distribution-not-found");
+        if (report.Selected is { } selected) return selected;
+        var portableExcluded = report.DiagnosticCode == "server-installation-incompatible" &&
+            selection is not null && !selection.AllowedScopes.Contains("portable") &&
+            report.Installations is [{ Scope: "portable" }];
+        throw new BriosaStartupException(report.DiagnosticCode ?? "server-distribution-not-found",
+            portablePinExcluded: portableExcluded);
     }
 }

@@ -202,8 +202,7 @@ empty value fills one in. Where you want the identity transform, pass
 [Client 0.5.0 migration guide](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/docs/client-0.5-migration.md) lists every
 input that became required in 0.5.0.
 
-Leaving an optional list argument out sends an empty list. The server rejects
-these lists when they are empty or absent, so they are required:
+The server requires a nonempty list for each argument in this table.
 
 | Method | Required lists |
 | --- | --- |
@@ -212,19 +211,32 @@ these lists when they are empty or absent, so they are required:
 | `AutoFilterPointsGroupsCloudsToSurfaceFacesAsync` | `points`, `groups`, and `clouds` |
 | `CreatePointsToObjectsMapAsync` | `points` and `groups` |
 | `SetPointsToPointsRelationshipAssociatedDataAsync` | `nominalPoints` and `actualPoints` |
-| `SetRelationshipAssociatedDataAsync` | `individualPoints`, `pointGroups`, `pointClouds`, and `objects` |
 
 An empty required list is still sent, and the server rejects it with a
 `BriosaOperationException` whose `Kind` is `Validation` and whose
-`ExecutionDisposition` is `NotStarted`, so nothing runs in SpatialAnalyzer. A
-`null` list is never sent as an empty one: the client either throws
-`ArgumentNullException` before any call or leaves the list out, which the server
-rejects in the same way.
+`ExecutionDisposition` is `NotStarted`, so nothing runs in SpatialAnalyzer.
+Passing `null` for a required list either raises `ArgumentNullException`
+locally or leaves the list out for the server to reject.
 
 `LocateInstrumentsUsmnAsync` keeps both of its optional inputs. An omitted or
 empty `excludedGroups` list is sent empty, and the server then runs USMN without
 that setting. An omitted `nominalsGroup` is left out, and an empty name is sent
 blank, which SpatialAnalyzer documents as no nominals group.
+
+### Relationship lists in the next patch
+
+These omissions require the updated client and the server changes planned
+for Server 0.13.1. Server 0.13.0 still requires all the lists described here.
+
+To update only the point groups on a relationship, call
+`await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);`.
+Supply at least one of `individualPoints`, `pointGroups`, `pointClouds`
+and `objects`. Omit a list or pass `null` to leave it out of the request.
+An empty sequence is sent and rejected even when `ignoreEmptyArguments`
+is `true` (the default). Existing positional calls keep their argument order.
+
+See the [shared client behavior](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#reviewed-fixed-defaults)
+for the rules on required inputs.
 
 ### Partial success
 
@@ -264,6 +276,10 @@ For these four methods, code 4 throws `BriosaOperationException` whose `Kind` is
   ([spatialanalyzer/briosa#351](https://github.com/spatialanalyzer/briosa/issues/351)):
   the SA 2024 documentation doesn't list code 4 for them, and a false success
   that discards the open job would be worse than a false failure.
+
+If `onMpCompletion` throws, its exception reaches the caller unchanged, even
+when it is a gRPC exception. The MP command has already completed on
+SpatialAnalyzer. The client never retries it and returns no operation result.
 
 The observer comes just before the `CancellationToken`, so pass the token by
 name when you leave the observer out. See the
@@ -349,6 +365,20 @@ Prereleases require explicit opt-in. Conflicting manifests for the same release
 precedence produce an ambiguity error; identical copies prefer machine, user,
 then portable scope and a stable path order. Elevated automatic discovery admits
 only protected machine installations.
+
+An `ExecutablePath` pin always has `portable` scope, even if the executable
+belongs to a user or machine installation. Include `portable` in `AllowedScopes`
+or pin the store installation by `InstallationId` to keep its registered scope.
+
+Elevated automatic discovery reports `server-installation-unprotected` for
+each machine installation excluded by the protection check. If that check
+alone excluded every candidate, startup reports the same code. A damaged
+installation counts as `server-installation-invalid`. An empty store yields
+`server-distribution-not-found`.
+
+When the SDK reports `ApplicationNotFound` or `ApplicationAmbiguous`,
+`BriosaSpatialAnalyzerException.State` describes the reported condition
+(`NotRunning` or `Ambiguous`) with no owner or application generation.
 
 The optional selection settings include an executable path or installation ID,
 an exact version, minimum version (inclusive), maximum version (exclusive),

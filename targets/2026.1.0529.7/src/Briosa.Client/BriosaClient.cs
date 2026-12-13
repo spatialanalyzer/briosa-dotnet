@@ -249,7 +249,7 @@ public sealed partial class BriosaClient : IAsyncDisposable
                 }
                 catch (RpcException exception)
                 {
-                    throw ProtocolMapping.MapRpcException(exception, token, current);
+                    throw ProtocolMapping.MapRpcException(exception, token);
                 }
             },
             cancellationToken);
@@ -270,10 +270,7 @@ public sealed partial class BriosaClient : IAsyncDisposable
                 }
                 catch (RpcException exception)
                 {
-                    throw ProtocolMapping.MapRpcException(
-                        exception,
-                        token,
-                        session.ApplicationState);
+                    throw ProtocolMapping.MapRpcException(exception, token);
                 }
             },
             cancellationToken);
@@ -294,10 +291,7 @@ public sealed partial class BriosaClient : IAsyncDisposable
                 }
                 catch (RpcException exception)
                 {
-                    throw ProtocolMapping.MapRpcException(
-                        exception,
-                        token,
-                        session.ApplicationState);
+                    throw ProtocolMapping.MapRpcException(exception, token);
                 }
             },
             cancellationToken);
@@ -358,22 +352,24 @@ public sealed partial class BriosaClient : IAsyncDisposable
 
         try
         {
-            var response = await session.Transport.GetWorkingDirectoryAsync(
-                    _options.CommandTimeout,
-                    cancellationToken)
-                .ConfigureAwait(false);
+            Client.Transport.GetWorkingDirectoryResult response;
+            try
+            {
+                response = await session.Transport.GetWorkingDirectoryAsync(
+                        _options.CommandTimeout,
+                        cancellationToken)
+                    .ConfigureAwait(false);
+            }
+            catch (RpcException exception)
+            {
+                throw ProtocolMapping.MapRpcException(exception, cancellationToken);
+            }
+
             var completion = ProtocolMapping.MapMpCompletion(response);
             onMpCompletion?.Invoke(completion);
             return response.HasDirectory
                 ? response.Directory
                 : throw new BriosaProtocolException("working-directory-missing");
-        }
-        catch (RpcException exception)
-        {
-            throw ProtocolMapping.MapRpcException(
-                exception,
-                cancellationToken,
-                session.ApplicationState);
         }
         finally
         {
@@ -579,10 +575,7 @@ public sealed partial class BriosaClient : IAsyncDisposable
         }
         catch (RpcException exception) when (session is not null)
         {
-            throw ProtocolMapping.MapRpcException(
-                exception,
-                budget!.Token,
-                session.ApplicationState);
+            throw ProtocolMapping.MapRpcException(exception, budget!.Token);
         }
         catch (OperationCanceledException exception) when (budget is { Source.IsCancellationRequested: true })
         {
@@ -798,10 +791,7 @@ public sealed partial class BriosaClient : IAsyncDisposable
                 }
                 catch (RpcException exception)
                 {
-                    throw ProtocolMapping.MapRpcException(
-                        exception,
-                        token,
-                        session.ApplicationState);
+                    throw ProtocolMapping.MapRpcException(exception, token);
                 }
             },
             cancellationToken);
@@ -827,10 +817,7 @@ public sealed partial class BriosaClient : IAsyncDisposable
                 }
                 catch (RpcException exception)
                 {
-                    throw ProtocolMapping.MapRpcException(
-                        exception,
-                        token,
-                        session.ApplicationState);
+                    throw ProtocolMapping.MapRpcException(exception, token);
                 }
             },
             cancellationToken);

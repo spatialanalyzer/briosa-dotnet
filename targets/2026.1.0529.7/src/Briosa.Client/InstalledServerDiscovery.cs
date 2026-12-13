@@ -20,9 +20,6 @@ internal static class InstalledServerDiscovery
         options.Validate();
         if (!OperatingSystem.IsWindows())
             return new([], [], null, "server-platform-unsupported");
-        var candidates = new List<BriosaInstallation>();
-        var diagnostics = new List<BriosaDiscoveryDiagnostic>();
-        var elevated = IsElevated();
         var explicitPath = options.ExecutablePath;
         if (explicitPath is null && options.InstallationId is null && options.UseLegacyEnvironmentOverride)
             explicitPath = Environment.GetEnvironmentVariable("BRIOSA_SERVER_PATH");
@@ -30,8 +27,7 @@ internal static class InstalledServerDiscovery
         {
             try
             {
-                candidates.Add(ReadExecutable(explicitPath, "portable"));
-                return Report(candidates, diagnostics, options with { ExecutablePath = explicitPath });
+                return Report([ReadExecutable(explicitPath, "portable")], [], options with { ExecutablePath = explicitPath });
             }
             catch (Exception exception) when (ReadFailure(exception) || exception is BriosaException)
             {
@@ -39,11 +35,24 @@ internal static class InstalledServerDiscovery
             }
         }
 
-        foreach (var (directory, scope, hint) in Registered(diagnostics, elevated))
+        var elevated = IsElevated();
+        var diagnostics = new List<BriosaDiscoveryDiagnostic>();
+        return DiscoverStores(options, elevated,
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+            Registered(diagnostics, elevated), diagnostics, ProtectedInstallation);
+    }
+
+    internal static BriosaDiscoveryReport DiscoverStores(
+        BriosaServerSelection options, bool elevated, string user, string machine,
+        IReadOnlyList<(string Directory, string Scope, string Json)> registrations,
+        List<BriosaDiscoveryDiagnostic> diagnostics, Func<string, bool> protectedInstallation)
+    {
+        var candidates = new List<BriosaInstallation>();
+        var excluded = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var (directory, scope, hint) in registrations)
             Add(Path.Combine(directory, "payload", "Briosa.Server.exe"), scope, hint);
 
-        var user = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        var machine = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
         foreach (var (store, scope) in new[]
         {
             (Path.Combine(user, "Briosa", "Packages"), "user"),
@@ -98,14 +107,42 @@ internal static class InstalledServerDiscovery
                         Text(value, "packageId") != ArtifactName(candidate.Version, candidate.SpatialAnalyzerTarget, candidate.RuntimeIdentifier))
                         throw new IOException("Invalid installation registration.");
                 }
-                if (elevated && OperatingSystem.IsWindows() && !ProtectedInstallation(candidate.ExecutablePath)) return;
+                if (elevated && !protectedInstallation(candidate.ExecutablePath))
+                {
+                    if (excluded.Add(ServerSelectionPolicy.PathKey(candidate.ExecutablePath)))
+                        diagnostics.Add(new(candidate.ExecutablePath, "server-installation-unprotected"));
+                    return;
+                }
                 if (!candidates.Any(c => ServerSelectionPolicy.PathKey(c.ExecutablePath) == ServerSelectionPolicy.PathKey(candidate.ExecutablePath)))
                     candidates.Add(candidate);
             }
             catch (Exception exception) when (ReadFailure(exception) || exception is BriosaException)
             {
+                // The same store can contain the installer. Ignore it only with positive
+                // receipt evidence so a missing server executable still reports damage.
+                if (hint is null && exception is FileNotFoundException && !File.Exists(path) &&
+                    IsInstallerProduct(Path.GetDirectoryName(Path.GetDirectoryName(path))!)) return;
                 diagnostics.Add(new(path, "server-installation-invalid"));
             }
+        }
+    }
+
+    private static bool IsInstallerProduct(string directory)
+    {
+        try
+        {
+            using var document = Parse(ReadBounded(Path.Combine(directory, "receipt.json"), 8 * 1024 * 1024));
+            var receipt = document.RootElement;
+            var package = Property(receipt, "package");
+            var files = Property(receipt, "files");
+            return UInt(receipt, "schemaVersion") == 1 && Text(package, "component") == "installer" &&
+                string.Equals(Text(package, "id"), Path.GetFileName(directory), StringComparison.OrdinalIgnoreCase) &&
+                files.ValueKind == JsonValueKind.Object && files.EnumerateObject().Any(file =>
+                    string.Equals(file.Name, "Briosa.Installer.exe", StringComparison.OrdinalIgnoreCase));
+        }
+        catch (Exception exception) when (ReadFailure(exception) || exception is InvalidOperationException)
+        {
+            return false;
         }
     }
 
@@ -119,7 +156,9 @@ internal static class InstalledServerDiscovery
             if (rejected is not null) diagnostics.Add(new(candidate.ExecutablePath, rejected));
         }
         if (selected is null && candidates.Count == 0 && diagnostics.Count > 0)
-            code = "server-installation-invalid";
+            code = diagnostics.All(d => d.Code == "server-installation-unprotected")
+                ? "server-installation-unprotected"
+                : "server-installation-invalid";
         return new(candidates.AsReadOnly(), diagnostics.AsReadOnly(), selected, code);
     }
 

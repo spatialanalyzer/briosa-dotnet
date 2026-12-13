@@ -213,6 +213,10 @@ that pairing on every success, observed or not, before the observer runs and
 before it maps the outputs. The observer belongs to that one call, so concurrent
 calls stay distinguishable.
 
+If `onMpCompletion` throws, its exception reaches the caller unchanged, even
+when it is a gRPC exception. The MP command has already completed on
+SpatialAnalyzer. The client never retries it and returns no operation result.
+
 ~~~csharp
 MpCompletion? completion = null;
 await briosa.SetPointNotesAsync(
@@ -344,6 +348,22 @@ remain deferred.
 means that the client adds no deadline. A caller that needs a one-off time limit
 uses `CancellationTokenSource`; startup has separate timeout and cancellation
 settings.
+
+### Server selection and application state
+
+An `ExecutablePath` pin always has `portable` scope, even if the executable
+belongs to a user or machine installation. Include `portable` in `AllowedScopes`
+or pin the store installation by `InstallationId` to keep its registered scope.
+
+Elevated automatic discovery reports `server-installation-unprotected` for
+each machine installation excluded by the protection check. If that check
+alone excluded every candidate, startup reports the same code. A damaged
+installation counts as `server-installation-invalid`. An empty store yields
+`server-distribution-not-found`.
+
+When the SDK reports `ApplicationNotFound` or `ApplicationAmbiguous`,
+`BriosaSpatialAnalyzerException.State` describes the reported condition
+(`NotRunning` or `Ambiguous`) with no owner or application generation.
 
 ### Startup and lifecycle time budgets
 

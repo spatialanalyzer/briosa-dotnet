@@ -2074,10 +2074,10 @@ public sealed partial class BriosaClient
 
     public Task SetRelationshipAssociatedDataAsync(
         CollectionItemName relationshipName,
-        IEnumerable<PointName> individualPoints,
-        IEnumerable<CollectionObjectName> pointGroups,
-        IEnumerable<CollectionObjectName> pointClouds,
-        IEnumerable<CollectionObjectName> objects,
+        IEnumerable<PointName>? individualPoints = null,
+        IEnumerable<CollectionObjectName>? pointGroups = null,
+        IEnumerable<CollectionObjectName>? pointClouds = null,
+        IEnumerable<CollectionObjectName>? objects = null,
         bool ignoreEmptyArguments = true,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)

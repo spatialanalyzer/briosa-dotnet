@@ -36,27 +36,27 @@ public sealed partial class BriosaClient
 
         try
         {
-            var response = await session.Transport.InvokeOperationAsync(
-                    service,
-                    rpc,
-                    request,
-                    responseParser,
-                    _options.CommandTimeout,
-                    cancellationToken)
-                .ConfigureAwait(false);
-            // Validated for every call. The observer runs once, before the outputs
-            // are mapped, so a caller learns how the MP command completed even if
-            // mapping then fails.
+            IMessage response;
+            try
+            {
+                response = await session.Transport.InvokeOperationAsync(
+                        service,
+                        rpc,
+                        request,
+                        responseParser,
+                        _options.CommandTimeout,
+                        cancellationToken)
+                    .ConfigureAwait(false);
+            }
+            catch (RpcException exception)
+            {
+                throw ProtocolMapping.MapRpcException(exception, cancellationToken);
+            }
+
+            // Observe the validated completion before mapping outputs, even if mapping fails.
             var completion = ProtocolMapping.MapMpCompletion(response);
             onMpCompletion?.Invoke(completion);
             return OperationProtocolMapper.MapResponse<TResult>(response);
-        }
-        catch (RpcException exception)
-        {
-            throw ProtocolMapping.MapRpcException(
-                exception,
-                cancellationToken,
-                session.ApplicationState);
         }
         finally
         {
