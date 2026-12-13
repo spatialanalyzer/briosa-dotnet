@@ -102,7 +102,10 @@ public sealed class StartupDiagnosticsTests
                 },
                 Logging = new()
                 {
-                    MaxFileSizeMiB = 500, ConsoleEnabled = false, FileEnabled = false, FileDirectory = root.FullName
+                    MaxFileSizeMiB = 500,
+                    ConsoleEnabled = false,
+                    FileEnabled = false,
+                    FileDirectory = root.FullName
                 },
                 StartupTimeout = TimeSpan.FromSeconds(30)
             };
