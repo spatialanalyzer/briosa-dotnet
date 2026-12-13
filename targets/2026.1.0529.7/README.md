@@ -436,8 +436,16 @@ await briosa.StartAsync(new BriosaStartOptions
 
 `CategoryLevels`, `FileEnabled`, `FileDirectory`, `MaxAgeDays`, and
 `MaxTotalSizeMiB` provide the remaining typed controls. Omitted settings preserve
-server configuration. Values are validated before launch; custom directories
-must be absolute. See the [shared startup contract](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#server-logging-startup-controls)
+server configuration. Custom directories must be absolute. The client checks
+individual ranges and, when both sizes are supplied, requires
+`MaxTotalSizeMiB >= MaxFileSizeMiB`. With one override, the server checks that
+relationship against its configured value for the other size. For example, a
+500 MiB file limit exceeds a 200 MiB total and works with a 1000 MiB total.
+
+If the owned server exits before discovery completes, `BriosaStartupException.DiagnosticCode`
+is `server-configuration-invalid` for exit 2 or `server-endpoint-bind-failed` for
+exit 3. Other exits, including failures on older servers that do not report these
+codes, give `server-process-exited`. See the [shared startup contract](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#server-logging-startup-controls)
 and [server observability guide](https://github.com/spatialanalyzer/briosa/blob/main/targets/2026.1.0529.7/docs/operations/server-observability.md).
 
 ## Compatibility and validation
