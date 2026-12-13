@@ -163,6 +163,15 @@ by the handwritten type or enum; wire-only sentinels stay private.
 `System.Numerics.Vector3` is not the canonical `Vector` because its
 single-precision representation may lose MP data.
 
+`Vector` requires `X`, `Y` and `Z` even when a coordinate is zero. The
+three-argument constructor supplies all three. An object initializer must
+name every coordinate.
+
+For `optionalGroupNameSuffix`, `pointSuffix`, `scaleImagePercent`,
+`calibrationName` and `calibrationId`, omission and `null` leave the wire
+field absent. An explicit value, including the empty string or zero, sets
+the field. Each calibration selector has its own presence.
+
 ### Results and nullability
 
 Top-level MP output cardinality maps to C# as follows:

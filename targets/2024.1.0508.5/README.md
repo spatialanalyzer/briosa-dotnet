@@ -461,6 +461,38 @@ server configuration. Values are validated before launch; custom directories
 must be absolute. See the [shared startup contract](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#server-logging-startup-controls)
 and [server observability guide](https://github.com/spatialanalyzer/briosa/blob/main/targets/2024.1.0508.5/docs/operations/server-observability.md).
 
+## Breaking changes in the next minor release
+
+Rebuild consumers of `CreatePictureCalloutAsync` and
+`LrApdisActivateMcmCalibrationAsync`. The `scaleImagePercent` and
+`calibrationId` parameters change from `int` to `int?` in place. Existing
+binaries can fail to find these methods even when a call supplies an integer.
+
+When recompiled, calls that omit `optionalGroupNameSuffix`, `pointSuffix`,
+`scaleImagePercent`, `calibrationName` or `calibrationId` leave the field
+unset. Passing `null` has the same effect. To keep a previous default,
+supply it explicitly. Empty strings, zero, `100` and `-1` are sent as given.
+Previously compiled suffix calls keep passing their embedded empty strings.
+
+Supply all three `Vector` coordinates. Both `new Vector(0, 1, 2)` and
+`new Vector { X = 0, Y = 1, Z = 2 }` still work. Bare `new Vector()`,
+partial initializers and factories requiring `where T : new()` no longer
+compile for `Vector`.
+
+### Optional inputs awaiting licensed verification
+
+- The picture callout scale needs a disposable view containing a picture.
+  Compare omission and an explicit 100 percent on separate new callouts.
+  Record the observed scales. This check has not run.
+- Both LR APDIS calibration selectors remain at risk. No hardware check has
+  run. On a separately authorized Nikon Metrology Laser Radar test station,
+  have the operator record the current calibration and identify a known
+  test calibration. In a scratch job, call `LrApdisActivateMcmCalibrationAsync`
+  with just the name, just the ID, then neither selector. After each call,
+  compare the returned name with the application's active calibration.
+  Stop on an unexpected result and have the operator restore and verify the
+  original calibration before leaving the station.
+
 ## Compatibility and validation
 
 This package pins its generation artifact and tests compatibility against

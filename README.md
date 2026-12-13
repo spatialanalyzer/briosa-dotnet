@@ -67,6 +67,24 @@ promotion.
 
 The 0.3.0 API naming changes are described in the [MP argument migration guide](docs/mp-argument-name-migration.md).
 
+## Breaking changes in the next minor release
+
+Rebuild consumers of `CreatePictureCalloutAsync` and
+`LrApdisActivateMcmCalibrationAsync`. The `scaleImagePercent` and
+`calibrationId` parameters change from `int` to `int?` in place. Existing
+binaries can fail to find these methods even when a call supplies an integer.
+
+When recompiled, calls that omit `optionalGroupNameSuffix`, `pointSuffix`,
+`scaleImagePercent`, `calibrationName` or `calibrationId` leave the field
+unset. Passing `null` has the same effect. To keep a previous default,
+supply it explicitly. Empty strings, zero, `100` and `-1` are sent as given.
+Previously compiled suffix calls keep passing their embedded empty strings.
+
+Supply all three `Vector` coordinates. Both `new Vector(0, 1, 2)` and
+`new Vector { X = 0, Y = 1, Z = 2 }` still work. Bare `new Vector()`,
+partial initializers and factories requiring `where T : new()` no longer
+compile for `Vector`.
+
 ## 0.5.1 (for Server 0.10.x)
 
 Client 0.5.1 adds to 0.5.0 without breaking it: applications written for
