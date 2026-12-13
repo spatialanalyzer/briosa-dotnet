@@ -175,10 +175,7 @@ public sealed partial class ClientContractTests
     [InlineData(nameof(BriosaInstrumentOperations.SetObservationCollimationShotOptionsAsync), "targetedInstrument")]
     [InlineData(nameof(BriosaClient.SetPointsToPointsRelationshipAssociatedDataAsync), "actualPoints")]
     [InlineData(nameof(BriosaClient.SetPointsToPointsRelationshipAssociatedDataAsync), "nominalPoints")]
-    [InlineData(nameof(BriosaClient.SetRelationshipAssociatedDataAsync), "individualPoints")]
-    [InlineData(nameof(BriosaClient.SetRelationshipAssociatedDataAsync), "objects")]
-    [InlineData(nameof(BriosaClient.SetRelationshipAssociatedDataAsync), "pointClouds")]
-    [InlineData(nameof(BriosaClient.SetRelationshipAssociatedDataAsync), "pointGroups")]
+    [InlineData(nameof(BriosaClient.SetRelationshipAssociatedDataAsync), "relationshipName")]
     [InlineData(nameof(BriosaInstrumentOperations.SetTargetComputationOptionsAsync), "computationMethod")]
     public async Task RequiredArgumentsHaveNoDefaultAndAreSentAsGiven(string methodName, string parameterName)
     {
@@ -193,7 +190,9 @@ public sealed partial class ClientContractTests
     // C3 rows for an operation that only one target's SpatialAnalyzer offers.
     [Theory]
     [InlineData("2026.1.0529.7", "ExtractGeometryFromPointCloudsAsync", "geometryType")]
-    [InlineData("2026.1.0529.7", "ExtractGeometryFromPointCloudsAsync", "boundingPoints")]
+    [InlineData("2026.1.0529.7", "ExtractGeometryFromPointCloudsAsync", "relationshipName")]
+    [InlineData("2026.1.0529.7", "ExtractGeometryFromPointCloudsAsync", "cloudName")]
+    [InlineData("2026.1.0529.7", "ExtractGeometryFromPointCloudsAsync", "seedPoints")]
     public async Task TargetOnlyRequiredArgumentsHaveNoDefaultAndAreSentAsGiven(
         string spatialAnalyzerTarget,
         string methodName,
