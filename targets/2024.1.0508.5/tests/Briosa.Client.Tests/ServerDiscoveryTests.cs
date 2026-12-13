@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using Identity = Briosa.Client.Transport.BriosaProtocolIdentity;
 using Transport = Briosa.Client.Transport;
 
@@ -10,6 +11,25 @@ public sealed class ServerDiscoveryTests : IDisposable
 {
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
     private readonly string _root = Path.Combine(Path.GetTempPath(), "briosa-selection-" + Guid.NewGuid());
+
+    [Fact]
+    public void ReadmeSelectionMatchesPublishedServer()
+    {
+        var readme = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "README.md"));
+        var sample = Assert.Single(Regex.Matches(readme,
+            """var selection = new BriosaServerSelection\s*\{\s*Version\s*=\s*"([^"]+)"([^}]*)\};"""));
+        var selection = new BriosaServerSelection { Version = sample.Groups[1].Value };
+        selection.Validate();
+
+        // Version, source and compatibility from the published Server 0.13.0 win-x64 manifests.
+        var target = Identity.SpatialAnalyzerTarget;
+        var released = new BriosaInstallation($"briosa-0.13.0-sa-{target}-win-x64", "Briosa.Server.exe",
+            "0.13.0", "68c989637d67d1380ccfd9dfb9f2f20db96216d6", target, "win-x64", 3, 3, "hash", "user");
+        var (selected, code) = ServerSelectionPolicy.Select([released], selection);
+        Assert.Null(code);
+        Assert.Same(released, selected);
+        Assert.Empty(sample.Groups[2].Value.Trim());
+    }
 
     [Fact]
     public void SharedSelectionVectorsHaveIdenticalOutcomes()
