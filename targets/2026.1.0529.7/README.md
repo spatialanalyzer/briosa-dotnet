@@ -371,7 +371,7 @@ owns these rules and the [compatibility matrix](https://github.com/spatialanalyz
 distinguishes tested pairs from declared forward compatibility.
 
 ```csharp
-var selection = new BriosaServerSelection { Version = "0.10.1-dev.1", AllowPrerelease = true };
+var selection = new BriosaServerSelection { Version = "0.13.0" };
 var report = BriosaInstallations.Discover(selection); // no process launch
 await briosa.StartAsync(new BriosaStartOptions { ServerSelection = selection });
 
