@@ -686,18 +686,69 @@ public sealed partial class BriosaClient : IAsyncDisposable
         IClientTransport transport,
         CancellationToken cancellationToken)
     {
+        // Another listener can hold the port open after our process has failed
+        // to bind. Interrupt either discovery RPC without cancelling the budget.
+        using var discovery = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        var exit = server.WaitForExitAsync(discovery.Token);
+        if (exit is null)
+        {
+            return await ProbeServerAsync(server, transport, cancellationToken).ConfigureAwait(false);
+        }
+
+        try
+        {
+            var probe = ProbeServerAsync(server, transport, discovery.Token);
+            if (await Task.WhenAny(probe, exit).ConfigureAwait(false) == exit)
+            {
+                await discovery.CancelAsync().ConfigureAwait(false);
+            }
+
+            var snapshot = await probe.ConfigureAwait(false);
+            return server.HasExited ? throw ServerExited(server) : snapshot;
+        }
+        catch (Exception exception) when (
+            exception is OperationCanceledException or RpcException or BriosaTransportException &&
+            !cancellationToken.IsCancellationRequested && server.HasExited)
+        {
+            throw ServerExited(server);
+        }
+        finally
+        {
+            await discovery.CancelAsync().ConfigureAwait(false);
+            await exit.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+        }
+    }
+
+    private static BriosaStartupException ServerExited(IOwnedBriosaServer server) =>
+        new(server.ExitCode switch
+        {
+            2 => "server-configuration-invalid",
+            3 => "server-endpoint-bind-failed",
+            _ => "server-process-exited"
+        });
+
+    private static async Task<BriosaServerSnapshot> ProbeServerAsync(
+        IOwnedBriosaServer server,
+        IClientTransport transport,
+        CancellationToken cancellationToken)
+    {
         while (true)
         {
             cancellationToken.ThrowIfCancellationRequested();
             if (server.HasExited)
             {
-                throw new BriosaStartupException("server-process-exited");
+                throw ServerExited(server);
             }
 
             try
             {
                 var response = await transport.GetServerSnapshotAsync(cancellationToken)
                     .ConfigureAwait(false);
+                if (server.HasExited)
+                {
+                    throw ServerExited(server);
+                }
+
                 BriosaProtocolCompatibility.ValidateInstallation(response.ServerInfo, server.Installation);
                 return ProtocolMapping.MapSnapshot(
                     response.ServerInfo,

@@ -17,12 +17,16 @@ public sealed record BriosaLoggingOptions
     /// <summary>Gets an optional absolute log directory.</summary>
     public string? FileDirectory { get; init; }
     /// <summary>Gets the maximum file size, from 1 through 1024 MiB.</summary>
+    /// <remarks>The effective limit must not exceed <see cref="MaxTotalSizeMiB"/>.
+    /// If the total is omitted, the server checks its configured total at startup.</remarks>
     public int? MaxFileSizeMiB { get; init; }
     /// <summary>Gets the retained file count, from 1 through 1000.</summary>
     public int? RetainedFileCount { get; init; }
     /// <summary>Gets the retained age, from 1 through 365 days.</summary>
     public int? MaxAgeDays { get; init; }
     /// <summary>Gets the directory storage limit, from 1 through 10240 MiB.</summary>
+    /// <remarks>The effective total must be at least <see cref="MaxFileSizeMiB"/>.
+    /// If the file size is omitted, the server checks its configured file size at startup.</remarks>
     public int? MaxTotalSizeMiB { get; init; }
 
     internal string[] ToArguments()

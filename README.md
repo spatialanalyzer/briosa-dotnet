@@ -6,10 +6,10 @@ Independent exact-target clients for the [Briosa SpatialAnalyzer bridge](https:/
 
 | SpatialAnalyzer target | Product and development guide | Client version |
 | --- | --- | --- |
-| 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.5.1 |
-| 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.5.1 |
+| 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.5.2 |
+| 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.5.2 |
 
-Choose the package for your exact SA installation. Clients 0.5.0 and 0.5.1 work
+Choose the package for your exact SA installation. Clients 0.5.0 through 0.5.2 work
 with Briosa Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, and 0.13.0 for the
 same exact SpatialAnalyzer release and do not work with Server 0.9.x or earlier.
 Clients 0.4.x and earlier do not work with Server 0.10.0 or later; published
@@ -84,6 +84,24 @@ Supply all three `Vector` coordinates. Both `new Vector(0, 1, 2)` and
 `new Vector { X = 0, Y = 1, Z = 2 }` still work. Bare `new Vector()`,
 partial initializers and factories requiring `where T : new()` no longer
 compile for `Vector`.
+
+## 0.5.2
+
+- `MakeNewSaReportAsync` accepts an omitted template.
+- You can leave out unused relationship lists on both targets and bounding
+  points for geometry extraction on the 2026 target. These omissions need
+  the server changes planned for Server 0.13.1. Keep supplying those lists
+  when using Server 0.13.0 or earlier.
+- A completion observer's exception reaches the caller unchanged. Check the
+  recorded outcome before deciding whether to repeat any operation.
+- Application lookup errors report the current condition. Discovery explains
+  when the selected scopes exclude an explicit path and identifies unprotected
+  installations separately.
+- When a server started by the client exits during startup, exit 2 reports
+  `server-configuration-invalid` and exit 3 reports `server-endpoint-bind-failed`.
+  Servers 0.10.0 through 0.13.0 use exit 2 only for invalid observability settings.
+  The broader configuration checks and exit 3 are planned for Server 0.13.1.
+  On Server 0.13.0, a busy port can still give `server-process-exited`.
 
 ## 0.5.1 (for Server 0.10.x)
 
@@ -165,7 +183,7 @@ The product guides describe each addition:
 
 ## 0.5.0 (for Server 0.10.x)
 
-Clients 0.5.0 and 0.5.1 work with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, and 0.13.0.
+Clients 0.5.0 through 0.5.2 work with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, and 0.13.0.
 Before launch, the client checks that the installation matches the exact SA
 target and declares support for this client. It rejects Server 0.9.x and
 earlier. Client 0.5.0 breaks source compatibility on purpose in both products;
