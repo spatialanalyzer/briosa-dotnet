@@ -15,12 +15,12 @@ Windows x64. Its full protocol identity is pinned in
 The NuGet package and assembly are both named `Briosa.2024.1.0508.5`. Install the package with:
 
 ```powershell
-dotnet add package Briosa.2024.1.0508.5 --version 0.5.1
+dotnet add package Briosa.2024.1.0508.5 --version 0.5.2
 ```
 
 To try a local build instead, give it a version of its own. NuGet installs a
 package from its global packages folder whenever that folder already holds the
-same ID and version, so a local build numbered `0.5.1` would install the cached
+same ID and version, so a local build numbered `0.5.2` would install the cached
 copy. Pack with a local suffix from `targets/2024.1.0508.5/`:
 
 ```powershell
@@ -47,16 +47,16 @@ Finally, add that version from your project. Don't pass the folder with
 that isn't already cached fails with `NU1101`.
 
 ```powershell
-dotnet add package Briosa.2024.1.0508.5 --version 0.5.1-local.1
+dotnet add package Briosa.2024.1.0508.5 --version 0.5.2-local.1
 ```
 
 Use a new suffix, such as `local.2`, for each rebuild.
 
 When you're done, first set the reference back to the version you used before,
-such as `0.5.1`:
+such as `0.5.2`:
 
 ```powershell
-dotnet add package Briosa.2024.1.0508.5 --version 0.5.1
+dotnet add package Briosa.2024.1.0508.5 --version 0.5.2
 ```
 
 If you added the package only for the trial, remove it instead:
@@ -68,7 +68,7 @@ dotnet remove package Briosa.2024.1.0508.5
 Then remove the `briosa-local` entry, or the file if you created it, and run
 `dotnet restore`. Removing only the entry would leave the project on the local
 version: your global packages folder keeps restoring it, and a machine without
-that copy restores `0.5.1` instead, with warning `NU1603`.
+that copy restores `0.5.2` instead, with warning `NU1603`.
 
 Exact SpatialAnalyzer targets use separate package and assembly identities,
 while application code continues to use the stable `Briosa` namespace. An
@@ -76,6 +76,23 @@ application that must reference several target packages can isolate
 their otherwise matching public names with .NET assembly aliases; there is no
 universal runtime target selector. Both reviewed SA targets are maintained
 independently in this repository.
+
+## Changes in 0.5.2
+
+You can call `MakeNewSaReportAsync` without a template. If you omit
+`saReportTemplate` or pass `null`, the client leaves the field unset.
+[Relationship list omissions](#relationship-lists-in-052) require a server update.
+
+If an `onMpCompletion` observer throws, its exception reaches you unchanged.
+The server has already returned the command result. Check the outcome before deciding whether
+to repeat it. Application lookup failures now report the current condition
+without an earlier application's owner or generation.
+
+The client recognizes configuration errors (exit 2) and endpoint bind errors
+(exit 3) during startup. Servers 0.10.0 through 0.13.0 use exit 2 only for invalid
+observability settings. The broader configuration checks and exit 3 are
+planned for Server 0.13.1. An occupied port on Server 0.13.0 can still give
+`server-process-exited`.
 
 ## Usage
 
@@ -195,9 +212,9 @@ this package's exact API.
 
 ### Inputs the server requires
 
-Every input the server requires is a required parameter, or a `required` member
-of its input value, so omitting one is a compile error. No default, overload or
-empty value fills one in. Where you want the identity transform, pass
+The compiler checks required parameters and `required` members. The server
+also checks combinations of inputs and list contents. Its requirements can
+vary by server version. Where you want the identity transform, pass
 `Transform.Identity`. The
 [Client 0.5.0 migration guide](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/docs/client-0.5-migration.md) lists every
 input that became required in 0.5.0.
@@ -223,10 +240,11 @@ empty `excludedGroups` list is sent empty, and the server then runs USMN without
 that setting. An omitted `nominalsGroup` is left out, and an empty name is sent
 blank, which SpatialAnalyzer documents as no nominals group.
 
-### Relationship lists in the next patch
+### Relationship lists in 0.5.2
 
-These omissions require the updated client and the server changes planned
-for Server 0.13.1. Server 0.13.0 still requires all the lists described here.
+Client 0.5.2 can omit the lists described below. Server 0.13.0 still requires
+all of them. Keep supplying them until the server changes planned for 0.13.1
+are installed.
 
 To update only the point groups on a relationship, call
 `await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);`.
@@ -295,11 +313,13 @@ receipts and manifests, filters for the exact SA target and a compatible server
 release, and selects the highest compatible stable release. No internet access is
 needed.
 
-Clients 0.5.0 and 0.5.1 work with Briosa Server 0.10.0, 0.10.1, 0.10.2, 0.11.0,
-0.12.0, and 0.13.0 for this exact SpatialAnalyzer release. Client 0.5.0 was
-tested with Server 0.10.0. Client 0.5.1 is tested with the released Server
-0.10.0 and with Server 0.10.1 built from the source it pins, and it keeps
-working with Server 0.10.0 unchanged. No client release accompanies Server
+Client 0.5.2 requires the [client behavior](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md)
+introduced with Server 0.10.0. It rejects Server 0.9.x and earlier. Clients
+0.5.0 through 0.5.2 work with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0
+and 0.13.0 for this exact SpatialAnalyzer release. The client still pins
+protocol checkpoint `0.10.1-dev.1`.
+
+No client release accompanies Server
 0.11.0, Server 0.12.0, or Server 0.13.0, and no client package changed. Server
 0.13.0 (published 2026-12-08) leaves the public protocol unchanged from Server
 0.12.0. Server 0.13.0 adds `Briosa.Cli.exe` to the SpatialAnalyzer 2024.1.0508.5
@@ -477,14 +497,14 @@ relationship against its configured value for the other size. For example, a
 
 If the owned server exits before discovery completes, `BriosaStartupException.DiagnosticCode`
 is `server-configuration-invalid` for exit 2 or `server-endpoint-bind-failed` for
-exit 3. Other exits, including failures on older servers that do not report these
-codes, give `server-process-exited`. See the [shared startup contract](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#server-logging-startup-controls)
+exit 3. Other exits give `server-process-exited`. See [the server version
+requirements](#changes-in-052), the [shared startup contract](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#server-logging-startup-controls)
 and [server observability guide](https://github.com/spatialanalyzer/briosa/blob/main/targets/2024.1.0508.5/docs/operations/server-observability.md).
 
 ## Compatibility and validation
 
 This package pins its generation artifact and tests compatibility against
-packaged servers. Clients 0.5.0 and 0.5.1 work with Server 0.10.0, 0.10.1,
+packaged servers. Clients 0.5.0 through 0.5.2 work with Server 0.10.0, 0.10.1,
 0.10.2, 0.11.0, 0.12.0, and 0.13.0; the retained Server 0.9.2 baseline (from
 the incompatible 0.9.x line) must be rejected, and the released Server 0.10.0
 must keep working unchanged.
@@ -495,8 +515,8 @@ with the admission profile and the denied listing, typed MP and output failure,
 SDK call faults, partial success, deadlines, cancellation, a lifecycle Connect
 whose caller stopped waiting, watchdog recovery, SDK loss, and owned-process
 cleanup: all 15 fake-SDK scenarios tested with Client 0.5.0 and Server 0.10.0.
-Client 0.5.1 runs them against the released Server 0.10.0 and against Server
-0.10.1 built from its pinned source, where it also runs the optional
+Clients 0.5.1 and 0.5.2 run them against Server 0.10.0 and against Server
+0.10.1 built from the pinned source, where they also run the optional
 `large-result` scenario: a result of 1,046,528 characters, the server's 1 MiB
 worker response budget, received whole. The harness disables Control Center auto-launch and
 restores the prior setting afterward. These checks use a fake SDK, without a
