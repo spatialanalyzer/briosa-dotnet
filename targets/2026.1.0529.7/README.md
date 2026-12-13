@@ -262,6 +262,10 @@ For these four methods, code 4 throws `BriosaOperationException` whose `Kind` is
 `ConstructPointFromSurveyTargetCenterAsync`, `OpenSaFileAsync`,
 `OpenTemplateFileAsync`, and `SetReportOptionsForObjectAsync`.
 
+If `onMpCompletion` throws, its exception reaches the caller unchanged, even
+when it is a gRPC exception. The MP command has already completed on
+SpatialAnalyzer. The client never retries it and returns no operation result.
+
 The observer comes just before the `CancellationToken`, so pass the token by
 name when you leave the observer out. See the
 [Client 0.5.0 migration guide](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/docs/client-0.5-migration.md) for the
@@ -346,6 +350,20 @@ Prereleases require explicit opt-in. Conflicting manifests for the same release
 precedence produce an ambiguity error; identical copies prefer machine, user,
 then portable scope and a stable path order. Elevated automatic discovery admits
 only protected machine installations.
+
+An `ExecutablePath` pin always has `portable` scope, even if the executable
+belongs to a user or machine installation. Include `portable` in `AllowedScopes`
+or pin the store installation by `InstallationId` to keep its registered scope.
+
+Elevated automatic discovery reports `server-installation-unprotected` for
+each machine installation excluded by the protection check. If that check
+alone excluded every candidate, startup reports the same code. A damaged
+installation counts as `server-installation-invalid`. An empty store yields
+`server-distribution-not-found`.
+
+When the SDK reports `ApplicationNotFound` or `ApplicationAmbiguous`,
+`BriosaSpatialAnalyzerException.State` describes the reported condition
+(`NotRunning` or `Ambiguous`) with no owner or application generation.
 
 The optional selection settings include an executable path or installation ID,
 an exact version, minimum version (inclusive), maximum version (exclusive),

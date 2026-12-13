@@ -25,8 +25,10 @@ public abstract class BriosaException : Exception
 [SuppressMessage("Design", "CA1032:Implement standard exception constructors", Justification = "A stable diagnostic code is required.")]
 public sealed class BriosaStartupException : BriosaException
 {
-    internal BriosaStartupException(string diagnosticCode, Exception? innerException = null)
-        : base($"Briosa startup failed ({diagnosticCode}).", innerException) =>
+    internal BriosaStartupException(string diagnosticCode, Exception? innerException = null, bool portablePinExcluded = false)
+        : base($"Briosa startup failed ({diagnosticCode})." + (portablePinExcluded
+            ? " An ExecutablePath pin requires portable in AllowedScopes. Use InstallationId to keep a store installation's scope."
+            : ""), innerException) =>
         DiagnosticCode = diagnosticCode;
 
     public string DiagnosticCode { get; }
