@@ -86,8 +86,13 @@ You can call `MakeNewSaReportAsync` without a template. If you omit
 If an `onMpCompletion` observer throws, its exception reaches you unchanged.
 The server has already returned the command result. Check the outcome before deciding whether
 to repeat it. Application lookup failures now report the current condition
-without an earlier application's owner or generation. Startup diagnostics
-distinguish a configuration error (exit 2) from an endpoint bind error (exit 3).
+without an earlier application's owner or generation.
+
+The client recognizes configuration errors (exit 2) and endpoint bind errors
+(exit 3) during startup. Servers 0.10.0 through 0.13.0 use exit 2 only for invalid
+observability settings. The broader configuration checks and exit 3 are
+planned for Server 0.13.1. An occupied port on Server 0.13.0 can still give
+`server-process-exited`.
 
 ## Usage
 
@@ -492,8 +497,8 @@ relationship against its configured value for the other size. For example, a
 
 If the owned server exits before discovery completes, `BriosaStartupException.DiagnosticCode`
 is `server-configuration-invalid` for exit 2 or `server-endpoint-bind-failed` for
-exit 3. Other exits, including failures on older servers that do not report these
-codes, give `server-process-exited`. See the [shared startup contract](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#server-logging-startup-controls)
+exit 3. Other exits give `server-process-exited`. See [the server version
+requirements](#changes-in-052), the [shared startup contract](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#server-logging-startup-controls)
 and [server observability guide](https://github.com/spatialanalyzer/briosa/blob/main/targets/2024.1.0508.5/docs/operations/server-observability.md).
 
 ## Compatibility and validation

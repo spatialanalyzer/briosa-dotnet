@@ -81,6 +81,9 @@ The 0.3.0 API naming changes are described in the [MP argument migration guide](
   installations separately.
 - When a server started by the client exits during startup, exit 2 reports
   `server-configuration-invalid` and exit 3 reports `server-endpoint-bind-failed`.
+  Servers 0.10.0 through 0.13.0 use exit 2 only for invalid observability settings.
+  The broader configuration checks and exit 3 are planned for Server 0.13.1.
+  On Server 0.13.0, a busy port can still give `server-process-exited`.
 
 ## 0.5.1 (for Server 0.10.x)
 
