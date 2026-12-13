@@ -662,6 +662,7 @@ public sealed partial class ClientContractTests
         public List<int> CloseGenerations { get; } = [];
         public int CloseApplicationCount { get; private set; }
         public RpcException? LaunchFailure { get; init; }
+        public RpcException? ConnectFailure { get; set; }
         public bool PublishReadySnapshot { get; init; } = true;
 
         // A real server sends MP execution details with every success. Unless a
@@ -759,6 +760,11 @@ public sealed partial class ClientContractTests
         {
             Calls.Add(reconnect ? "reconnect-sdk" : "connect-sdk");
             ConnectGenerations.Add(expectedGeneration);
+            if (ConnectFailure is not null)
+            {
+                throw ConnectFailure;
+            }
+
             _connected = true;
             return Task.FromResult(SdkState());
         }
