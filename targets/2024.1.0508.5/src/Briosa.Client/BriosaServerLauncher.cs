@@ -15,6 +15,8 @@ internal interface IOwnedBriosaServer : IAsyncDisposable
 {
     Uri Address { get; }
     bool HasExited { get; }
+    int? ExitCode => null;
+    Task? WaitForExitAsync(CancellationToken cancellationToken) => null;
     BriosaInstallation? Installation => null;
 }
 
@@ -91,6 +93,9 @@ internal sealed class OwnedBriosaServer(Process process, Uri address, BriosaInst
     public BriosaInstallation? Installation { get; } = installation;
 
     public bool HasExited => _process.HasExited;
+    public int? ExitCode => _process.HasExited ? _process.ExitCode : null;
+    public Task WaitForExitAsync(CancellationToken cancellationToken) =>
+        _process.WaitForExitAsync(cancellationToken);
 
     public async ValueTask DisposeAsync()
     {
