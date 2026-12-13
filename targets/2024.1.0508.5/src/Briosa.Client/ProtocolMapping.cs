@@ -218,8 +218,7 @@ internal static class ProtocolMapping
 
     public static Exception MapRpcException(
         RpcException exception,
-        CancellationToken cancellationToken,
-        SpatialAnalyzerLifecycleState? applicationState = null)
+        CancellationToken cancellationToken)
     {
         if (cancellationToken.IsCancellationRequested ||
             exception.StatusCode == StatusCode.Cancelled)
@@ -257,7 +256,7 @@ internal static class ProtocolMapping
                         : SpatialAnalyzerLifecycleFailureKind.ApplicationAmbiguous,
                     sdkError.DiagnosticCode,
                     ConvertEnum<LifecycleRecoveryGuidance>(sdkError.RecoveryGuidance, "sdk-recovery-guidance"),
-                    applicationState ?? new SpatialAnalyzerLifecycleState
+                    new SpatialAnalyzerLifecycleState
                     {
                         ApplicationState = kind == SpatialAnalyzerSdkLifecycleFailureKind.ApplicationNotFound
                             ? SpatialAnalyzerApplicationState.NotRunning

@@ -7073,11 +7073,11 @@ public sealed partial class BriosaClient
     }
 
     /// <remarks>
-    /// <c>saReportTemplate</c>: Optional in the MP editor; the existing API presence and omission behavior is unchanged.<br/>
+    /// Omit <paramref name="saReportTemplate"/> or pass <see langword="null"/> to leave the report template unset.
     /// </remarks>
     public Task MakeNewSaReportAsync(
         CollectionObjectName newSaReportName,
-        CollectionObjectName saReportTemplate,
+        CollectionObjectName? saReportTemplate = null,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
