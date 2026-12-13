@@ -1301,7 +1301,7 @@ public sealed partial class BriosaClient
         CollectionObjectName cloudName,
         IEnumerable<PointName> seedPoints,
         GeometryType geometryType,
-        IEnumerable<PointName> boundingPoints,
+        IEnumerable<PointName>? boundingPoints = null,
         double tolerance = 0.1,
         bool reverseNormal = false,
         int planarPointCount = 1000,
@@ -2305,10 +2305,10 @@ public sealed partial class BriosaClient
 
     public Task SetRelationshipAssociatedDataAsync(
         CollectionItemName relationshipName,
-        IEnumerable<PointName> individualPoints,
-        IEnumerable<CollectionObjectName> pointGroups,
-        IEnumerable<CollectionObjectName> pointClouds,
-        IEnumerable<CollectionObjectName> objects,
+        IEnumerable<PointName>? individualPoints = null,
+        IEnumerable<CollectionObjectName>? pointGroups = null,
+        IEnumerable<CollectionObjectName>? pointClouds = null,
+        IEnumerable<CollectionObjectName>? objects = null,
         bool ignoreEmptyArguments = true,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)

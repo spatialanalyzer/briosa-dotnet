@@ -202,8 +202,7 @@ empty value fills one in. Where you want the identity transform, pass
 [Client 0.5.0 migration guide](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/docs/client-0.5-migration.md) lists every
 input that became required in 0.5.0.
 
-Leaving an optional list argument out sends an empty list. The server rejects
-these lists when they are empty or absent, so they are required:
+The server requires a nonempty list for each argument in this table.
 
 | Method | Required lists |
 | --- | --- |
@@ -212,20 +211,37 @@ these lists when they are empty or absent, so they are required:
 | `AutoFilterPointsGroupsCloudsToSurfaceFacesAsync` | `points`, `groups`, and `clouds` |
 | `CreatePointsToObjectsMapAsync` | `points` and `groups` |
 | `SetPointsToPointsRelationshipAssociatedDataAsync` | `nominalPoints` and `actualPoints` |
-| `SetRelationshipAssociatedDataAsync` | `individualPoints`, `pointGroups`, `pointClouds`, and `objects` |
-| `ExtractGeometryFromPointCloudsAsync` | `boundingPoints` |
+| `ExtractGeometryFromPointCloudsAsync` | `seedPoints` |
 
 An empty required list is still sent, and the server rejects it with a
 `BriosaOperationException` whose `Kind` is `Validation` and whose
-`ExecutionDisposition` is `NotStarted`, so nothing runs in SpatialAnalyzer. A
-`null` list is never sent as an empty one: the client either throws
-`ArgumentNullException` before any call or leaves the list out, which the server
-rejects in the same way.
+`ExecutionDisposition` is `NotStarted`, so nothing runs in SpatialAnalyzer.
+Passing `null` for a required list either raises `ArgumentNullException`
+locally or leaves the list out for the server to reject.
 
 `LocateInstrumentsUsmnAsync` keeps both of its optional inputs. An omitted or
 empty `excludedGroups` list is sent empty, and the server then runs USMN without
 that setting. An omitted `nominalsGroup` is left out, and an empty name is sent
 blank, which SpatialAnalyzer documents as no nominals group.
+
+### Relationship lists in the next patch
+
+These omissions require the updated client and the server changes planned
+for Server 0.13.1. Server 0.13.0 still requires all the lists described here.
+
+To update only the point groups on a relationship, call
+`await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);`.
+Supply at least one of `individualPoints`, `pointGroups`, `pointClouds`
+and `objects`. Omit a list or pass `null` to leave it out of the request.
+An empty sequence is sent and rejected even when `ignoreEmptyArguments`
+is `true` (the default). Existing positional calls keep their argument order.
+
+For `ExtractGeometryFromPointCloudsAsync`, you can omit `boundingPoints`
+or pass `null`. A supplied list must have entries. Both names, the seed
+points and the geometry type remain required.
+
+See the [shared client behavior](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#reviewed-fixed-defaults)
+for the rules on required inputs.
 
 ### Partial success
 
