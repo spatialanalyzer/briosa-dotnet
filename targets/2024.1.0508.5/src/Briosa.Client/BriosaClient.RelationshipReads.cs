@@ -98,9 +98,7 @@ public sealed partial class BriosaClient
             { FieldName: "individual_points" },
             { FieldName: "point_groups" },
             { FieldName: "point_clouds" },
-            { FieldName: "objects" }] ||
-            string.IsNullOrWhiteSpace(data.RelationshipType) ||
-            data.IndividualPoints.Any(point => string.IsNullOrWhiteSpace(point.TargetName)))
+            { FieldName: "objects" }])
         {
             throw new BriosaProtocolException("relationship-outputs-invalid");
         }
@@ -112,6 +110,8 @@ public sealed partial class BriosaClient
 
         if (!allowPartialResults || execution.MpResultCode != 2 ||
             !Retrieved(rows[0]) || !Retrieved(rows[1]) || data.IndividualPoints.Count == 0 ||
+            string.IsNullOrWhiteSpace(data.RelationshipType) ||
+            data.IndividualPoints.Any(point => string.IsNullOrWhiteSpace(point.TargetName)) ||
             !Refused(rows[2]) || !Refused(rows[3]) || !Refused(rows[4]) ||
             data.PointGroups.Count != 0 || data.PointClouds.Count != 0 || data.Objects.Count != 0)
         {

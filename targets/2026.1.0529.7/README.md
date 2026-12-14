@@ -294,7 +294,7 @@ and code 2. MP code 4 still requires all outputs.
 A strict read of that case throws `BriosaOperationException` with kind
 `OutputRetrievalFailure`. An older server can ignore the option and return
 the same typed failure. The client never retries or falls back to another
-read. See the [shared client contract](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#opting-in-to-incomplete-relationship-data).
+read. See the [shared client contract](https://github.com/spatialanalyzer/briosa/blob/795f3dee39e8114e10e50e61f4aaf2b71e794f04/docs/architecture/client-library-behavioral-contract.md#opting-in-to-incomplete-relationship-data).
 
 ### Partial success
 

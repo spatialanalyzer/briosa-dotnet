@@ -210,6 +210,42 @@ public sealed partial class ClientContractTests
     }
 
     [Theory]
+    [InlineData(2, "")]
+    [InlineData(2, " ")]
+    [InlineData(4, "")]
+    [InlineData(4, " ")]
+    public async Task RelationshipReadKeepsBlankValuesWhenAllGettersDelivered(int code, string value)
+    {
+        var reply = RelationshipReply();
+        if (code == 4)
+        {
+            reply.Execution.State = Transport.MpExecutionState.PartialSuccess;
+            reply.Execution.MpResultCode = code;
+        }
+
+        reply.AssociatedData.RelationshipType = value;
+        reply.AssociatedData.IndividualPoints.Add(new Transport.PointName
+        {
+            CollectionName = "C",
+            GroupName = "G",
+            TargetName = value,
+        });
+        var transport = new FakeTransport
+        {
+            OperationResponse = Transport.GetRelationshipAssociatedDataResult.Parser.ParseFrom(reply.ToByteArray())
+        };
+        await using var client = CreateClient(new FakeServerLauncher(), transport);
+        await client.StartAsync();
+
+        var strict = await client.GetRelationshipAssociatedDataAsync(RelationshipInput);
+        var optedIn = await client.GetRelationshipAssociatedDataWithRetrievalsAsync(RelationshipInput, true);
+        Assert.Equal(value, strict.RelationshipType);
+        Assert.Equal(value, Assert.Single(strict.IndividualPoints).TargetName);
+        Assert.Equal(value, optedIn.RelationshipType);
+        Assert.Equal(value, Assert.Single(optedIn.IndividualPoints).TargetName);
+    }
+
+    [Theory]
     [InlineData(false)]
     [InlineData(true)]
     public async Task RelationshipReadRejectsMalformedEvidenceEvenAfterValidCompletion(bool refused)
@@ -236,9 +272,9 @@ public sealed partial class ClientContractTests
         await Reject(reply => reply.Execution.OutputRetrievals[4].State = (Transport.OutputRetrievalState)99);
         await Reject(reply => reply.Execution.OutputRetrievals[2].State = Transport.OutputRetrievalState.NotAttempted);
         await Reject(reply => reply.Execution.OutputRetrievals[3].DiagnosticCode = "sdk-output-retrieval-failed");
-        await Reject(reply => reply.AssociatedData.RelationshipType = " ");
         if (refused)
         {
+            await Reject(reply => reply.AssociatedData.RelationshipType = " ");
             await Reject(reply => reply.Execution.OutputRetrievals[4].ClearDiagnosticCode());
             await Reject(reply => reply.Execution.OutputRetrievals[2] = RelationshipExecution().OutputRetrievals[2]);
             await Reject(reply => reply.AssociatedData.IndividualPoints.Clear());
