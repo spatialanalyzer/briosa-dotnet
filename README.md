@@ -201,8 +201,10 @@ run without SpatialAnalyzer and show what the client sends.
 Licensed checks called the server directly on SpatialAnalyzer
 `2024.1.0508.5` and `2026.1.0529.7`. On each target, both suffix operations
 returned MP code 2, which reports success, with the suffix argument left
-unset and with `""` supplied. The names they produced matched. Those checks
-covered only these two cases.
+unset and with `""` supplied.
+Group names matched after removing their source prefixes. Point names
+matched in different groups. Neither comparison establishes identical full
+names. The checks did not cover nonempty suffixes.
 
 The picture scale and both calibration selectors are unverified on each
 target. No licensed check has compared an omitted picture scale with an

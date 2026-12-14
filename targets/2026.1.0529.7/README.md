@@ -199,8 +199,10 @@ run without SpatialAnalyzer and show what the client sends.
 
 Licensed checks called the server directly on SpatialAnalyzer
 `2026.1.0529.7`. Both suffix operations returned MP code 2, which reports
-success, with the suffix argument left unset and with `""` supplied. The
-names they produced matched. Those checks covered only these two cases.
+success, with the suffix argument left unset and with `""` supplied.
+Group names matched after removing their source prefixes. Point names
+matched in different groups. Neither comparison establishes identical full
+names. The checks did not cover nonempty suffixes.
 
 The picture scale and both calibration selectors are unverified on this
 target. No licensed check has compared an omitted picture scale with an
@@ -208,6 +210,20 @@ explicit 100 percent. No calibration check has run, and one needs Nikon
 Metrology Laser Radar hardware. Pass `scaleImagePercent: 100`, or the
 calibration name and ID your application sent before, when you need the
 request that Client 0.5.2 produced.
+
+### Optional inputs awaiting licensed verification
+
+- The picture callout scale needs a disposable view containing a picture.
+  Compare omission and an explicit 100 percent on separate new callouts.
+  Record the observed scales. This check has not run.
+- Both LR APDIS calibration selectors remain at risk. No hardware check has
+  run. On a separately authorized Nikon Metrology Laser Radar test station,
+  have the operator record the current calibration and identify a known
+  test calibration. In a scratch job, call `LrApdisActivateMcmCalibrationAsync`
+  with just the name, just the ID, then neither selector. After each call,
+  compare the returned name with the application's active calibration.
+  Stop on an unexpected result and have the operator restore and verify the
+  original calibration before leaving the station.
 
 ## Changes in 0.5.2
 
@@ -563,6 +579,9 @@ The [shared selection contract](https://github.com/spatialanalyzer/briosa/blob/m
 owns these rules and the [compatibility matrix](https://github.com/spatialanalyzer/briosa/blob/main/compatibility/matrix.json)
 distinguishes tested pairs from declared forward compatibility.
 
+This example pins Server 0.13.0. To omit unused relationship lists, pin
+0.13.1 or select a compatible installation that supports those omissions.
+
 ```csharp
 var selection = new BriosaServerSelection { Version = "0.13.0" };
 var report = BriosaInstallations.Discover(selection); // no process launch
@@ -656,7 +675,7 @@ SDK call faults, partial success, deadlines, cancellation, a lifecycle Connect
 whose caller stopped waiting, watchdog recovery, SDK loss, and owned-process
 cleanup: all 15 fake-SDK scenarios tested with Client 0.5.0 and Server 0.10.0.
 Clients 0.5.1 through 0.6.0 run them against Server 0.10.0 and against Server
-0.10.1 built from the pinned source, where they also run the optional
+0.10.1-dev.1 built from the pinned source, where they also run the optional
 `large-result` scenario: a result of 1,046,528 characters, the server's 1 MiB
 worker response budget, received whole. The harness disables Control Center auto-launch and
 restores the prior setting afterward. These checks use a fake SDK, without a
