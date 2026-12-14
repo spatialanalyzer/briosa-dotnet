@@ -6,25 +6,25 @@ namespace beneath `Briosa.Client.Transport`, and records exact artifact, source,
 schema, descriptor, package, generation-contract, and SA-target identities.
 Verification mode regenerates into a temporary directory and fails on any drift.
 
-The pinned generation artifact is the checkpoint `0.10.1-dev.1`, which the
+The pinned generation artifact is the checkpoint `0.14.0-dev.1`, which the
 server's `targets/2024.1.0508.5/eng/New-ProtocolArtifact.ps1` builds from the
-Server 0.10.1 source revision recorded in `protocol.lock.json`:
+Server 0.14.0 candidate revision recorded in `protocol.lock.json`:
 
 ```powershell
 # From a briosa checkout at the pinned source revision:
 ./targets/2024.1.0508.5/eng/New-ProtocolArtifact.ps1 `
-  -Version 0.10.1-dev.1 `
-  -SourceRevision d405779027085b3dc26dc09c62a669820db5c164 `
+  -Version 0.14.0-dev.1 `
+  -SourceRevision 795f3dee39e8114e10e50e61f4aaf2b71e794f04 `
   -OutputDirectory C:\path\to\protocol
 
 # From this directory:
 ./eng/Import-ProtocolArtifact.ps1 `
-  -ArtifactPath C:\path\to\protocol\briosa-protocol-0.10.1-dev.1-sa-2024.1.0508.5.zip `
+  -ArtifactPath C:\path\to\protocol\briosa-protocol-0.14.0-dev.1-sa-2024.1.0508.5.zip `
   -Update `
   -SourceChannel source_commit_bootstrap
 ```
 
-The artifact's manifest declares revision 1, and the generated identity
+The artifact's manifest declares revision 3, and the generated identity
 records it. The client still requires revision 0, in installation selection and
 in live discovery (`ServerSelectionPolicy.MinimumCompatibilityRevision`), so it
 accepts Server 0.10.0 too.

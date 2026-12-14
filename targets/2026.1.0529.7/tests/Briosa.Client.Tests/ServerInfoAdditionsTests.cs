@@ -150,9 +150,9 @@ public sealed class ServerInfoAdditionsTests
     }
 
     [Fact]
-    public void TheClientRequiresRevisionZeroWhileTheArtifactDeclaresOne()
+    public void TheClientRequiresRevisionZeroWhileTheArtifactDeclaresThree()
     {
-        Assert.Equal(1U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
+        Assert.Equal(3U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
         Assert.Equal(0U, ServerSelectionPolicy.MinimumCompatibilityRevision);
     }
 

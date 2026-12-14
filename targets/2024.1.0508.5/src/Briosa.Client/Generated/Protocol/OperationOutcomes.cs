@@ -31,82 +31,99 @@ namespace Briosa.Client.Transport {
             "b2RlIqgBChJNcEV4ZWN1dGlvbkRldGFpbHMSJwoFc3RhdGUYASABKA4yGC5i",
             "cmlvc2EuTXBFeGVjdXRpb25TdGF0ZRIbCg5tcF9yZXN1bHRfY29kZRgCIAEo",
             "BUgAiAEBEjkKEW91dHB1dF9yZXRyaWV2YWxzGAMgAygLMh4uYnJpb3NhLk91",
-            "dHB1dFJldHJpZXZhbERldGFpbHNCEQoPX21wX3Jlc3VsdF9jb2RlItkBChNQ",
+            "dHB1dFJldHJpZXZhbERldGFpbHNCEQoPX21wX3Jlc3VsdF9jb2RlItUCChNQ",
             "b2xpY3lEZW5pYWxEZXRhaWxzEiYKBHJ1bGUYASABKA4yGC5icmlvc2EuUG9s",
             "aWN5RGVuaWFsUnVsZRIYCgtkZW5pZWRfZmxhZxgCIAEoCUgAiAEBEiEKFHJl",
             "cXVlc3Rfb3B0aW9uX2ZpZWxkGAMgASgJSAGIAQESHgoRYWRtaXNzaW9uX3By",
-            "b2ZpbGUYBCABKAlIAogBAUIOCgxfZGVuaWVkX2ZsYWdCFwoVX3JlcXVlc3Rf",
-            "b3B0aW9uX2ZpZWxkQhQKEl9hZG1pc3Npb25fcHJvZmlsZSKaBAoOT3BlcmF0",
-            "aW9uRXJyb3ISFAoMb3BlcmF0aW9uX2lkGAEgASgJEioKBGtpbmQYAiABKA4y",
-            "HC5icmlvc2EuT3BlcmF0aW9uRmFpbHVyZUtpbmQSFwoPZGlhZ25vc3RpY19j",
-            "b2RlGAMgASgJEh4KEXdvcmtlcl9nZW5lcmF0aW9uGAUgASgFSACIAQESNQoM",
-            "bXBfZXhlY3V0aW9uGAYgASgLMhouYnJpb3NhLk1wRXhlY3V0aW9uRGV0YWls",
-            "c0gBiAEBEjsKFWV4ZWN1dGlvbl9kaXNwb3NpdGlvbhgHIAEoDjIcLmJyaW9z",
-            "YS5FeGVjdXRpb25EaXNwb3NpdGlvbhIzChFyZWNvdmVyeV9ndWlkYW5jZRgI",
-            "IAEoDjIYLmJyaW9zYS5SZWNvdmVyeUd1aWRhbmNlEi8KD3JlcGxheV9ndWlk",
-            "YW5jZRgJIAEoDjIWLmJyaW9zYS5SZXBsYXlHdWlkYW5jZRIrCg1yZXBsYXlf",
-            "c2FmZXR5GAogASgOMhQuYnJpb3NhLlJlcGxheVNhZmV0eRI3Cg1wb2xpY3lf",
-            "ZGVuaWFsGAsgASgLMhsuYnJpb3NhLlBvbGljeURlbmlhbERldGFpbHNIAogB",
-            "AUIUChJfd29ya2VyX2dlbmVyYXRpb25CDwoNX21wX2V4ZWN1dGlvbkIQCg5f",
-            "cG9saWN5X2RlbmlhbEoECAQQBVIOcmV0cnlfZ3VpZGFuY2UqogIKEE1wRXhl",
-            "Y3V0aW9uU3RhdGUSIgoeTVBfRVhFQ1VUSU9OX1NUQVRFX1VOU1BFQ0lGSUVE",
-            "EAASIAocTVBfRVhFQ1VUSU9OX1NUQVRFX1NVQ0NFRURFRBABEiwKKE1QX0VY",
-            "RUNVVElPTl9TVEFURV9FWEVDVVRFX1NURVBfUkVKRUNURUQQAhIdChlNUF9F",
-            "WEVDVVRJT05fU1RBVEVfRkFJTEVEEAMSKQolTVBfRVhFQ1VUSU9OX1NUQVRF",
-            "X1JFU1VMVF9VTkFWQUlMQUJMRRAEEigKJE1QX0VYRUNVVElPTl9TVEFURV9B",
-            "UkdVTUVOVF9SRUpFQ1RFRBAFEiYKIk1QX0VYRUNVVElPTl9TVEFURV9QQVJU",
-            "SUFMX1NVQ0NFU1MQBiqxAQoUT3V0cHV0UmV0cmlldmFsU3RhdGUSJgoiT1VU",
-            "UFVUX1JFVFJJRVZBTF9TVEFURV9VTlNQRUNJRklFRBAAEiQKIE9VVFBVVF9S",
-            "RVRSSUVWQUxfU1RBVEVfUkVUUklFVkVEEAESKAokT1VUUFVUX1JFVFJJRVZB",
-            "TF9TVEFURV9OT1RfQVRURU1QVEVEEAISIQodT1VUUFVUX1JFVFJJRVZBTF9T",
-            "VEFURV9GQUlMRUQQAyq8AQoURXhlY3V0aW9uRGlzcG9zaXRpb24SJQohRVhF",
-            "Q1VUSU9OX0RJU1BPU0lUSU9OX1VOU1BFQ0lGSUVEEAASJQohRVhFQ1VUSU9O",
-            "X0RJU1BPU0lUSU9OX05PVF9TVEFSVEVEEAESMQotRVhFQ1VUSU9OX0RJU1BP",
-            "U0lUSU9OX1NUQVJURURfT1VUQ09NRV9VTktOT1dOEAISIwofRVhFQ1VUSU9O",
-            "X0RJU1BPU0lUSU9OX0NPTVBMRVRFRBADKtsBChBSZWNvdmVyeUd1aWRhbmNl",
-            "EiEKHVJFQ09WRVJZX0dVSURBTkNFX1VOU1BFQ0lGSUVEEAASGgoWUkVDT1ZF",
-            "UllfR1VJREFOQ0VfTk9ORRABEigKJFJFQ09WRVJZX0dVSURBTkNFX1dBSVRf",
-            "Rk9SX1JFQURJTkVTUxACEigKJFJFQ09WRVJZX0dVSURBTkNFX1dPUktFUl9S",
-            "RVBMQUNFTUVOVBADEjQKMFJFQ09WRVJZX0dVSURBTkNFX09QRVJBVE9SX0lO",
-            "VEVSVkVOVElPTl9SRVFVSVJFRBAEKqEBCg5SZXBsYXlHdWlkYW5jZRIfChtS",
-            "RVBMQVlfR1VJREFOQ0VfVU5TUEVDSUZJRUQQABIhCh1SRVBMQVlfR1VJREFO",
-            "Q0VfRE9fTk9UX1JFUExBWRABEh4KGlJFUExBWV9HVUlEQU5DRV9NQVlfUkVQ",
-            "TEFZEAISKwonUkVQTEFZX0dVSURBTkNFX1JFQ09OQ0lMRV9CRUZPUkVfUkVQ",
-            "TEFZEAMqegoMUmVwbGF5U2FmZXR5Eh0KGVJFUExBWV9TQUZFVFlfVU5TUEVD",
-            "SUZJRUQQABIWChJSRVBMQVlfU0FGRVRZX1NBRkUQARIYChRSRVBMQVlfU0FG",
-            "RVRZX1VOU0FGRRACEhkKFVJFUExBWV9TQUZFVFlfVU5LTk9XThADKtEGChRP",
-            "cGVyYXRpb25GYWlsdXJlS2luZBImCiJPUEVSQVRJT05fRkFJTFVSRV9LSU5E",
-            "X1VOU1BFQ0lGSUVEEAASJQohT1BFUkFUSU9OX0ZBSUxVUkVfS0lORF9WQUxJ",
-            "REFUSU9OEAESJgoiT1BFUkFUSU9OX0ZBSUxVUkVfS0lORF9VTlNVUFBPUlRF",
-            "RBACEjcKM09QRVJBVElPTl9GQUlMVVJFX0tJTkRfU1BBVElBTF9BTkFMWVpF",
-            "Ul9VTkFWQUlMQUJMRRADEi0KKU9QRVJBVElPTl9GQUlMVVJFX0tJTkRfV09S",
-            "S0VSX1VOQVZBSUxBQkxFEAQSKwonT1BFUkFUSU9OX0ZBSUxVUkVfS0lORF9D",
-            "QUxMRVJfQ0FOQ0VMTEVEEAUSMwovT1BFUkFUSU9OX0ZBSUxVUkVfS0lORF9D",
-            "QUxMRVJfREVBRExJTkVfRVhDRUVERUQQBhIyCi5PUEVSQVRJT05fRkFJTFVS",
-            "RV9LSU5EX1dPUktFUl9XQVRDSERPR19USU1FT1VUEAcSKQolT1BFUkFUSU9O",
-            "X0ZBSUxVUkVfS0lORF9XT1JLRVJfRkFJTFVSRRAIEjAKLE9QRVJBVElPTl9G",
-            "QUlMVVJFX0tJTkRfRVhFQ1VURV9TVEVQX1JFSkVDVEVEEAkSJQohT1BFUkFU",
-            "SU9OX0ZBSUxVUkVfS0lORF9NUF9GQUlMVVJFEAoSMwovT1BFUkFUSU9OX0ZB",
-            "SUxVUkVfS0lORF9PVVRQVVRfUkVUUklFVkFMX0ZBSUxVUkUQCxIjCh9PUEVS",
-            "QVRJT05fRkFJTFVSRV9LSU5EX0lOVEVSTkFMEAwSKAokT1BFUkFUSU9OX0ZB",
-            "SUxVUkVfS0lORF9QT0xJQ1lfREVOSUVEEA0SNgoyT1BFUkFUSU9OX0ZBSUxV",
-            "UkVfS0lORF9NUF9SRVNVTFRfUkVUUklFVkFMX0ZBSUxVUkUQDhIwCixPUEVS",
-            "QVRJT05fRkFJTFVSRV9LSU5EX1NES19BUkdVTUVOVF9SRUpFQ1RFRBAPEiUK",
-            "IU9QRVJBVElPTl9GQUlMVVJFX0tJTkRfT1ZFUkxPQURFRBAQEisKJ09QRVJB",
-            "VElPTl9GQUlMVVJFX0tJTkRfU0RLX0NBTExfRkFVTFRFRBARKtkBChBQb2xp",
-            "Y3lEZW5pYWxSdWxlEiIKHlBPTElDWV9ERU5JQUxfUlVMRV9VTlNQRUNJRklF",
-            "RBAAEh4KGlBPTElDWV9ERU5JQUxfUlVMRV9QUk9GSUxFEAESGwoXUE9MSUNZ",
-            "X0RFTklBTF9SVUxFX0ZMQUcQAhIfChtQT0xJQ1lfREVOSUFMX1JVTEVfT1ZF",
-            "UlJJREUQAxIgChxQT0xJQ1lfREVOSUFMX1JVTEVfRVhDTFVTSVZFEAQSIQod",
-            "UE9MSUNZX0RFTklBTF9SVUxFX1VOUkVWSUVXRUQQBUIJqgIGQnJpb3NhYgZw",
-            "cm90bzM="));
+            "b2ZpbGUYBCABKAlIAogBARIlChhjYWxsZXJfYWRtaXNzaW9uX3Byb2ZpbGUY",
+            "BSABKAlIA4gBARIfChJjYWxsZXJfZGVuaWVkX2ZsYWcYBiABKAlIBIgBAUIO",
+            "CgxfZGVuaWVkX2ZsYWdCFwoVX3JlcXVlc3Rfb3B0aW9uX2ZpZWxkQhQKEl9h",
+            "ZG1pc3Npb25fcHJvZmlsZUIbChlfY2FsbGVyX2FkbWlzc2lvbl9wcm9maWxl",
+            "QhUKE19jYWxsZXJfZGVuaWVkX2ZsYWciYgoYUmVxdWVzdFZhbGlkYXRpb25E",
+            "ZXRhaWxzEhIKCmZpZWxkX3BhdGgYASABKAkSMgoKY29uc3RyYWludBgCIAEo",
+            "DjIeLmJyaW9zYS5SZXF1ZXN0RmllbGRDb25zdHJhaW50IvQECg5PcGVyYXRp",
+            "b25FcnJvchIUCgxvcGVyYXRpb25faWQYASABKAkSKgoEa2luZBgCIAEoDjIc",
+            "LmJyaW9zYS5PcGVyYXRpb25GYWlsdXJlS2luZBIXCg9kaWFnbm9zdGljX2Nv",
+            "ZGUYAyABKAkSHgoRd29ya2VyX2dlbmVyYXRpb24YBSABKAVIAIgBARI1Cgxt",
+            "cF9leGVjdXRpb24YBiABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxz",
+            "SAGIAQESOwoVZXhlY3V0aW9uX2Rpc3Bvc2l0aW9uGAcgASgOMhwuYnJpb3Nh",
+            "LkV4ZWN1dGlvbkRpc3Bvc2l0aW9uEjMKEXJlY292ZXJ5X2d1aWRhbmNlGAgg",
+            "ASgOMhguYnJpb3NhLlJlY292ZXJ5R3VpZGFuY2USLwoPcmVwbGF5X2d1aWRh",
+            "bmNlGAkgASgOMhYuYnJpb3NhLlJlcGxheUd1aWRhbmNlEisKDXJlcGxheV9z",
+            "YWZldHkYCiABKA4yFC5icmlvc2EuUmVwbGF5U2FmZXR5EjcKDXBvbGljeV9k",
+            "ZW5pYWwYCyABKAsyGy5icmlvc2EuUG9saWN5RGVuaWFsRGV0YWlsc0gCiAEB",
+            "EkEKEnJlcXVlc3RfdmFsaWRhdGlvbhgMIAEoCzIgLmJyaW9zYS5SZXF1ZXN0",
+            "VmFsaWRhdGlvbkRldGFpbHNIA4gBAUIUChJfd29ya2VyX2dlbmVyYXRpb25C",
+            "DwoNX21wX2V4ZWN1dGlvbkIQCg5fcG9saWN5X2RlbmlhbEIVChNfcmVxdWVz",
+            "dF92YWxpZGF0aW9uSgQIBBAFUg5yZXRyeV9ndWlkYW5jZSqiAgoQTXBFeGVj",
+            "dXRpb25TdGF0ZRIiCh5NUF9FWEVDVVRJT05fU1RBVEVfVU5TUEVDSUZJRUQQ",
+            "ABIgChxNUF9FWEVDVVRJT05fU1RBVEVfU1VDQ0VFREVEEAESLAooTVBfRVhF",
+            "Q1VUSU9OX1NUQVRFX0VYRUNVVEVfU1RFUF9SRUpFQ1RFRBACEh0KGU1QX0VY",
+            "RUNVVElPTl9TVEFURV9GQUlMRUQQAxIpCiVNUF9FWEVDVVRJT05fU1RBVEVf",
+            "UkVTVUxUX1VOQVZBSUxBQkxFEAQSKAokTVBfRVhFQ1VUSU9OX1NUQVRFX0FS",
+            "R1VNRU5UX1JFSkVDVEVEEAUSJgoiTVBfRVhFQ1VUSU9OX1NUQVRFX1BBUlRJ",
+            "QUxfU1VDQ0VTUxAGKrEBChRPdXRwdXRSZXRyaWV2YWxTdGF0ZRImCiJPVVRQ",
+            "VVRfUkVUUklFVkFMX1NUQVRFX1VOU1BFQ0lGSUVEEAASJAogT1VUUFVUX1JF",
+            "VFJJRVZBTF9TVEFURV9SRVRSSUVWRUQQARIoCiRPVVRQVVRfUkVUUklFVkFM",
+            "X1NUQVRFX05PVF9BVFRFTVBURUQQAhIhCh1PVVRQVVRfUkVUUklFVkFMX1NU",
+            "QVRFX0ZBSUxFRBADKrwBChRFeGVjdXRpb25EaXNwb3NpdGlvbhIlCiFFWEVD",
+            "VVRJT05fRElTUE9TSVRJT05fVU5TUEVDSUZJRUQQABIlCiFFWEVDVVRJT05f",
+            "RElTUE9TSVRJT05fTk9UX1NUQVJURUQQARIxCi1FWEVDVVRJT05fRElTUE9T",
+            "SVRJT05fU1RBUlRFRF9PVVRDT01FX1VOS05PV04QAhIjCh9FWEVDVVRJT05f",
+            "RElTUE9TSVRJT05fQ09NUExFVEVEEAMq2wEKEFJlY292ZXJ5R3VpZGFuY2US",
+            "IQodUkVDT1ZFUllfR1VJREFOQ0VfVU5TUEVDSUZJRUQQABIaChZSRUNPVkVS",
+            "WV9HVUlEQU5DRV9OT05FEAESKAokUkVDT1ZFUllfR1VJREFOQ0VfV0FJVF9G",
+            "T1JfUkVBRElORVNTEAISKAokUkVDT1ZFUllfR1VJREFOQ0VfV09SS0VSX1JF",
+            "UExBQ0VNRU5UEAMSNAowUkVDT1ZFUllfR1VJREFOQ0VfT1BFUkFUT1JfSU5U",
+            "RVJWRU5USU9OX1JFUVVJUkVEEAQqoQEKDlJlcGxheUd1aWRhbmNlEh8KG1JF",
+            "UExBWV9HVUlEQU5DRV9VTlNQRUNJRklFRBAAEiEKHVJFUExBWV9HVUlEQU5D",
+            "RV9ET19OT1RfUkVQTEFZEAESHgoaUkVQTEFZX0dVSURBTkNFX01BWV9SRVBM",
+            "QVkQAhIrCidSRVBMQVlfR1VJREFOQ0VfUkVDT05DSUxFX0JFRk9SRV9SRVBM",
+            "QVkQAyp6CgxSZXBsYXlTYWZldHkSHQoZUkVQTEFZX1NBRkVUWV9VTlNQRUNJ",
+            "RklFRBAAEhYKElJFUExBWV9TQUZFVFlfU0FGRRABEhgKFFJFUExBWV9TQUZF",
+            "VFlfVU5TQUZFEAISGQoVUkVQTEFZX1NBRkVUWV9VTktOT1dOEAMq0QYKFE9w",
+            "ZXJhdGlvbkZhaWx1cmVLaW5kEiYKIk9QRVJBVElPTl9GQUlMVVJFX0tJTkRf",
+            "VU5TUEVDSUZJRUQQABIlCiFPUEVSQVRJT05fRkFJTFVSRV9LSU5EX1ZBTElE",
+            "QVRJT04QARImCiJPUEVSQVRJT05fRkFJTFVSRV9LSU5EX1VOU1VQUE9SVEVE",
+            "EAISNwozT1BFUkFUSU9OX0ZBSUxVUkVfS0lORF9TUEFUSUFMX0FOQUxZWkVS",
+            "X1VOQVZBSUxBQkxFEAMSLQopT1BFUkFUSU9OX0ZBSUxVUkVfS0lORF9XT1JL",
+            "RVJfVU5BVkFJTEFCTEUQBBIrCidPUEVSQVRJT05fRkFJTFVSRV9LSU5EX0NB",
+            "TExFUl9DQU5DRUxMRUQQBRIzCi9PUEVSQVRJT05fRkFJTFVSRV9LSU5EX0NB",
+            "TExFUl9ERUFETElORV9FWENFRURFRBAGEjIKLk9QRVJBVElPTl9GQUlMVVJF",
+            "X0tJTkRfV09SS0VSX1dBVENIRE9HX1RJTUVPVVQQBxIpCiVPUEVSQVRJT05f",
+            "RkFJTFVSRV9LSU5EX1dPUktFUl9GQUlMVVJFEAgSMAosT1BFUkFUSU9OX0ZB",
+            "SUxVUkVfS0lORF9FWEVDVVRFX1NURVBfUkVKRUNURUQQCRIlCiFPUEVSQVRJ",
+            "T05fRkFJTFVSRV9LSU5EX01QX0ZBSUxVUkUQChIzCi9PUEVSQVRJT05fRkFJ",
+            "TFVSRV9LSU5EX09VVFBVVF9SRVRSSUVWQUxfRkFJTFVSRRALEiMKH09QRVJB",
+            "VElPTl9GQUlMVVJFX0tJTkRfSU5URVJOQUwQDBIoCiRPUEVSQVRJT05fRkFJ",
+            "TFVSRV9LSU5EX1BPTElDWV9ERU5JRUQQDRI2CjJPUEVSQVRJT05fRkFJTFVS",
+            "RV9LSU5EX01QX1JFU1VMVF9SRVRSSUVWQUxfRkFJTFVSRRAOEjAKLE9QRVJB",
+            "VElPTl9GQUlMVVJFX0tJTkRfU0RLX0FSR1VNRU5UX1JFSkVDVEVEEA8SJQoh",
+            "T1BFUkFUSU9OX0ZBSUxVUkVfS0lORF9PVkVSTE9BREVEEBASKwonT1BFUkFU",
+            "SU9OX0ZBSUxVUkVfS0lORF9TREtfQ0FMTF9GQVVMVEVEEBEqpAIKEFBvbGlj",
+            "eURlbmlhbFJ1bGUSIgoeUE9MSUNZX0RFTklBTF9SVUxFX1VOU1BFQ0lGSUVE",
+            "EAASHgoaUE9MSUNZX0RFTklBTF9SVUxFX1BST0ZJTEUQARIbChdQT0xJQ1lf",
+            "REVOSUFMX1JVTEVfRkxBRxACEh8KG1BPTElDWV9ERU5JQUxfUlVMRV9PVkVS",
+            "UklERRADEiAKHFBPTElDWV9ERU5JQUxfUlVMRV9FWENMVVNJVkUQBBIhCh1Q",
+            "T0xJQ1lfREVOSUFMX1JVTEVfVU5SRVZJRVdFRBAFEiUKIVBPTElDWV9ERU5J",
+            "QUxfUlVMRV9DQUxMRVJfUFJPRklMRRAGEiIKHlBPTElDWV9ERU5JQUxfUlVM",
+            "RV9DQUxMRVJfRkxBRxAHKuUCChZSZXF1ZXN0RmllbGRDb25zdHJhaW50EigK",
+            "JFJFUVVFU1RfRklFTERfQ09OU1RSQUlOVF9VTlNQRUNJRklFRBAAEiUKIVJF",
+            "UVVFU1RfRklFTERfQ09OU1RSQUlOVF9SRVFVSVJFRBABEiYKIlJFUVVFU1Rf",
+            "RklFTERfQ09OU1RSQUlOVF9OT1RfQkxBTksQAhImCiJSRVFVRVNUX0ZJRUxE",
+            "X0NPTlNUUkFJTlRfTk9UX0VNUFRZEAMSKgomUkVRVUVTVF9GSUVMRF9DT05T",
+            "VFJBSU5UX0VMRU1FTlRfQ09VTlQQBBIiCh5SRVFVRVNUX0ZJRUxEX0NPTlNU",
+            "UkFJTlRfUkFOR0UQBRItCilSRVFVRVNUX0ZJRUxEX0NPTlNUUkFJTlRfU1VQ",
+            "UE9SVEVEX0NIT0lDRRAGEisKJ1JFUVVFU1RfRklFTERfQ09OU1RSQUlOVF9P",
+            "TkVPRl9SRVFVSVJFRBAHQgmqAgZCcmlvc2FiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
-          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Briosa.Client.Transport.MpExecutionState), typeof(global::Briosa.Client.Transport.OutputRetrievalState), typeof(global::Briosa.Client.Transport.ExecutionDisposition), typeof(global::Briosa.Client.Transport.RecoveryGuidance), typeof(global::Briosa.Client.Transport.ReplayGuidance), typeof(global::Briosa.Client.Transport.ReplaySafety), typeof(global::Briosa.Client.Transport.OperationFailureKind), typeof(global::Briosa.Client.Transport.PolicyDenialRule), }, null, new pbr::GeneratedClrTypeInfo[] {
+          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Briosa.Client.Transport.MpExecutionState), typeof(global::Briosa.Client.Transport.OutputRetrievalState), typeof(global::Briosa.Client.Transport.ExecutionDisposition), typeof(global::Briosa.Client.Transport.RecoveryGuidance), typeof(global::Briosa.Client.Transport.ReplayGuidance), typeof(global::Briosa.Client.Transport.ReplaySafety), typeof(global::Briosa.Client.Transport.OperationFailureKind), typeof(global::Briosa.Client.Transport.PolicyDenialRule), typeof(global::Briosa.Client.Transport.RequestFieldConstraint), }, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.OutputRetrievalDetails), global::Briosa.Client.Transport.OutputRetrievalDetails.Parser, new[]{ "FieldName", "State", "DiagnosticCode" }, new[]{ "DiagnosticCode" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.MpExecutionDetails), global::Briosa.Client.Transport.MpExecutionDetails.Parser, new[]{ "State", "MpResultCode", "OutputRetrievals" }, new[]{ "MpResultCode" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.PolicyDenialDetails), global::Briosa.Client.Transport.PolicyDenialDetails.Parser, new[]{ "Rule", "DeniedFlag", "RequestOptionField", "AdmissionProfile" }, new[]{ "DeniedFlag", "RequestOptionField", "AdmissionProfile" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.OperationError), global::Briosa.Client.Transport.OperationError.Parser, new[]{ "OperationId", "Kind", "DiagnosticCode", "WorkerGeneration", "MpExecution", "ExecutionDisposition", "RecoveryGuidance", "ReplayGuidance", "ReplaySafety", "PolicyDenial" }, new[]{ "WorkerGeneration", "MpExecution", "PolicyDenial" }, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.PolicyDenialDetails), global::Briosa.Client.Transport.PolicyDenialDetails.Parser, new[]{ "Rule", "DeniedFlag", "RequestOptionField", "AdmissionProfile", "CallerAdmissionProfile", "CallerDeniedFlag" }, new[]{ "DeniedFlag", "RequestOptionField", "AdmissionProfile", "CallerAdmissionProfile", "CallerDeniedFlag" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.RequestValidationDetails), global::Briosa.Client.Transport.RequestValidationDetails.Parser, new[]{ "FieldPath", "Constraint" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.OperationError), global::Briosa.Client.Transport.OperationError.Parser, new[]{ "OperationId", "Kind", "DiagnosticCode", "WorkerGeneration", "MpExecution", "ExecutionDisposition", "RecoveryGuidance", "ReplayGuidance", "ReplaySafety", "PolicyDenial", "RequestValidation" }, new[]{ "WorkerGeneration", "MpExecution", "PolicyDenial", "RequestValidation" }, null, null, null)
           }));
     }
     #endregion
@@ -218,10 +235,12 @@ namespace Briosa.Client.Transport {
 
   /// <summary>
   /// The step of the active admission policy that denied a call or an operation.
-  /// Each value names the same step as one denied value of OperationAdmission in
-  /// discovery: PROFILE and DENIED_PROFILE, FLAG and DENIED_FLAG, OVERRIDE and
-  /// DENIED_OVERRIDE, EXCLUSIVE and DENIED_EXCLUSIVE, UNREVIEWED and
-  /// DENIED_UNREVIEWED. The numbers differ, so match the two enums by name.
+  /// Each value up to UNREVIEWED names the same step as one denied value of
+  /// OperationAdmission in discovery: PROFILE and DENIED_PROFILE, FLAG and
+  /// DENIED_FLAG, OVERRIDE and DENIED_OVERRIDE, EXCLUSIVE and DENIED_EXCLUSIVE,
+  /// UNREVIEWED and DENIED_UNREVIEWED. The numbers differ, so match the two enums
+  /// by name. The CALLER_ values name the caller's own restriction, which only a
+  /// call carries, so discovery has no matching value.
   /// </summary>
   public enum PolicyDenialRule {
     [pbr::OriginalName("POLICY_DENIAL_RULE_UNSPECIFIED")] Unspecified = 0,
@@ -248,6 +267,74 @@ namespace Briosa.Client.Transport {
     /// cannot be read against the operation's reviewed request options.
     /// </summary>
     [pbr::OriginalName("POLICY_DENIAL_RULE_UNREVIEWED")] Unreviewed = 5,
+    /// <summary>
+    /// The server's configuration admitted the call, and the profile named by the
+    /// caller's own briosa-caller-restriction request header does not admit every
+    /// effective risk flag of the request, or its read-only effect filter excludes
+    /// the operation. No flag set to allow and no override widens the caller's
+    /// profile. Server 0.10.2 and later.
+    /// </summary>
+    [pbr::OriginalName("POLICY_DENIAL_RULE_CALLER_PROFILE")] CallerProfile = 6,
+    /// <summary>
+    /// The server's configuration admitted the call, and the caller's own
+    /// briosa-caller-restriction request header denies one of the request's
+    /// effective risk flags. Server 0.10.2 and later.
+    /// </summary>
+    [pbr::OriginalName("POLICY_DENIAL_RULE_CALLER_FLAG")] CallerFlag = 7,
+  }
+
+  /// <summary>
+  /// The constraint a request field did not meet. Each value names one kind of
+  /// check the server makes while it reads a request, before anything is
+  /// dispatched. A newer server can send a value that an older client does not
+  /// know; such a client can still use field_path.
+  /// </summary>
+  public enum RequestFieldConstraint {
+    [pbr::OriginalName("REQUEST_FIELD_CONSTRAINT_UNSPECIFIED")] Unspecified = 0,
+    /// <summary>
+    /// The field must be set, and it is absent. It is a message field, or a
+    /// field with explicit presence (proto3 optional) whose presence the
+    /// operation checks. Some fields are required only when another field of the
+    /// request turns on the behavior that uses them.
+    /// </summary>
+    [pbr::OriginalName("REQUEST_FIELD_CONSTRAINT_REQUIRED")] Required = 1,
+    /// <summary>
+    /// The string must contain a character other than whitespace. An operation
+    /// that does not check a string's presence reads an absent string as empty,
+    /// so an absent string can fail this check instead of REQUIRED.
+    /// </summary>
+    [pbr::OriginalName("REQUEST_FIELD_CONSTRAINT_NOT_BLANK")] NotBlank = 2,
+    /// <summary>
+    /// The repeated field must have at least one element.
+    /// </summary>
+    [pbr::OriginalName("REQUEST_FIELD_CONSTRAINT_NOT_EMPTY")] NotEmpty = 3,
+    /// <summary>
+    /// The repeated field must have the exact number of elements the value
+    /// needs, for example 16 for a transform.
+    /// </summary>
+    [pbr::OriginalName("REQUEST_FIELD_CONSTRAINT_ELEMENT_COUNT")] ElementCount = 4,
+    /// <summary>
+    /// The number must be in the range the target accepts, for example 0 to 255
+    /// for a color channel.
+    /// </summary>
+    [pbr::OriginalName("REQUEST_FIELD_CONSTRAINT_RANGE")] Range = 5,
+    /// <summary>
+    /// The field must hold a choice this operation supports on this target. For
+    /// an enum field, a number the schema does not define and a defined value the
+    /// operation does not accept fail this check. Each operation decides whether
+    /// UNSPECIFIED fails it: some read UNSPECIFIED as the operation's default. A
+    /// string field that names a target choice, such as an instrument type name,
+    /// fails it for a name the target does not define. A name joined with "::"
+    /// in a reference list or embedded report destination fails it for an
+    /// embedded "::" or a leading or trailing colon. A Boolean field fails it
+    /// for a value the operation cannot carry out on this target.
+    /// </summary>
+    [pbr::OriginalName("REQUEST_FIELD_CONSTRAINT_SUPPORTED_CHOICE")] SupportedChoice = 6,
+    /// <summary>
+    /// One field of a oneof must be set. field_path names the message that holds
+    /// the oneof.
+    /// </summary>
+    [pbr::OriginalName("REQUEST_FIELD_CONSTRAINT_ONEOF_REQUIRED")] OneofRequired = 7,
   }
 
   #endregion
@@ -827,6 +914,7 @@ namespace Briosa.Client.Transport {
   /// Value-free detail of a policy denial, shared by a denied call and by
   /// discovery. Server 0.10.1 and later send it. Server 0.10.0 does not, and
   /// clients built for Server 0.10.0, such as the 0.5.0 clients, ignore it.
+  /// Discovery never reports a CALLER_ rule.
   /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class PolicyDenialDetails : pb::IMessage<PolicyDenialDetails>
@@ -867,6 +955,8 @@ namespace Briosa.Client.Transport {
       deniedFlag_ = other.deniedFlag_;
       requestOptionField_ = other.requestOptionField_;
       admissionProfile_ = other.admissionProfile_;
+      callerAdmissionProfile_ = other.callerAdmissionProfile_;
+      callerDeniedFlag_ = other.callerDeniedFlag_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -933,7 +1023,8 @@ namespace Briosa.Client.Transport {
     /// request turns on several options with the deciding effect, it names the
     /// first in the server's reviewed order, which need not be the only cause.
     /// Absent when the operation's reviewed row decided, and when the request could
-    /// not be read against its reviewed options.
+    /// not be read against its reviewed options. The CALLER_ rules set it in the
+    /// same way.
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -986,6 +1077,70 @@ namespace Briosa.Client.Transport {
       admissionProfile_ = null;
     }
 
+    /// <summary>Field number for the "caller_admission_profile" field.</summary>
+    public const int CallerAdmissionProfileFieldNumber = 5;
+    private readonly static string CallerAdmissionProfileDefaultValue = "";
+
+    private string callerAdmissionProfile_;
+    /// <summary>
+    /// The profile the caller's own restriction named: read-only, standard,
+    /// device, or full. Present exactly when rule is CALLER_PROFILE. It is never the
+    /// server's profile, which admitted the call. Server 0.10.2 and later.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string CallerAdmissionProfile {
+      get { return callerAdmissionProfile_ ?? CallerAdmissionProfileDefaultValue; }
+      set {
+        callerAdmissionProfile_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "caller_admission_profile" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasCallerAdmissionProfile {
+      get { return callerAdmissionProfile_ != null; }
+    }
+    /// <summary>Clears the value of the "caller_admission_profile" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearCallerAdmissionProfile() {
+      callerAdmissionProfile_ = null;
+    }
+
+    /// <summary>Field number for the "caller_denied_flag" field.</summary>
+    public const int CallerDeniedFlagFieldNumber = 6;
+    private readonly static string CallerDeniedFlagDefaultValue = "";
+
+    private string callerDeniedFlag_;
+    /// <summary>
+    /// The risk flag the caller's own restriction denied that decided, as the
+    /// lowercase suffix of its OperationRiskFlag value name, like denied_flag.
+    /// Present exactly when rule is CALLER_FLAG. When the caller denies several of
+    /// the request's flags, it names the first in OperationRiskFlag declaration
+    /// order. Server 0.10.2 and later.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string CallerDeniedFlag {
+      get { return callerDeniedFlag_ ?? CallerDeniedFlagDefaultValue; }
+      set {
+        callerDeniedFlag_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+    /// <summary>Gets whether the "caller_denied_flag" field is set</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HasCallerDeniedFlag {
+      get { return callerDeniedFlag_ != null; }
+    }
+    /// <summary>Clears the value of the "caller_denied_flag" field</summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void ClearCallerDeniedFlag() {
+      callerDeniedFlag_ = null;
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1005,6 +1160,8 @@ namespace Briosa.Client.Transport {
       if (DeniedFlag != other.DeniedFlag) return false;
       if (RequestOptionField != other.RequestOptionField) return false;
       if (AdmissionProfile != other.AdmissionProfile) return false;
+      if (CallerAdmissionProfile != other.CallerAdmissionProfile) return false;
+      if (CallerDeniedFlag != other.CallerDeniedFlag) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1016,6 +1173,8 @@ namespace Briosa.Client.Transport {
       if (HasDeniedFlag) hash ^= DeniedFlag.GetHashCode();
       if (HasRequestOptionField) hash ^= RequestOptionField.GetHashCode();
       if (HasAdmissionProfile) hash ^= AdmissionProfile.GetHashCode();
+      if (HasCallerAdmissionProfile) hash ^= CallerAdmissionProfile.GetHashCode();
+      if (HasCallerDeniedFlag) hash ^= CallerDeniedFlag.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1050,6 +1209,14 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(34);
         output.WriteString(AdmissionProfile);
       }
+      if (HasCallerAdmissionProfile) {
+        output.WriteRawTag(42);
+        output.WriteString(CallerAdmissionProfile);
+      }
+      if (HasCallerDeniedFlag) {
+        output.WriteRawTag(50);
+        output.WriteString(CallerDeniedFlag);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1076,6 +1243,14 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(34);
         output.WriteString(AdmissionProfile);
       }
+      if (HasCallerAdmissionProfile) {
+        output.WriteRawTag(42);
+        output.WriteString(CallerAdmissionProfile);
+      }
+      if (HasCallerDeniedFlag) {
+        output.WriteRawTag(50);
+        output.WriteString(CallerDeniedFlag);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1097,6 +1272,12 @@ namespace Briosa.Client.Transport {
       }
       if (HasAdmissionProfile) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(AdmissionProfile);
+      }
+      if (HasCallerAdmissionProfile) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(CallerAdmissionProfile);
+      }
+      if (HasCallerDeniedFlag) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(CallerDeniedFlag);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1121,6 +1302,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasAdmissionProfile) {
         AdmissionProfile = other.AdmissionProfile;
+      }
+      if (other.HasCallerAdmissionProfile) {
+        CallerAdmissionProfile = other.CallerAdmissionProfile;
+      }
+      if (other.HasCallerDeniedFlag) {
+        CallerDeniedFlag = other.CallerDeniedFlag;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1155,6 +1342,14 @@ namespace Briosa.Client.Transport {
           }
           case 34: {
             AdmissionProfile = input.ReadString();
+            break;
+          }
+          case 42: {
+            CallerAdmissionProfile = input.ReadString();
+            break;
+          }
+          case 50: {
+            CallerDeniedFlag = input.ReadString();
             break;
           }
         }
@@ -1192,6 +1387,259 @@ namespace Briosa.Client.Transport {
             AdmissionProfile = input.ReadString();
             break;
           }
+          case 42: {
+            CallerAdmissionProfile = input.ReadString();
+            break;
+          }
+          case 50: {
+            CallerDeniedFlag = input.ReadString();
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  /// <summary>
+  /// Value-free detail of a request that failed validation: which field, and
+  /// which constraint. It never carries the value the request sent.
+  /// </summary>
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class RequestValidationDetails : pb::IMessage<RequestValidationDetails>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<RequestValidationDetails> _parser = new pb::MessageParser<RequestValidationDetails>(() => new RequestValidationDetails());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<RequestValidationDetails> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Briosa.Client.Transport.OperationOutcomesReflection.Descriptor.MessageTypes[3]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RequestValidationDetails() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RequestValidationDetails(RequestValidationDetails other) : this() {
+      fieldPath_ = other.fieldPath_;
+      constraint_ = other.constraint_;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RequestValidationDetails Clone() {
+      return new RequestValidationDetails(this);
+    }
+
+    /// <summary>Field number for the "field_path" field.</summary>
+    public const int FieldPathFieldNumber = 1;
+    private string fieldPath_ = "";
+    /// <summary>
+    /// The request field, as protobuf field names separated by dots from the
+    /// request message down, for example "point_name.target_name". A path through
+    /// a repeated message field names the element's field without an index, for
+    /// example "objects.object_type" for any element of objects.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string FieldPath {
+      get { return fieldPath_; }
+      set {
+        fieldPath_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "constraint" field.</summary>
+    public const int ConstraintFieldNumber = 2;
+    private global::Briosa.Client.Transport.RequestFieldConstraint constraint_ = global::Briosa.Client.Transport.RequestFieldConstraint.Unspecified;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.RequestFieldConstraint Constraint {
+      get { return constraint_; }
+      set {
+        constraint_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as RequestValidationDetails);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(RequestValidationDetails other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (FieldPath != other.FieldPath) return false;
+      if (Constraint != other.Constraint) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (FieldPath.Length != 0) hash ^= FieldPath.GetHashCode();
+      if (Constraint != global::Briosa.Client.Transport.RequestFieldConstraint.Unspecified) hash ^= Constraint.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (FieldPath.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(FieldPath);
+      }
+      if (Constraint != global::Briosa.Client.Transport.RequestFieldConstraint.Unspecified) {
+        output.WriteRawTag(16);
+        output.WriteEnum((int) Constraint);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (FieldPath.Length != 0) {
+        output.WriteRawTag(10);
+        output.WriteString(FieldPath);
+      }
+      if (Constraint != global::Briosa.Client.Transport.RequestFieldConstraint.Unspecified) {
+        output.WriteRawTag(16);
+        output.WriteEnum((int) Constraint);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (FieldPath.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(FieldPath);
+      }
+      if (Constraint != global::Briosa.Client.Transport.RequestFieldConstraint.Unspecified) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Constraint);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(RequestValidationDetails other) {
+      if (other == null) {
+        return;
+      }
+      if (other.FieldPath.Length != 0) {
+        FieldPath = other.FieldPath;
+      }
+      if (other.Constraint != global::Briosa.Client.Transport.RequestFieldConstraint.Unspecified) {
+        Constraint = other.Constraint;
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            FieldPath = input.ReadString();
+            break;
+          }
+          case 16: {
+            Constraint = (global::Briosa.Client.Transport.RequestFieldConstraint) input.ReadEnum();
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            FieldPath = input.ReadString();
+            break;
+          }
+          case 16: {
+            Constraint = (global::Briosa.Client.Transport.RequestFieldConstraint) input.ReadEnum();
+            break;
+          }
         }
       }
     }
@@ -1218,7 +1666,7 @@ namespace Briosa.Client.Transport {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Briosa.Client.Transport.OperationOutcomesReflection.Descriptor.MessageTypes[3]; }
+      get { return global::Briosa.Client.Transport.OperationOutcomesReflection.Descriptor.MessageTypes[4]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1249,6 +1697,7 @@ namespace Briosa.Client.Transport {
       replayGuidance_ = other.replayGuidance_;
       replaySafety_ = other.replaySafety_;
       policyDenial_ = other.policyDenial_ != null ? other.policyDenial_.Clone() : null;
+      requestValidation_ = other.requestValidation_ != null ? other.requestValidation_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1398,6 +1847,26 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "request_validation" field.</summary>
+    public const int RequestValidationFieldNumber = 12;
+    private global::Briosa.Client.Transport.RequestValidationDetails requestValidation_;
+    /// <summary>
+    /// The first request field the server found invalid, and the constraint it
+    /// did not meet. Server 0.10.2 and later set it only on VALIDATION failures,
+    /// and only when the failed check belongs to one request field; other
+    /// validation failures leave it absent. The server stops at the first invalid
+    /// field, so the request can have others. Earlier servers do not set it, and
+    /// clients built for them ignore it.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.RequestValidationDetails RequestValidation {
+      get { return requestValidation_; }
+      set {
+        requestValidation_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1423,6 +1892,7 @@ namespace Briosa.Client.Transport {
       if (ReplayGuidance != other.ReplayGuidance) return false;
       if (ReplaySafety != other.ReplaySafety) return false;
       if (!object.Equals(PolicyDenial, other.PolicyDenial)) return false;
+      if (!object.Equals(RequestValidation, other.RequestValidation)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1440,6 +1910,7 @@ namespace Briosa.Client.Transport {
       if (ReplayGuidance != global::Briosa.Client.Transport.ReplayGuidance.Unspecified) hash ^= ReplayGuidance.GetHashCode();
       if (ReplaySafety != global::Briosa.Client.Transport.ReplaySafety.Unspecified) hash ^= ReplaySafety.GetHashCode();
       if (policyDenial_ != null) hash ^= PolicyDenial.GetHashCode();
+      if (requestValidation_ != null) hash ^= RequestValidation.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1498,6 +1969,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(90);
         output.WriteMessage(PolicyDenial);
       }
+      if (requestValidation_ != null) {
+        output.WriteRawTag(98);
+        output.WriteMessage(RequestValidation);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1548,6 +2023,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(90);
         output.WriteMessage(PolicyDenial);
       }
+      if (requestValidation_ != null) {
+        output.WriteRawTag(98);
+        output.WriteMessage(RequestValidation);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1587,6 +2066,9 @@ namespace Briosa.Client.Transport {
       }
       if (policyDenial_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(PolicyDenial);
+      }
+      if (requestValidation_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(RequestValidation);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1635,6 +2117,12 @@ namespace Briosa.Client.Transport {
           PolicyDenial = new global::Briosa.Client.Transport.PolicyDenialDetails();
         }
         PolicyDenial.MergeFrom(other.PolicyDenial);
+      }
+      if (other.requestValidation_ != null) {
+        if (requestValidation_ == null) {
+          RequestValidation = new global::Briosa.Client.Transport.RequestValidationDetails();
+        }
+        RequestValidation.MergeFrom(other.RequestValidation);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1701,6 +2189,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(PolicyDenial);
             break;
           }
+          case 98: {
+            if (requestValidation_ == null) {
+              RequestValidation = new global::Briosa.Client.Transport.RequestValidationDetails();
+            }
+            input.ReadMessage(RequestValidation);
+            break;
+          }
         }
       }
     #endif
@@ -1764,6 +2259,13 @@ namespace Briosa.Client.Transport {
               PolicyDenial = new global::Briosa.Client.Transport.PolicyDenialDetails();
             }
             input.ReadMessage(PolicyDenial);
+            break;
+          }
+          case 98: {
+            if (requestValidation_ == null) {
+              RequestValidation = new global::Briosa.Client.Transport.RequestValidationDetails();
+            }
+            input.ReadMessage(RequestValidation);
             break;
           }
         }

@@ -73,19 +73,19 @@ public sealed partial class ClientContractTests
     public void ProtocolIdentityMatchesReviewedCompatibilityArtifact()
     {
         Assert.Equal(
-            "briosa-protocol-0.10.1-dev.1-sa-2026.1.0529.7",
+            "briosa-protocol-0.14.0-dev.1-sa-2026.1.0529.7",
             Transport.BriosaProtocolIdentity.ArtifactName);
-        Assert.Equal("0.10.1-dev.1", Transport.BriosaProtocolIdentity.BriosaVersion);
+        Assert.Equal("0.14.0-dev.1", Transport.BriosaProtocolIdentity.BriosaVersion);
         Assert.Equal("briosa", Transport.BriosaProtocolIdentity.ProtocolPackage);
         Assert.Equal(
             "standard-protobuf-grpc",
             Transport.BriosaProtocolIdentity.ClientGenerationContract);
         Assert.Equal(
-            "d405779027085b3dc26dc09c62a669820db5c164",
+            "795f3dee39e8114e10e50e61f4aaf2b71e794f04",
             Transport.BriosaProtocolIdentity.SourceRevision);
         Assert.Equal(3U, Transport.BriosaProtocolIdentity.CompatibilityMajor);
-        // The artifact declares revision 1; the client still requires only 0.
-        Assert.Equal(1U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
+        // The artifact declares revision 3. The client still requires only 0.
+        Assert.Equal(3U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
         Assert.Equal(0U, ServerSelectionPolicy.MinimumCompatibilityRevision);
         Assert.Equal(
             "2026.1.0529.7",
