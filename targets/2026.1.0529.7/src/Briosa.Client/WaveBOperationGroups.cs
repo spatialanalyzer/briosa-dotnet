@@ -1952,7 +1952,7 @@ public sealed class BriosaConstructionOperations
 
     public Task<IReadOnlyList<CollectionObjectName>> ConstructPointGroupsFromVectorGroupsAsync(
         IEnumerable<CollectionObjectName> vectorGroups,
-        string optionalGroupNameSuffix = "",
+        string? optionalGroupNameSuffix = null,
         bool makeVectorBeginPoints = false,
         bool makeVectorEndPoints = false,
         Action<MpCompletion>? onMpCompletion = null,
@@ -2026,7 +2026,7 @@ public sealed class BriosaConstructionOperations
         IEnumerable<CollectionObjectName> axisObjectList,
         IEnumerable<CollectionObjectName> surfaceList,
         CollectionObjectName resultantGroupName,
-        string pointSuffix = "",
+        string? pointSuffix = null,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -3254,7 +3254,7 @@ public sealed class BriosaConstructionOperations
         CollectionItemName pictureName,
         double viewXPosition = 0.4,
         double viewYPosition = 0.6,
-        int scaleImagePercent = 100,
+        int? scaleImagePercent = null,
         CollectionItemName? objectForCalloutAnchorPoint = null,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -7890,8 +7890,8 @@ public sealed class BriosaInstrumentOperations
 
     public Task<string> LrApdisActivateMcmCalibrationAsync(
         CollectionInstrumentId instrument,
-        string calibrationName = "",
-        int calibrationId = -1,
+        string? calibrationName = null,
+        int? calibrationId = null,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {

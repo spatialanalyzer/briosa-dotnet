@@ -426,5 +426,5 @@ internal sealed record RobotModelLinkParameterValues
     public bool AdditionalEncoderSenseNegative { get; init; }
     public double SegmentOriginMassKg { get; init; }
     public double SegmentCgMassKg { get; init; }
-    public Vector SegmentCgInSegment { get; init; } = new();
+    public Vector SegmentCgInSegment { get; init; } = new(0, 0, 0);
 }

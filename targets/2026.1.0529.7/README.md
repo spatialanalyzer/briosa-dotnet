@@ -502,6 +502,53 @@ exit 3. Other exits give `server-process-exited`. See [the server version
 requirements](#changes-in-052), the [shared startup contract](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#server-logging-startup-controls)
 and [server observability guide](https://github.com/spatialanalyzer/briosa/blob/main/targets/2026.1.0529.7/docs/operations/server-observability.md).
 
+## Breaking changes in the next minor release
+
+Rebuild consumers of `CreatePictureCalloutAsync` and
+`LrApdisActivateMcmCalibrationAsync`. The `scaleImagePercent` and
+`calibrationId` parameters change from `int` to `int?` in place. Existing
+binaries can fail to find these methods even when a call supplies an integer.
+
+When you recompile, omitting an argument in this table leaves its field
+unset. Passing `null` has the same effect. To keep the value sent by
+Client 0.5.2, pass it explicitly.
+
+| Argument | Value sent on omission in 0.5.2 |
+| --- | --- |
+| `optionalGroupNameSuffix`, `pointSuffix`, `calibrationName` | `""` |
+| `scaleImagePercent` | `100` |
+| `calibrationId` | `-1` |
+
+For example, passing only a calibration name now omits the ID. To send
+the previous pair, also pass `calibrationId: -1`. Previously compiled
+suffix calls keep passing their embedded empty strings.
+
+For the two integer arguments, the C# literal `default` now omits the
+field. Pass `0` or `default(int)` to send zero. If you assign either
+method to a delegate, change the corresponding parameter to `int?` or
+wrap the call in a lambda.
+
+Supply all three `Vector` coordinates. Both `new Vector(0, 1, 2)` and
+`new Vector { X = 0, Y = 1, Z = 2 }` still work. Bare `new Vector()`,
+partial initializers and factories requiring `where T : new()` no longer
+compile for `Vector`. With the default .NET 10 `System.Text.Json`
+settings, deserializing a `Vector` with a missing coordinate now throws
+`JsonException`. Include zero coordinates explicitly in JSON.
+
+### Optional inputs awaiting licensed verification
+
+- The picture callout scale needs a disposable view containing a picture.
+  Compare omission and an explicit 100 percent on separate new callouts.
+  Record the observed scales. This check has not run.
+- Both LR APDIS calibration selectors remain at risk. No hardware check has
+  run. On a separately authorized Nikon Metrology Laser Radar test station,
+  have the operator record the current calibration and identify a known
+  test calibration. In a scratch job, call `LrApdisActivateMcmCalibrationAsync`
+  with just the name, just the ID, then neither selector. After each call,
+  compare the returned name with the application's active calibration.
+  Stop on an unexpected result and have the operator restore and verify the
+  original calibration before leaving the station.
+
 ## Compatibility and validation
 
 This package pins its generation artifact and tests compatibility against

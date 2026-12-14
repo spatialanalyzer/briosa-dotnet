@@ -242,11 +242,12 @@ public sealed record Vector
 {
     public Vector() { }
 
+    [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
     public Vector(double x, double y, double z) => (X, Y, Z) = (x, y, z);
 
-    public double X { get; init; }
-    public double Y { get; init; }
-    public double Z { get; init; }
+    public required double X { get; init; }
+    public required double Y { get; init; }
+    public required double Z { get; init; }
 }
 
 public sealed record Transform
