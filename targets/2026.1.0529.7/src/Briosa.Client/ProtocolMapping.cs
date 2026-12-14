@@ -149,9 +149,11 @@ internal static class ProtocolMapping
                 DeniedFlag = detail.HasDeniedFlag ? MapDeniedFlag(detail.DeniedFlag) : null,
                 AdmissionProfile = detail.HasAdmissionProfile ? detail.AdmissionProfile : null,
                 RequestOptionField = detail.HasRequestOptionField ? detail.RequestOptionField : null,
+                CallerAdmissionProfile = detail.HasCallerAdmissionProfile ? detail.CallerAdmissionProfile : null,
+                CallerDeniedFlag = detail.HasCallerDeniedFlag ? MapDeniedFlag(detail.CallerDeniedFlag) : null,
             };
 
-    // The one mapping from a denied_flag name to the public risk flag. The name
+    // Both server and caller denials use the same risk flag mapping. The name
     // is the lowercase suffix of an OperationRiskFlag value name in the pinned
     // protocol, compared ordinally. Any other name, including "unspecified", is
     // Unknown.

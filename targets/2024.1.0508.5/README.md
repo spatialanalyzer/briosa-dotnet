@@ -206,6 +206,14 @@ needs updating. Code that enumerates public members also sees
 `Briosa.Client.Transport.GetServerInfoResponse`, `OperationCapability` and
 `OperationError`.
 
+With Server 0.10.2 and later, the development client distinguishes caller
+restrictions in `BriosaOperationException.PolicyDenial`. For `CallerProfile`,
+read `CallerAdmissionProfile`. For `CallerFlag`, read `CallerDeniedFlag`
+(`Unknown` for an unrecognized flag). Both are `null` when absent.
+`RequestOptionField` names the option involved, if any. `AdmissionProfile`
+and `DeniedFlag` describe server policy, as does discovery. The client
+does not send a caller restriction.
+
 See the [Briosa documentation](https://briosa.dev/api/dotnet)
 for the client API overview. The target-specific source and locked protocol define
 this package's exact API.

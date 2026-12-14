@@ -5,8 +5,8 @@ using Transport = Briosa.Client.Transport;
 namespace Briosa.Client.Tests;
 
 /// <summary>
-/// Typed denial detail and request options from Server 0.10.1
-/// (spatialanalyzer/briosa#397). Server 0.10.0 sends none of it, so its absence
+/// Typed denial detail and request options from Server 0.10.1 and caller
+/// restrictions from Server 0.10.2. Server 0.10.0 sends none of it, so its absence
 /// must leave every mapping exactly as client 0.5.0 made it.
 /// </summary>
 public sealed class PolicyDenialTests
@@ -32,6 +32,8 @@ public sealed class PolicyDenialTests
         Assert.Equal(OperationRiskFlag.InteractiveUi, detail.DeniedFlag);
         Assert.Equal("show_results_dialog", detail.RequestOptionField);
         Assert.Null(detail.AdmissionProfile);
+        Assert.Null(detail.CallerDeniedFlag);
+        Assert.Null(detail.CallerAdmissionProfile);
     }
 
     [Fact]
@@ -50,6 +52,56 @@ public sealed class PolicyDenialTests
         Assert.Equal("standard", detail.AdmissionProfile);
         Assert.Null(detail.DeniedFlag);
         Assert.Null(detail.RequestOptionField);
+        Assert.Null(detail.CallerAdmissionProfile);
+        Assert.Null(detail.CallerDeniedFlag);
+    }
+
+    [Theory]
+    [InlineData(Transport.PolicyDenialRule.CallerProfile, PolicyDenialRule.CallerProfile, "read-only", null, null)]
+    [InlineData(Transport.PolicyDenialRule.CallerFlag, PolicyDenialRule.CallerFlag, null, "interactive_ui", OperationRiskFlag.InteractiveUi)]
+    [InlineData(Transport.PolicyDenialRule.CallerFlag, PolicyDenialRule.CallerFlag, null, "INTERACTIVE_UI", OperationRiskFlag.Unknown)]
+    [InlineData(Transport.PolicyDenialRule.CallerFlag, PolicyDenialRule.CallerFlag, null, null, null)]
+    [InlineData((Transport.PolicyDenialRule)42, PolicyDenialRule.Unknown, "read-only", "future_flag", OperationRiskFlag.Unknown)]
+    public void ACallerRestrictionDenialNamesTheCallerLimit(
+        Transport.PolicyDenialRule rule,
+        PolicyDenialRule expectedRule,
+        string? profile,
+        string? flag,
+        OperationRiskFlag? expectedFlag)
+    {
+        var error = PolicyDenied();
+        error.OperationId = "analysis_operations.query_points_to_objects";
+        error.DiagnosticCode = "caller-restriction-option-denied";
+        var bare = Map(error);
+        error.PolicyDenial = new Transport.PolicyDenialDetails
+        {
+            Rule = rule,
+            RequestOptionField = "show_results_dialog",
+        };
+        if (profile is not null)
+        {
+            error.PolicyDenial.CallerAdmissionProfile = profile;
+        }
+
+        if (flag is not null)
+        {
+            error.PolicyDenial.CallerDeniedFlag = flag;
+        }
+
+        var mapped = Map(error);
+
+        AssertSameFailure(bare, mapped);
+        var detail = Assert.IsType<PolicyDenialDetails>(mapped.PolicyDenial);
+        Assert.Equal(expectedRule, detail.Rule);
+        Assert.Equal(profile, detail.CallerAdmissionProfile);
+        Assert.Equal(expectedFlag, detail.CallerDeniedFlag);
+        Assert.Equal("show_results_dialog", detail.RequestOptionField);
+        Assert.Null(detail.AdmissionProfile);
+        Assert.Null(detail.DeniedFlag);
+        if (expectedFlag == OperationRiskFlag.Unknown)
+        {
+            Assert.DoesNotContain(flag!, detail.ToString(), StringComparison.Ordinal);
+        }
     }
 
     // Server 0.10.0: no detail, and the failure is exactly what 0.5.0 reported.
@@ -154,7 +206,7 @@ public sealed class PolicyDenialTests
         var error = PolicyDenied();
         error.PolicyDenial = new Transport.PolicyDenialDetails { Rule = Transport.PolicyDenialRule.Exclusive };
         var detailBytes = error.PolicyDenial.ToByteArray()
-            .Concat(new byte[] { 0x2A, 0x03, (byte)'n', (byte)'e', (byte)'w' })
+            .Concat(new byte[] { 0x7A, 0x03, (byte)'n', (byte)'e', (byte)'w' }) // Field 15.
             .ToArray();
         error.PolicyDenial = null;
         var bytes = error.ToByteArray()
@@ -168,6 +220,8 @@ public sealed class PolicyDenialTests
 
         Assert.Equal(OperationFailureKind.PolicyDenied, mapped.Kind);
         Assert.Equal(PolicyDenialRule.Exclusive, mapped.PolicyDenial?.Rule);
+        Assert.Null(mapped.PolicyDenial?.CallerAdmissionProfile);
+        Assert.Null(mapped.PolicyDenial?.CallerDeniedFlag);
     }
 
     // If the enclosing message cannot be decoded, the existing malformed-message
