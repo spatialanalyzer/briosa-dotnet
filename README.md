@@ -139,13 +139,16 @@ place. A binary compiled against either 0.5.2 signature can throw
 passes an integer. Recompiling against Client 0.6.0 binds the call to the
 new signature. If you assign either method to a delegate, change the
 delegate's corresponding parameter to `int?` or forward the call through a
-lambda.
+lambda. A call through a custom delegate uses the optional defaults
+declared by that delegate. To omit the fields, also change the delegate's
+defaults for the affected arguments to `null`.
 
 ### Changed defaults
 
-After you recompile, omitting an argument in this table leaves its field
-out of the request. Passing `null` has the same effect. Client 0.5.2 sent
-the value shown. Pass that value explicitly to keep sending it.
+After you recompile a direct call, omitting an argument in this table
+leaves its field out of the request. Passing `null` has the same effect.
+Client 0.5.2 sent the value shown. Pass that value explicitly to keep
+sending it.
 
 | Method | Argument | Sent on omission by 0.5.2 |
 | --- | --- | --- |
