@@ -508,16 +508,31 @@ Rebuild consumers of `CreatePictureCalloutAsync` and
 `calibrationId` parameters change from `int` to `int?` in place. Existing
 binaries can fail to find these methods even when a call supplies an integer.
 
-When recompiled, calls that omit `optionalGroupNameSuffix`, `pointSuffix`,
-`scaleImagePercent`, `calibrationName` or `calibrationId` leave the field
-unset. Passing `null` has the same effect. To keep a previous default,
-supply it explicitly. Empty strings, zero, `100` and `-1` are sent as given.
-Previously compiled suffix calls keep passing their embedded empty strings.
+When you recompile, omitting an argument in this table leaves its field
+unset. Passing `null` has the same effect. To keep the value sent by
+Client 0.5.2, pass it explicitly.
+
+| Argument | Value sent on omission in 0.5.2 |
+| --- | --- |
+| `optionalGroupNameSuffix`, `pointSuffix`, `calibrationName` | `""` |
+| `scaleImagePercent` | `100` |
+| `calibrationId` | `-1` |
+
+For example, passing only a calibration name now omits the ID. To send
+the previous pair, also pass `calibrationId: -1`. Previously compiled
+suffix calls keep passing their embedded empty strings.
+
+For the two integer arguments, the C# literal `default` now omits the
+field. Pass `0` or `default(int)` to send zero. If you assign either
+method to a delegate, change the corresponding parameter to `int?` or
+wrap the call in a lambda.
 
 Supply all three `Vector` coordinates. Both `new Vector(0, 1, 2)` and
 `new Vector { X = 0, Y = 1, Z = 2 }` still work. Bare `new Vector()`,
 partial initializers and factories requiring `where T : new()` no longer
-compile for `Vector`.
+compile for `Vector`. With the default .NET 10 `System.Text.Json`
+settings, deserializing a `Vector` with a missing coordinate now throws
+`JsonException`. Include zero coordinates explicitly in JSON.
 
 ### Optional inputs awaiting licensed verification
 
