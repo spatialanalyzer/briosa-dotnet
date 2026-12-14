@@ -359,8 +359,9 @@ needed.
 Client 0.5.2 requires the [client behavior](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md)
 introduced with Server 0.10.0. It rejects Server 0.9.x and earlier. Clients
 0.5.0 through 0.5.2 work with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0
-and 0.13.0 for this exact SpatialAnalyzer release. The client still pins
-protocol checkpoint `0.10.1-dev.1`.
+and 0.13.0 for this exact SpatialAnalyzer release. Client 0.5.2 pins the
+`0.10.1-dev.1` protocol checkpoint. This development build uses
+`0.14.0-dev.1` and keeps Server 0.10.0 as its minimum.
 
 No client release accompanies Server
 0.11.0, Server 0.12.0, or Server 0.13.0, and no client package changed. Server
