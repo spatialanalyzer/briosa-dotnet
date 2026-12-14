@@ -256,6 +256,41 @@ is `true` (the default). Existing positional calls keep their argument order.
 See the [shared client behavior](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#reviewed-fixed-defaults)
 for the rules on required inputs.
 
+### Reading relationship data with unavailable lists
+
+`GetRelationshipAssociatedDataAsync(relationship)` remains strict. To inspect
+all five output rows, use the development client's
+`GetRelationshipAssociatedDataWithRetrievalsAsync`. Pass `allowPartialResults: false`
+to require every output or opt in for one call as shown here.
+
+```csharp
+RelationshipAssociatedDataWithRetrievals data =
+    await client.GetRelationshipAssociatedDataWithRetrievalsAsync(
+        relationship, allowPartialResults: true, cancellationToken: cancellationToken);
+
+foreach (var row in data.OutputRetrievals)
+{
+    Console.WriteLine($"{row.FieldName} {row.State} {row.DiagnosticCode}");
+}
+
+if (data.PointGroups is { } groups)
+{
+    Console.WriteLine($"Retrieved {groups.Count} groups");
+}
+```
+
+With the changes planned for Server 0.14.0, an opted-in MP code 2 read can
+return the type and individual points when all three other getters refuse
+their lists. In that case `PointGroups`, `PointClouds` and `Objects` are `null`.
+Their rows report `Failed` with `sdk-output-getter-refused`. A retrieved empty
+list is an empty collection. The completion observer still reports `Succeeded`
+and code 2. MP code 4 still requires all outputs.
+
+A strict read of that case throws `BriosaOperationException` with kind
+`OutputRetrievalFailure`. An older server can ignore the option and return
+the same typed failure. The client never retries or falls back to another
+read. See the [shared client contract](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#opting-in-to-incomplete-relationship-data).
+
 ### Partial success
 
 For most methods, MP code 4 (PARTIAL SUCCESS) means the command did its work but

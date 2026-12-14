@@ -360,7 +360,7 @@ internal static class ProtocolMapping
         };
     }
 
-    private static MpExecutionDetails MapMpExecution(Transport.MpExecutionDetails execution) => new()
+    internal static MpExecutionDetails MapMpExecution(Transport.MpExecutionDetails execution) => new()
     {
         State = ConvertEnum<MpExecutionState>(execution.State, "mp-execution-state"),
         MpResultCode = execution.HasMpResultCode ? execution.MpResultCode : null,

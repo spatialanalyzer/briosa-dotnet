@@ -5,11 +5,23 @@ namespace Briosa;
 
 public sealed partial class BriosaClient
 {
-    internal async Task<TResult> InvokeOperationAsync<TResult>(
+    internal Task<TResult> InvokeOperationAsync<TResult>(
         string service,
         string rpc,
         IMessage request,
         MessageParser responseParser,
+        Action<MpCompletion>? onMpCompletion,
+        CancellationToken cancellationToken) =>
+        InvokeOperationAsync(
+            service, rpc, request, responseParser,
+            OperationProtocolMapper.MapResponse<TResult>, onMpCompletion, cancellationToken);
+
+    private async Task<TResult> InvokeOperationAsync<TResult>(
+        string service,
+        string rpc,
+        IMessage request,
+        MessageParser responseParser,
+        Func<IMessage, TResult> mapResponse,
         Action<MpCompletion>? onMpCompletion,
         CancellationToken cancellationToken)
     {
@@ -56,7 +68,7 @@ public sealed partial class BriosaClient
             // Observe the validated completion before mapping outputs, even if mapping fails.
             var completion = ProtocolMapping.MapMpCompletion(response);
             onMpCompletion?.Invoke(completion);
-            return OperationProtocolMapper.MapResponse<TResult>(response);
+            return mapResponse(response);
         }
         finally
         {

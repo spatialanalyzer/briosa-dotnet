@@ -1503,22 +1503,13 @@ public sealed partial class BriosaClient
     public Task<RelationshipAssociatedData> GetRelationshipAssociatedDataAsync(
         CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
-        CancellationToken cancellationToken = default)
-    {
-        var request = OperationProtocolMapper.BuildRequest(
-            new Transport.GetRelationshipAssociatedDataRequest(),
-            new Dictionary<string, object?>
-            {
-                ["relationship_name"] = relationshipName,
-            });
-        return InvokeOperationAsync<RelationshipAssociatedData>(
-            "briosa.RelationshipOperations",
-            "GetRelationshipAssociatedData",
-            request,
-            Transport.GetRelationshipAssociatedDataResult.Parser,
+        CancellationToken cancellationToken = default) =>
+        ReadRelationshipDataAsync(
+            relationshipName,
+            allowPartialResults: null,
+            static (data, _) => data,
             onMpCompletion,
             cancellationToken);
-    }
 
     public Task<RelationshipStatusFlags> GetRelationshipStatusAsync(
         CollectionItemName relationshipName,
