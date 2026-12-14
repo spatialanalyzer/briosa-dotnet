@@ -6,15 +6,29 @@ Independent exact-target clients for the [Briosa SpatialAnalyzer bridge](https:/
 
 | SpatialAnalyzer target | Product and development guide | Client version |
 | --- | --- | --- |
-| 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.5.2 |
-| 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.5.2 |
+| 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.6.0 |
+| 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.6.0 |
 
-Choose the package for your exact SA installation. Clients 0.5.0 through 0.5.2 work
-with Briosa Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, and 0.13.0 for the
+Client 0.6.0 has breaking changes for applications built with Client 0.5.2.
+Read [Breaking changes in 0.6.0](#breaking-changes-in-060) before you upgrade.
+
+Choose the package for your exact SA installation. Clients 0.5.0 through 0.6.0 work
+with Briosa Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, 0.13.0, and 0.13.1 for the
 same exact SpatialAnalyzer release and do not work with Server 0.9.x or earlier.
 Clients 0.4.x and earlier do not work with Server 0.10.0 or later; published
 Client 0.4.0 rejects Server 0.13.0 before launch. Use Client 0.4.0 with Server
 0.9.x.
+
+Server 0.13.1 is available for both targets and works with Clients 0.5.0
+through 0.6.0. It completes three features that Client 0.5.2 introduced and
+Client 0.6.0 keeps. On both targets it accepts a relationship update that
+omits unused lists. On SpatialAnalyzer 2026.1.0529.7 it accepts geometry
+extraction without bounding points. On both targets it reports an invalid
+configuration with exit 2 and an endpoint it cannot bind with exit 3. Its
+protocol messages and fields are unchanged from Server 0.13.0. On a fresh
+start, automatic selection chooses Server 0.13.1 when it is the newest
+eligible installation for the target. See the
+[Server 0.13.1 release notes](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1).
 
 No client release accompanies Server 0.11.0, Server 0.12.0, or Server 0.13.0,
 and no client package changed. Server 0.13.0 (published 2026-12-08) leaves the
@@ -67,46 +81,143 @@ promotion.
 
 The 0.3.0 API naming changes are described in the [MP argument migration guide](docs/mp-argument-name-migration.md).
 
-## Breaking changes in the next minor release
+## Breaking changes in 0.6.0
 
-Rebuild consumers of `CreatePictureCalloutAsync` and
-`LrApdisActivateMcmCalibrationAsync`. The `scaleImagePercent` and
-`calibrationId` parameters change from `int` to `int?` in place. Existing
-binaries can fail to find these methods even when a call supplies an integer.
+Client 0.6.0 changes two method signatures, the defaults of five optional
+arguments and how a `Vector` is built. Rebuild every application and
+library that calls `CreatePictureCalloutAsync` or
+`LrApdisActivateMcmCalibrationAsync`. The changes are the same in both
+packages. Client 0.5.2 is the previous release.
 
-When you recompile, omitting an argument in this table leaves its field
-unset. Passing `null` has the same effect. To keep the value sent by
-Client 0.5.2, pass it explicitly.
+### Changed signatures
 
-| Argument | Value sent on omission in 0.5.2 |
-| --- | --- |
-| `optionalGroupNameSuffix`, `pointSuffix`, `calibrationName` | `""` |
-| `scaleImagePercent` | `100` |
-| `calibrationId` | `-1` |
+Client 0.5.2 declared the two methods this way.
 
-For example, passing only a calibration name now omits the ID. To send
-the previous pair, also pass `calibrationId: -1`. Previously compiled
-suffix calls keep passing their embedded empty strings.
+```csharp
+public Task CreatePictureCalloutAsync(
+    CollectionItemName destinationCalloutView,
+    CollectionItemName pictureName,
+    double viewXPosition = 0.4,
+    double viewYPosition = 0.6,
+    int scaleImagePercent = 100,
+    CollectionItemName? objectForCalloutAnchorPoint = null,
+    Action<MpCompletion>? onMpCompletion = null,
+    CancellationToken cancellationToken = default)
+
+public Task<string> LrApdisActivateMcmCalibrationAsync(
+    CollectionInstrumentId instrument,
+    string calibrationName = "",
+    int calibrationId = -1,
+    Action<MpCompletion>? onMpCompletion = null,
+    CancellationToken cancellationToken = default)
+```
+
+Client 0.6.0 declares them this way.
+
+```csharp
+public Task CreatePictureCalloutAsync(
+    CollectionItemName destinationCalloutView,
+    CollectionItemName pictureName,
+    double viewXPosition = 0.4,
+    double viewYPosition = 0.6,
+    int? scaleImagePercent = null,
+    CollectionItemName? objectForCalloutAnchorPoint = null,
+    Action<MpCompletion>? onMpCompletion = null,
+    CancellationToken cancellationToken = default)
+
+public Task<string> LrApdisActivateMcmCalibrationAsync(
+    CollectionInstrumentId instrument,
+    string? calibrationName = null,
+    int? calibrationId = null,
+    Action<MpCompletion>? onMpCompletion = null,
+    CancellationToken cancellationToken = default)
+```
+
+`scaleImagePercent` and `calibrationId` change from `int` to `int?` in
+place. A binary compiled against either 0.5.2 signature can throw
+`MissingMethodException` when it runs with Client 0.6.0, even when its call
+passes an integer. Recompiling against Client 0.6.0 binds the call to the
+new signature. If you assign either method to a delegate, change the
+delegate's corresponding parameter to `int?` or forward the call through a
+lambda.
+
+### Changed defaults
+
+After you recompile, omitting an argument in this table leaves its field
+out of the request. Passing `null` has the same effect. Client 0.5.2 sent
+the value shown. Pass that value explicitly to keep sending it.
+
+| Method | Argument | Sent on omission by 0.5.2 |
+| --- | --- | --- |
+| `ConstructPointGroupsFromVectorGroupsAsync` | `optionalGroupNameSuffix` | `""` |
+| `ConstructPointsAtIntersectionOfPrincipalObjectAxesAndSurfacesAsync` | `pointSuffix` | `""` |
+| `CreatePictureCalloutAsync` | `scaleImagePercent` | `100` |
+| `LrApdisActivateMcmCalibrationAsync` | `calibrationName` | `""` |
+| `LrApdisActivateMcmCalibrationAsync` | `calibrationId` | `-1` |
+
+An explicit value is sent as supplied, including `""`, `0` and `-1`. The
+calibration name and ID are independent. A call that passes only a name now
+omits the ID. Pass `calibrationId: -1` with the name to send the pair that
+Client 0.5.2 sent.
 
 For the two integer arguments, the C# literal `default` now omits the
-field. Pass `0` or `default(int)` to send zero. If you assign either
-method to a delegate, change the corresponding parameter to `int?` or
-wrap the call in a lambda.
+field. Pass `0` or `default(int)` to send zero.
 
-Supply all three `Vector` coordinates. Both `new Vector(0, 1, 2)` and
-`new Vector { X = 0, Y = 1, Z = 2 }` still work. Bare `new Vector()`,
-partial initializers and factories requiring `where T : new()` no longer
-compile for `Vector`. With the default .NET 10 `System.Text.Json`
-settings, deserializing a `Vector` with a missing coordinate now throws
-`JsonException`. Include zero coordinates explicitly in JSON.
+The two suffix methods keep their compiled signatures, so a binary compiled
+against 0.5.2 still runs. Where it omitted a suffix, it keeps sending the
+empty string embedded at compile time until you recompile it.
+
+### Vector coordinates
+
+`Vector` requires `X`, `Y` and `Z`. Both `new Vector(0, 1, 2)` and
+`new Vector { X = 0, Y = 1, Z = 2 }` supply all three. A bare
+`new Vector()`, a bare target-typed `new()` and a partial initializer no
+longer compile. `Vector` no longer satisfies a `where T : new()`
+constraint. Change such a factory to accept a `Func<T>` and pass one that
+builds a complete `Vector`.
+
+Include every coordinate in JSON, including zeros. With the default .NET 10
+`System.Text.Json` settings, reading a `Vector` with a missing coordinate
+throws `JsonException`. The check happens when the JSON is read, so an
+application compiled against 0.5.2 that runs with Client 0.6.0 gets the
+same exception without being rebuilt.
+
+### Server versions for omitted inputs
+
+Client 0.6.0 requires Server 0.10.0 or later, as Client 0.5.2 does, and
+pins the same protocol checkpoint `0.10.1-dev.1`. Server 0.10.0 and later
+accept each of the five arguments above when it is omitted and leave the
+matching MP argument unset. Omitted relationship lists need Server 0.13.1
+on both targets. Omitted bounding points for geometry extraction need
+Server 0.13.1 and exist on SpatialAnalyzer 2026.1.0529.7 only.
+
+### What has been checked
+
+The client's own tests read the request built for each case. With omission
+and with `null`, all five fields were absent. Each explicit value tested
+was present as supplied, including `""`, `0`, `-1` and `100`. These tests
+run without SpatialAnalyzer and show what the client sends.
+
+Licensed checks called the server directly on SpatialAnalyzer
+`2024.1.0508.5` and `2026.1.0529.7`. On each target, both suffix operations
+returned MP code 2, which reports success, with the suffix argument left
+unset and with `""` supplied. The names they produced matched. Those checks
+covered only these two cases.
+
+The picture scale and both calibration selectors are unverified on each
+target. No licensed check has compared an omitted picture scale with an
+explicit 100 percent. No calibration check has run, and one needs Nikon
+Metrology Laser Radar hardware. Pass `scaleImagePercent: 100`, or the
+calibration name and ID your application sent before, when you need the
+request that Client 0.5.2 produced.
 
 ## 0.5.2
 
 - `MakeNewSaReportAsync` accepts an omitted template.
 - You can leave out unused relationship lists on both targets and bounding
   points for geometry extraction on the 2026 target. These omissions need
-  the server changes planned for Server 0.13.1. Keep supplying those lists
-  when using Server 0.13.0 or earlier.
+  Server 0.13.1. Keep supplying those lists when using Server 0.13.0 or
+  earlier.
 - A completion observer's exception reaches the caller unchanged. Check the
   recorded outcome before deciding whether to repeat any operation.
 - Application lookup errors report the current condition. Discovery explains
@@ -115,13 +226,13 @@ settings, deserializing a `Vector` with a missing coordinate now throws
 - When a server started by the client exits during startup, exit 2 reports
   `server-configuration-invalid` and exit 3 reports `server-endpoint-bind-failed`.
   Servers 0.10.0 through 0.13.0 use exit 2 only for invalid observability settings.
-  The broader configuration checks and exit 3 are planned for Server 0.13.1.
+  Server 0.13.1 adds the broader configuration checks and exit 3.
   On Server 0.13.0, a busy port can still give `server-process-exited`.
 
 ## 0.5.1 (for Server 0.10.x)
 
 Client 0.5.1 adds to 0.5.0 without breaking it: applications written for
-Client 0.5.0 still compile with Client 0.5.1. It works with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, and 0.13.0; it uses what
+Client 0.5.0 still compile with Client 0.5.1. It works with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, 0.13.0, and 0.13.1. It uses what
 Server 0.10.1 adds and works with Server 0.10.0 unchanged, where an unset
 startup budget stays at two minutes and each added value below reports that the
 server sent nothing:
@@ -148,8 +259,8 @@ server sent nothing:
   capabilities carry the same detail, and every capability lists its reviewed
   request options (`RequestOptions`, `null` when the server does not describe
   them). None of it changes a failure's kind or a capability's admission;
-- the client accepts Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, and 0.13.0
-  (choosing Server 0.13.0 on a fresh start with automatic selection when it is
+- the client accepts Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, 0.13.0, and 0.13.1
+  (choosing Server 0.13.1 on a fresh start with automatic selection when it is
   the newest eligible installation for its target; an explicit version or path
   takes precedence), and still checks that the running server matches the
   installation it selected;
@@ -198,7 +309,7 @@ The product guides describe each addition:
 
 ## 0.5.0 (for Server 0.10.x)
 
-Clients 0.5.0 through 0.5.2 work with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, and 0.13.0.
+Clients 0.5.0 through 0.6.0 work with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, 0.13.0, and 0.13.1.
 Before launch, the client checks that the installation matches the exact SA
 target and declares support for this client. It rejects Server 0.9.x and
 earlier. Client 0.5.0 breaks source compatibility on purpose in both products;
