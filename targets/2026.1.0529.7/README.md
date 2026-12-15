@@ -10,21 +10,61 @@ current package targets SpatialAnalyzer `2026.1.0529.7` exactly and .NET 10 on
 Windows x64. Its full protocol identity is pinned in
 [`protocol.lock.json`](protocol.lock.json).
 
-Client 0.6.0 has breaking changes for applications built with Client 0.5.2.
-Read [Breaking changes in 0.6.0](#breaking-changes-in-060) before you upgrade.
+## Moving to Client 0.7.0
+
+This development package requires **Server 0.14.0** for the same exact
+SpatialAnalyzer release. Use **Client 0.6.0 with Server 0.13.1** for the
+published combination. The two lines can be installed side by side.
+
+### Rebuild machine references
+
+Set both members of every `CollectionMachineId`. For example, if machine
+zero is the one you intend to address, write
+`new CollectionMachineId { CollectionName = "Robots", MachineId = 0 }`.
+Use the actual collection and ID from your job.
+
+`MachineId` is a required `int`. Omitting it in a new initializer causes
+`CS9035`. The default `System.Text.Json` reader throws `JsonException`
+when the property is missing. A caller already compiled against 0.6.0
+can still send zero for an omitted ID. Rebuild callers and check stored
+input before upgrading. Do the same for objects built by reflection,
+where the compiler cannot check the initializer.
+
+Supply a nonblank collection name and an explicit ID on every instrument
+and machine reference, including entries in a list. Set all three vector
+coordinates, all six distances, three modes and two flags in proximity
+settings, and the scale in a world transform. An explicit zero, `false`
+or unit scale counts as supplied. Omit an optional outer argument only
+when the operation permits it.
+
+### Choose how to handle a failed read
+
+`GetRelationshipAssociatedDataAsync` still requires all five outputs.
+`GetRelationshipAssociatedDataWithRetrievalsAsync` accepts a per-call
+`allowPartialResults` flag. A refused list is `null` and has a failed
+retrieval row. A retrieved list can be empty. Only the documented
+points-only result can succeed with missing lists.
+
+A call refused on a retired worker can report `sdk-recovery-required`,
+`NotStarted`, `WorkerReplacement` and `MayReplay`. These describe the
+refused call alone. A previous call may have started with an unknown
+outcome. Follow its own replay guidance. Check SDK state before requesting
+recovery and respect an operator hold. The client never repeats either call.
 
 ## Package Identity
 
-The NuGet package and assembly are both named `Briosa.2026.1.0529.7`. Install the package with:
+The NuGet package and assembly are both named `Briosa.2026.1.0529.7`.
+For the published Server 0.13.1, keep the following package. If you use
+Client 0.5.2, read [Breaking changes in 0.6.0](#breaking-changes-in-060)
+before upgrading.
 
 ```powershell
 dotnet add package Briosa.2026.1.0529.7 --version 0.6.0
 ```
 
-To try a local build instead, give it a version of its own. NuGet installs a
-package from its global packages folder whenever that folder already holds the
-same ID and version, so a local build numbered `0.6.0` would install the cached
-copy. Pack with a local suffix from `targets/2026.1.0529.7/`:
+To test this branch with Server 0.14.0, pack Client 0.7.0 with a unique
+local suffix from `targets/2026.1.0529.7/`. NuGet can reuse a cached package
+when the ID and version match a previous build.
 
 ```powershell
 dotnet pack src/Briosa.Client/Briosa.Client.csproj -c Release -o artifacts/local-package --version-suffix local.1
@@ -50,7 +90,7 @@ Finally, add that version from your project. Don't pass the folder with
 that isn't already cached fails with `NU1101`.
 
 ```powershell
-dotnet add package Briosa.2026.1.0529.7 --version 0.6.0-local.1
+dotnet add package Briosa.2026.1.0529.7 --version 0.7.0-local.1
 ```
 
 Use a new suffix, such as `local.2`, for each rebuild.
@@ -69,9 +109,9 @@ dotnet remove package Briosa.2026.1.0529.7
 ```
 
 Then remove the `briosa-local` entry, or the file if you created it, and run
-`dotnet restore`. Removing only the entry would leave the project on the local
-version: your global packages folder keeps restoring it, and a machine without
-that copy restores `0.6.0` instead, with warning `NU1603`.
+`dotnet restore`. A local package reference can keep working from the cache
+even after you remove the feed. On another machine it can fail to restore or
+cause `NU1603` if NuGet finds a higher version.
 
 Exact SpatialAnalyzer targets use separate package and assembly identities,
 while application code continues to use the stable `Briosa` namespace. An
@@ -357,7 +397,7 @@ needs updating. Code that enumerates public members also sees
 `Briosa.Client.Transport.GetServerInfoResponse`, `OperationCapability` and
 `OperationError`.
 
-With Server 0.10.2 and later, the development client distinguishes caller
+Client 0.7.0 distinguishes caller
 restrictions in `BriosaOperationException.PolicyDenial`. For `CallerProfile`,
 read `CallerAdmissionProfile`. For `CallerFlag`, read `CallerDeniedFlag`
 (`Unknown` for an unrecognized flag). Both are `null` when absent.
@@ -443,7 +483,7 @@ if (data.PointGroups is { } groups)
 }
 ```
 
-With the changes planned for Server 0.14.0, an opted-in MP code 2 read can
+On Server 0.14.0, an opted-in MP code 2 read can
 return the type and individual points when all three other getters refuse
 their lists. In that case `PointGroups`, `PointClouds` and `Objects` are `null`.
 Their rows report `Failed` with `sdk-output-getter-refused`. A retrieved empty
@@ -451,9 +491,9 @@ list is an empty collection. The completion observer still reports `Succeeded`
 and code 2. MP code 4 still requires all outputs.
 
 A strict read of that case throws `BriosaOperationException` with kind
-`OutputRetrievalFailure`. An older server can ignore the option and return
-the same typed failure. The client never retries or falls back to another
-read. See the [shared client contract](https://github.com/spatialanalyzer/briosa/blob/795f3dee39e8114e10e50e61f4aaf2b71e794f04/docs/architecture/client-library-behavioral-contract.md#opting-in-to-incomplete-relationship-data).
+`OutputRetrievalFailure`. The client rejects older servers during
+selection or discovery. It never retries or falls back to another read.
+See the [shared client contract](https://github.com/spatialanalyzer/briosa/blob/59f8e695100a033901091cd6646ab07f495d9514/docs/architecture/client-library-behavioral-contract.md#opting-in-to-incomplete-relationship-data).
 
 ### Partial success
 
@@ -508,12 +548,14 @@ receipts and manifests, filters for the exact SA target and a compatible server
 release, and selects the highest compatible stable release. No internet access is
 needed.
 
-Client 0.6.0 requires the [client behavior](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md)
-introduced with Server 0.10.0. It rejects Server 0.9.x and earlier. Clients
-0.5.0 through 0.6.0 work with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0,
-0.13.0 and 0.13.1 for this exact SpatialAnalyzer release. Released Client 0.6.0 uses
-protocol checkpoint `0.10.1-dev.1`. This development build uses
-`0.14.0-dev.1` and keeps Server 0.10.0 as its minimum.
+Client 0.7.0 targets Server 0.14.0 and pins `0.14.0-dev.2`. It requires
+compatibility 4.0 or a higher revision of 4, including live discovery.
+The exact target and the running server must agree with the selected
+installation. Older servers fail before launch, even with an explicit pin.
+
+The published 0.5.x and 0.6.0 packages work with Servers 0.10.0 through
+0.13.1 on this target. They cannot select Server 0.14.0. Client 0.6.0
+uses protocol checkpoint `0.10.1-dev.1`.
 
 Server 0.13.1 is available for this target and works with Clients 0.5.0
 through 0.6.0. It accepts a relationship update that omits unused lists and
@@ -547,18 +589,10 @@ an independently verified matching version and an evidence reference. Server
 0.10.x and 0.11.x require that connected-version evidence before reporting
 ready.
 
-On a fresh start, automatic selection chooses Server 0.13.1 when it is the
-newest eligible installation for this target. An explicit version or executable
-path takes precedence.
-A version pin requires an exact version match. A path pin considers only
-the installation at that path. Both must satisfy the selection criteria.
-Before launch, discovery checks that the installation matches the exact SA
-target and declares support for this client: Server 0.9.x and earlier releases
-(including Server 0.9.2) and installations with missing compatibility
-information (including Server 0.6.1) are rejected before launch, and clients
-0.4.x and earlier do not work with Server 0.10.0 or later (published client
-0.4.0 rejects Server 0.13.0 before launch). Use client 0.4.0 with Server 0.9.x
-releases.
+Automatic selection first removes incompatible installations. An explicit
+version requires an exact match and an executable path limits discovery
+to that installation. Both must meet the same compatibility requirements.
+For Server 0.9.x, keep published Client 0.4.0.
 
 Starting with Server 0.10.1, a server patch release changes the third number and
 keeps working with clients that supported the preceding release on that server
@@ -650,13 +684,16 @@ dotnet restore Briosa.DotNet.slnx --locked-mode
 dotnet build Briosa.DotNet.slnx -c Release --no-restore
 dotnet test Briosa.DotNet.slnx -c Release --no-build --no-restore
 ./eng/Test-Conformance.ps1 -ArtifactPath C:\path\to\briosa-client-conformance-0.9.2-sa-2026.1.0529.7-win-x64.zip -ExpectIncompatible
-./eng/Test-Conformance.ps1 -ArtifactPath C:\path\to\briosa-client-conformance-0.10.0-sa-2026.1.0529.7-win-x64.zip -LockPath released-conformance.lock.json
+./eng/Test-Conformance.ps1 -ArtifactPath C:\path\to\briosa-client-conformance-0.10.0-sa-2026.1.0529.7-win-x64.zip -LockPath released-conformance.lock.json -ExpectIncompatible
+./eng/Test-Conformance.ps1 -ArtifactPath C:\path\to\briosa-client-conformance-0.13.1-sa-2026.1.0529.7-win-x64.zip -LockPath previous-conformance.lock.json -ExpectIncompatible
+./eng/Test-CurrentServerConformance.ps1 -SourceTarget C:\path\to\briosa\targets\2026.1.0529.7
 dotnet pack src/Briosa.Client/Briosa.Client.csproj -c Release --no-build --no-restore -o artifacts/package
 ./eng/Test-PackageIdentity.ps1
 ./eng/Test-PackageConsumer.ps1
 ```
 
-Unit tests use a fake private transport. The shared conformance suite runs the
+For `-SourceTarget` use the checkout at the server revision in
+`protocol.lock.json`. Unit tests use a fake private transport. The shared conformance suite runs the
 real client and server against a portable fake SDK/application host. Neither
 path requires SpatialAnalyzer or a license.
 
@@ -667,12 +704,12 @@ script:
 
 ```powershell
 ./eng/Import-ProtocolArtifact.ps1 `
-  -ArtifactPath C:\path\to\briosa-protocol-0.14.0-dev.1-sa-2026.1.0529.7.zip `
+  -ArtifactPath C:\path\to\briosa-protocol-0.14.0-dev.2-sa-2026.1.0529.7.zip `
   -Update `
   -SourceChannel source_commit_bootstrap
 
 ./eng/Import-ProtocolArtifact.ps1 `
-  -ArtifactPath C:\path\to\briosa-protocol-0.14.0-dev.1-sa-2026.1.0529.7.zip
+  -ArtifactPath C:\path\to\briosa-protocol-0.14.0-dev.2-sa-2026.1.0529.7.zip
 ```
 
 Never edit `src/Briosa.Client/Generated` or `protocol.lock.json` by hand.
@@ -709,21 +746,16 @@ and [server observability guide](https://github.com/spatialanalyzer/briosa/blob/
 
 ## Compatibility and validation
 
-This package pins its generation artifact and tests compatibility against
-packaged servers. Clients 0.5.0 through 0.6.0 work with Server 0.10.0, 0.10.1,
-0.10.2, 0.11.0, 0.12.0, 0.13.0, and 0.13.1. The retained Server 0.9.2 baseline (from
-the incompatible 0.9.x line) must be rejected, and the released Server 0.10.0
-must keep working unchanged.
+For Client 0.7.0, Server 0.9.2, 0.10.0 and 0.13.1 are rejection checks.
+Use the server built from the pinned source for the positive checks.
 Exact SA target, runtime identity, capabilities, and readiness still gate MP calls.
 
 Portable conformance covers lifecycle, identity mismatch, denied capabilities
 with the admission profile and the denied listing, typed MP and output failure,
 SDK call faults, partial success, deadlines, cancellation, a lifecycle Connect
 whose caller stopped waiting, watchdog recovery, SDK loss, and owned-process
-cleanup: all 15 fake-SDK scenarios tested with Client 0.5.0 and Server 0.10.0.
-Clients 0.5.1 through 0.6.0 run them against Server 0.10.0 and against Server
-0.10.1-dev.1 built from the pinned source, where they also run the optional
-`large-result` scenario: a result of 1,046,528 characters, the server's 1 MiB
+cleanup. On the pinned server the fixture also requests `large-result`,
+a result of 1,046,528 characters, the server's 1 MiB
 worker response budget, received whole. The harness disables Control Center auto-launch and
 restores the prior setting afterward. These checks use a fake SDK, without a
 SpatialAnalyzer installation or license.

@@ -6,28 +6,27 @@ namespace beneath `Briosa.Client.Transport`, and records exact artifact, source,
 schema, descriptor, package, generation-contract, and SA-target identities.
 Verification mode regenerates into a temporary directory and fails on any drift.
 
-The pinned generation artifact is the checkpoint `0.14.0-dev.1`, which the
+The pinned generation artifact is the checkpoint `0.14.0-dev.2`, which the
 server's `targets/2026.1.0529.7/eng/New-ProtocolArtifact.ps1` builds from the
 Server 0.14.0 candidate revision recorded in `protocol.lock.json`:
 
 ```powershell
 # From a briosa checkout at the pinned source revision:
 ./targets/2026.1.0529.7/eng/New-ProtocolArtifact.ps1 `
-  -Version 0.14.0-dev.1 `
-  -SourceRevision 795f3dee39e8114e10e50e61f4aaf2b71e794f04 `
+  -Version 0.14.0-dev.2 `
+  -SourceRevision 59f8e695100a033901091cd6646ab07f495d9514 `
   -OutputDirectory C:\path\to\protocol
 
 # From this directory:
 ./eng/Import-ProtocolArtifact.ps1 `
-  -ArtifactPath C:\path\to\protocol\briosa-protocol-0.14.0-dev.1-sa-2026.1.0529.7.zip `
+  -ArtifactPath C:\path\to\protocol\briosa-protocol-0.14.0-dev.2-sa-2026.1.0529.7.zip `
   -Update `
   -SourceChannel source_commit_bootstrap
 ```
 
-The artifact's manifest declares revision 3, and the generated identity
-records it. The client still requires revision 0, in installation selection and
-in live discovery (`ServerSelectionPolicy.MinimumCompatibilityRevision`), so it
-accepts Server 0.10.0 too.
+The artifact and the client both specify compatibility 4.0. Installation
+selection accepts a higher revision of 4. Live discovery also checks that
+the running server matches the selected installation.
 
 `Test-Conformance.ps1` verifies the immutable package named by
 `conformance.lock.json`, then runs the shared Briosa scenario runner against the
@@ -47,28 +46,17 @@ The importer also copies the server-owned installation selection fixtures.
 Runtime compatibility is independent of the generation artifact build.
 `Test-Conformance.ps1 -LockPath <lock> -EvidencePath <new-report.json>` runs
 another exact, hash-verified server fixture and retains portable evidence.
-The default lock retains Server 0.9.2, the previous contract major, for
-rejection coverage. Use -ExpectIncompatible with that lock; a contract-major mismatch must fail before launch.
-`released-conformance.lock.json` pins the published Server 0.10.0 package, which
-this client must still accept with unchanged behavior; run it with
-`-LockPath released-conformance.lock.json` and without `-ExpectIncompatible`.
+Client 0.7.0 rejects each published baseline before launch. Pass
+`-ExpectIncompatible` with `conformance.lock.json` (Server 0.9.2),
+`released-conformance.lock.json` (0.10.0) or
+`previous-conformance.lock.json` (0.13.1).
 
-When the packaged runner offers optional scenarios (Server 0.10.1 and later),
-`Test-Conformance.ps1` also requests `large-result` and records it in the
-evidence under `scenarios` and `optionalScenarios`. It also gives the fixture
-240 seconds (`-FixtureTimeoutSeconds`, recorded as `fixtureTimeoutSeconds`):
-with Server 0.10.1 and the runner's 30-second fake-worker startup bound, the
-client's startup budget is 180 seconds, so a hang ends in the client's typed
-startup timeout before the runner stops the fixture. The evidence's
-`client.version` is the supplied package's version for a package run and this
-source's version otherwise; `client.fixtureVersion` is always this source's.
-The fixture computes the
-UTF-8 length and SHA-256 of the directory this client returned and reports them,
-never the value. The rejection path requests no optional scenario. The fixture
-decides whether a server publishes the Server 0.10.1 additions from the
-`ContractRevision` of the installation that discovery selected (1 or later),
-never from the server's version label, which is `0.2.0-ci` in the server's own
-CI.
+Run `Test-CurrentServerConformance.ps1` with the exact source named in
+`protocol.lock.json` to exercise the matching server. The fixture requests
+`large-result` and records it under `scenarios` and `optionalScenarios`.
+The rejection path requests no optional scenario. The 240-second fixture
+timeout allows the client to report its own startup timeout. The fixture
+checks a large result by UTF-8 length and SHA-256 without printing it.
 
 Set `BRIOSA_CONFORMANCE_DIAGNOSTICS_DIRECTORY` to keep a failing scenario's
 failure message, server log digest, fixture output, and server log files; CI
@@ -77,9 +65,9 @@ runner does not support it, and its rejection legs start no server.
 
 `Test-CurrentServerConformance.ps1` builds the exact generation source and writes
 its own conformance lock; the legacy lock remains independently pinned to 0.9.2.
-`Test-PackageCompatibility.ps1` exercises the actual packed client against the
-rejected Server 0.9.2, the released Server 0.10.0, and the server built from the
-pinned source, each with its own diagnostics folder. `Test-PublishedClientConformance.ps1` is also used by the
+`Test-PackageCompatibility.ps1` exercises the installed client against all
+three rejected server versions and the matching server, each with its
+own diagnostics folder. `Test-PublishedClientConformance.ps1` is also used by the
 server's retained published-client gate: it verifies the package digest and
 identity, creates an isolated consumer, and runs the public-API fixture without
 referencing client runtime source. The fixture compiles against every published
