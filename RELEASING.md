@@ -1,8 +1,8 @@
 # Releasing NuGet clients
 
 Each release publishes two independent exact-SA products. The current package
-version is `0.5.2`. It is independent of the Briosa Server version.
-Client 0.5.2 used the Server 0.10.1 protocol checkpoint. This development
+version is `0.6.0`. It is independent of the Briosa Server version.
+The 0.6.0 release uses the Server 0.10.1 protocol checkpoint. This development
 branch pins `0.14.0-dev.1`, built from the Server 0.14.0 candidate at
 `795f3dee39e8114e10e50e61f4aaf2b71e794f04`.
 This procedure does not establish licensed runtime or enterprise Artifactory

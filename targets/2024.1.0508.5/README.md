@@ -10,17 +10,20 @@ current package targets SpatialAnalyzer `2024.1.0508.5` exactly and .NET 10 on
 Windows x64. Its full protocol identity is pinned in
 [`protocol.lock.json`](protocol.lock.json).
 
+Client 0.6.0 has breaking changes for applications built with Client 0.5.2.
+Read [Breaking changes in 0.6.0](#breaking-changes-in-060) before you upgrade.
+
 ## Package Identity
 
 The NuGet package and assembly are both named `Briosa.2024.1.0508.5`. Install the package with:
 
 ```powershell
-dotnet add package Briosa.2024.1.0508.5 --version 0.5.2
+dotnet add package Briosa.2024.1.0508.5 --version 0.6.0
 ```
 
 To try a local build instead, give it a version of its own. NuGet installs a
 package from its global packages folder whenever that folder already holds the
-same ID and version, so a local build numbered `0.5.2` would install the cached
+same ID and version, so a local build numbered `0.6.0` would install the cached
 copy. Pack with a local suffix from `targets/2024.1.0508.5/`:
 
 ```powershell
@@ -47,16 +50,16 @@ Finally, add that version from your project. Don't pass the folder with
 that isn't already cached fails with `NU1101`.
 
 ```powershell
-dotnet add package Briosa.2024.1.0508.5 --version 0.5.2-local.1
+dotnet add package Briosa.2024.1.0508.5 --version 0.6.0-local.1
 ```
 
 Use a new suffix, such as `local.2`, for each rebuild.
 
 When you're done, first set the reference back to the version you used before,
-such as `0.5.2`:
+such as `0.6.0`.
 
 ```powershell
-dotnet add package Briosa.2024.1.0508.5 --version 0.5.2
+dotnet add package Briosa.2024.1.0508.5 --version 0.6.0
 ```
 
 If you added the package only for the trial, remove it instead:
@@ -68,7 +71,7 @@ dotnet remove package Briosa.2024.1.0508.5
 Then remove the `briosa-local` entry, or the file if you created it, and run
 `dotnet restore`. Removing only the entry would leave the project on the local
 version: your global packages folder keeps restoring it, and a machine without
-that copy restores `0.5.2` instead, with warning `NU1603`.
+that copy restores `0.6.0` instead, with warning `NU1603`.
 
 Exact SpatialAnalyzer targets use separate package and assembly identities,
 while application code continues to use the stable `Briosa` namespace. An
@@ -77,11 +80,158 @@ their otherwise matching public names with .NET assembly aliases; there is no
 universal runtime target selector. Both reviewed SA targets are maintained
 independently in this repository.
 
+## Breaking changes in 0.6.0
+
+Client 0.6.0 changes two method signatures, the defaults of five optional
+arguments and how a `Vector` is built. Rebuild every application and
+library that calls `CreatePictureCalloutAsync` or
+`LrApdisActivateMcmCalibrationAsync`. Client 0.5.2 is the previous release.
+
+### Changed signatures
+
+Client 0.5.2 declared the two methods this way.
+
+```csharp
+public Task CreatePictureCalloutAsync(
+    CollectionItemName destinationCalloutView,
+    CollectionItemName pictureName,
+    double viewXPosition = 0.4,
+    double viewYPosition = 0.6,
+    int scaleImagePercent = 100,
+    CollectionItemName? objectForCalloutAnchorPoint = null,
+    Action<MpCompletion>? onMpCompletion = null,
+    CancellationToken cancellationToken = default)
+
+public Task<string> LrApdisActivateMcmCalibrationAsync(
+    CollectionInstrumentId instrument,
+    string calibrationName = "",
+    int calibrationId = -1,
+    Action<MpCompletion>? onMpCompletion = null,
+    CancellationToken cancellationToken = default)
+```
+
+Client 0.6.0 declares them this way.
+
+```csharp
+public Task CreatePictureCalloutAsync(
+    CollectionItemName destinationCalloutView,
+    CollectionItemName pictureName,
+    double viewXPosition = 0.4,
+    double viewYPosition = 0.6,
+    int? scaleImagePercent = null,
+    CollectionItemName? objectForCalloutAnchorPoint = null,
+    Action<MpCompletion>? onMpCompletion = null,
+    CancellationToken cancellationToken = default)
+
+public Task<string> LrApdisActivateMcmCalibrationAsync(
+    CollectionInstrumentId instrument,
+    string? calibrationName = null,
+    int? calibrationId = null,
+    Action<MpCompletion>? onMpCompletion = null,
+    CancellationToken cancellationToken = default)
+```
+
+`scaleImagePercent` and `calibrationId` change from `int` to `int?` in
+place. A binary compiled against either 0.5.2 signature can throw
+`MissingMethodException` when it runs with Client 0.6.0, even when its call
+passes an integer. Recompiling against Client 0.6.0 binds the call to the
+new signature. If you assign either method to a delegate, change the
+delegate's corresponding parameter to `int?` or forward the call through a
+lambda. A call through a custom delegate uses the optional defaults
+declared by that delegate. To omit the fields, also change the delegate's
+defaults for the affected arguments to `null`.
+
+### Changed defaults
+
+After you recompile a direct call, omitting an argument in this table
+leaves its field out of the request. Passing `null` has the same effect.
+Client 0.5.2 sent the value shown. Pass that value explicitly to keep
+sending it.
+
+| Method | Argument | Sent on omission by 0.5.2 |
+| --- | --- | --- |
+| `ConstructPointGroupsFromVectorGroupsAsync` | `optionalGroupNameSuffix` | `""` |
+| `ConstructPointsAtIntersectionOfPrincipalObjectAxesAndSurfacesAsync` | `pointSuffix` | `""` |
+| `CreatePictureCalloutAsync` | `scaleImagePercent` | `100` |
+| `LrApdisActivateMcmCalibrationAsync` | `calibrationName` | `""` |
+| `LrApdisActivateMcmCalibrationAsync` | `calibrationId` | `-1` |
+
+An explicit value is sent as supplied, including `""`, `0` and `-1`. The
+calibration name and ID are independent. A call that passes only a name now
+omits the ID. Pass `calibrationId: -1` with the name to send the pair that
+Client 0.5.2 sent.
+
+For the two integer arguments, the C# literal `default` now omits the
+field. Pass `0` or `default(int)` to send zero.
+
+The two suffix methods keep their compiled signatures, so a binary compiled
+against 0.5.2 still runs. Where it omitted a suffix, it keeps sending the
+empty string embedded at compile time until you recompile it.
+
+### Vector coordinates
+
+`Vector` requires `X`, `Y` and `Z`. Both `new Vector(0, 1, 2)` and
+`new Vector { X = 0, Y = 1, Z = 2 }` supply all three. A bare
+`new Vector()`, a bare target-typed `new()` and a partial initializer no
+longer compile. `Vector` no longer satisfies a `where T : new()`
+constraint. Change such a factory to accept a `Func<T>` and pass one that
+builds a complete `Vector`.
+
+Include every coordinate in JSON, including zeros. With the default .NET 10
+`System.Text.Json` settings, reading a `Vector` with a missing coordinate
+throws `JsonException`. The check happens when the JSON is read, so an
+application compiled against 0.5.2 that runs with Client 0.6.0 gets the
+same exception without being rebuilt.
+
+### Server versions for omitted inputs
+
+Client 0.6.0 requires Server 0.10.0 or later, as Client 0.5.2 does, and
+pins the same protocol checkpoint `0.10.1-dev.1`. Server 0.10.0 and later
+accept each of the five arguments above when it is omitted and leave the
+matching MP argument unset. Omitted relationship lists need Server 0.13.1.
+See [Relationship lists in 0.5.2](#relationship-lists-in-052). Geometry
+extraction with bounding points exists in the SA 2026 package only.
+
+### What has been checked
+
+The client's own tests read the request built for each case. With omission
+and with `null`, all five fields were absent. Each explicit value tested
+was present as supplied, including `""`, `0`, `-1` and `100`. These tests
+run without SpatialAnalyzer and show what the client sends.
+
+Licensed checks called the server directly on SpatialAnalyzer
+`2024.1.0508.5`. Both suffix operations returned MP code 2, which reports
+success, with the suffix argument left unset and with `""` supplied.
+Group names matched after removing their source prefixes. Point names
+matched in different groups. Neither comparison establishes identical full
+names. The checks did not cover nonempty suffixes.
+
+The picture scale and both calibration selectors are unverified on this
+target. No licensed check has compared an omitted picture scale with an
+explicit 100 percent. No calibration check has run, and one needs Nikon
+Metrology Laser Radar hardware. Pass `scaleImagePercent: 100`, or the
+calibration name and ID your application sent before, when you need the
+request that Client 0.5.2 produced.
+
+### Optional inputs awaiting licensed verification
+
+- The picture callout scale needs a disposable view containing a picture.
+  Compare omission and an explicit 100 percent on separate new callouts.
+  Record the observed scales. This check has not run.
+- Both LR APDIS calibration selectors remain at risk. No hardware check has
+  run. On a separately authorized Nikon Metrology Laser Radar test station,
+  have the operator record the current calibration and identify a known
+  test calibration. In a scratch job, call `LrApdisActivateMcmCalibrationAsync`
+  with just the name, just the ID, then neither selector. After each call,
+  compare the returned name with the application's active calibration.
+  Stop on an unexpected result and have the operator restore and verify the
+  original calibration before leaving the station.
+
 ## Changes in 0.5.2
 
 You can call `MakeNewSaReportAsync` without a template. If you omit
 `saReportTemplate` or pass `null`, the client leaves the field unset.
-[Relationship list omissions](#relationship-lists-in-052) require a server update.
+[Relationship list omissions](#relationship-lists-in-052) require Server 0.13.1.
 
 If an `onMpCompletion` observer throws, its exception reaches you unchanged.
 The server has already returned the command result. Check the outcome before deciding whether
@@ -90,8 +240,8 @@ without an earlier application's owner or generation.
 
 The client recognizes configuration errors (exit 2) and endpoint bind errors
 (exit 3) during startup. Servers 0.10.0 through 0.13.0 use exit 2 only for invalid
-observability settings. The broader configuration checks and exit 3 are
-planned for Server 0.13.1. An occupied port on Server 0.13.0 can still give
+observability settings. Server 0.13.1 adds the broader configuration checks
+and exit 3. An occupied port on Server 0.13.0 can still give
 `server-process-exited`.
 
 ## Usage
@@ -250,9 +400,9 @@ blank, which SpatialAnalyzer documents as no nominals group.
 
 ### Relationship lists in 0.5.2
 
-Client 0.5.2 can omit the lists described below. Server 0.13.0 still requires
-all of them. Keep supplying them until the server changes planned for 0.13.1
-are installed.
+Clients 0.5.2 and 0.6.0 can omit the lists described below. Server 0.13.1
+accepts these omissions. Server 0.13.0 and earlier require every list, so
+keep supplying them all with those servers.
 
 To update only the point groups on a relationship, call
 `await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);`.
@@ -356,12 +506,19 @@ receipts and manifests, filters for the exact SA target and a compatible server
 release, and selects the highest compatible stable release. No internet access is
 needed.
 
-Client 0.5.2 requires the [client behavior](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md)
+Client 0.6.0 requires the [client behavior](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md)
 introduced with Server 0.10.0. It rejects Server 0.9.x and earlier. Clients
-0.5.0 through 0.5.2 work with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0
-and 0.13.0 for this exact SpatialAnalyzer release. Client 0.5.2 pins the
-`0.10.1-dev.1` protocol checkpoint. This development build uses
+0.5.0 through 0.6.0 work with Server 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0,
+0.13.0 and 0.13.1 for this exact SpatialAnalyzer release. Released Client 0.6.0 uses
+protocol checkpoint `0.10.1-dev.1`. This development build uses
 `0.14.0-dev.1` and keeps Server 0.10.0 as its minimum.
+
+Server 0.13.1 is available for this target and works with Clients 0.5.0
+through 0.6.0. It accepts a relationship update that omits unused lists. It
+reports an invalid configuration with exit 2 and an endpoint it cannot bind
+with exit 3. Its protocol messages and fields are unchanged from Server
+0.13.0. See the
+[Server 0.13.1 release notes](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1).
 
 No client release accompanies Server
 0.11.0, Server 0.12.0, or Server 0.13.0, and no client package changed. Server
@@ -388,7 +545,7 @@ an independently verified matching version and an evidence reference. Server
 0.10.x and 0.11.x require that connected-version evidence before reporting
 ready.
 
-On a fresh start, automatic selection chooses Server 0.13.0 when it is the
+On a fresh start, automatic selection chooses Server 0.13.1 when it is the
 newest eligible installation for this target. An explicit version or executable
 path takes precedence.
 A version pin requires an exact version match. A path pin considers only
@@ -466,6 +623,9 @@ the server still verifies the activated SDK and connected SA independently.
 The [shared selection contract](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/installation-selection-and-compatibility.md)
 owns these rules and the [compatibility matrix](https://github.com/spatialanalyzer/briosa/blob/main/compatibility/matrix.json)
 distinguishes tested pairs from declared forward compatibility.
+
+This example pins Server 0.13.0. To omit unused relationship lists, pin
+0.13.1 or select a compatible installation that supports those omissions.
 
 ```csharp
 var selection = new BriosaServerSelection { Version = "0.13.0" };
@@ -545,58 +705,11 @@ exit 3. Other exits give `server-process-exited`. See [the server version
 requirements](#changes-in-052), the [shared startup contract](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/client-library-behavioral-contract.md#server-logging-startup-controls)
 and [server observability guide](https://github.com/spatialanalyzer/briosa/blob/main/targets/2024.1.0508.5/docs/operations/server-observability.md).
 
-## Breaking changes in the next minor release
-
-Rebuild consumers of `CreatePictureCalloutAsync` and
-`LrApdisActivateMcmCalibrationAsync`. The `scaleImagePercent` and
-`calibrationId` parameters change from `int` to `int?` in place. Existing
-binaries can fail to find these methods even when a call supplies an integer.
-
-When you recompile, omitting an argument in this table leaves its field
-unset. Passing `null` has the same effect. To keep the value sent by
-Client 0.5.2, pass it explicitly.
-
-| Argument | Value sent on omission in 0.5.2 |
-| --- | --- |
-| `optionalGroupNameSuffix`, `pointSuffix`, `calibrationName` | `""` |
-| `scaleImagePercent` | `100` |
-| `calibrationId` | `-1` |
-
-For example, passing only a calibration name now omits the ID. To send
-the previous pair, also pass `calibrationId: -1`. Previously compiled
-suffix calls keep passing their embedded empty strings.
-
-For the two integer arguments, the C# literal `default` now omits the
-field. Pass `0` or `default(int)` to send zero. If you assign either
-method to a delegate, change the corresponding parameter to `int?` or
-wrap the call in a lambda.
-
-Supply all three `Vector` coordinates. Both `new Vector(0, 1, 2)` and
-`new Vector { X = 0, Y = 1, Z = 2 }` still work. Bare `new Vector()`,
-partial initializers and factories requiring `where T : new()` no longer
-compile for `Vector`. With the default .NET 10 `System.Text.Json`
-settings, deserializing a `Vector` with a missing coordinate now throws
-`JsonException`. Include zero coordinates explicitly in JSON.
-
-### Optional inputs awaiting licensed verification
-
-- The picture callout scale needs a disposable view containing a picture.
-  Compare omission and an explicit 100 percent on separate new callouts.
-  Record the observed scales. This check has not run.
-- Both LR APDIS calibration selectors remain at risk. No hardware check has
-  run. On a separately authorized Nikon Metrology Laser Radar test station,
-  have the operator record the current calibration and identify a known
-  test calibration. In a scratch job, call `LrApdisActivateMcmCalibrationAsync`
-  with just the name, just the ID, then neither selector. After each call,
-  compare the returned name with the application's active calibration.
-  Stop on an unexpected result and have the operator restore and verify the
-  original calibration before leaving the station.
-
 ## Compatibility and validation
 
 This package pins its generation artifact and tests compatibility against
-packaged servers. Clients 0.5.0 through 0.5.2 work with Server 0.10.0, 0.10.1,
-0.10.2, 0.11.0, 0.12.0, and 0.13.0; the retained Server 0.9.2 baseline (from
+packaged servers. Clients 0.5.0 through 0.6.0 work with Server 0.10.0, 0.10.1,
+0.10.2, 0.11.0, 0.12.0, 0.13.0, and 0.13.1. The retained Server 0.9.2 baseline (from
 the incompatible 0.9.x line) must be rejected, and the released Server 0.10.0
 must keep working unchanged.
 Exact SA target, runtime identity, capabilities, and readiness still gate MP calls.
@@ -606,8 +719,8 @@ with the admission profile and the denied listing, typed MP and output failure,
 SDK call faults, partial success, deadlines, cancellation, a lifecycle Connect
 whose caller stopped waiting, watchdog recovery, SDK loss, and owned-process
 cleanup: all 15 fake-SDK scenarios tested with Client 0.5.0 and Server 0.10.0.
-Clients 0.5.1 and 0.5.2 run them against Server 0.10.0 and against Server
-0.10.1 built from the pinned source, where they also run the optional
+Clients 0.5.1 through 0.6.0 run them against Server 0.10.0 and against Server
+0.10.1-dev.1 built from the pinned source, where they also run the optional
 `large-result` scenario: a result of 1,046,528 characters, the server's 1 MiB
 worker response budget, received whole. The harness disables Control Center auto-launch and
 restores the prior setting afterward. These checks use a fake SDK, without a
