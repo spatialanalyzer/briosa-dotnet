@@ -73,19 +73,18 @@ public sealed partial class ClientContractTests
     public void ProtocolIdentityMatchesReviewedCompatibilityArtifact()
     {
         Assert.Equal(
-            "briosa-protocol-0.14.0-dev.1-sa-2024.1.0508.5",
+            "briosa-protocol-0.14.0-dev.2-sa-2024.1.0508.5",
             Transport.BriosaProtocolIdentity.ArtifactName);
-        Assert.Equal("0.14.0-dev.1", Transport.BriosaProtocolIdentity.BriosaVersion);
+        Assert.Equal("0.14.0-dev.2", Transport.BriosaProtocolIdentity.BriosaVersion);
         Assert.Equal("briosa", Transport.BriosaProtocolIdentity.ProtocolPackage);
         Assert.Equal(
             "standard-protobuf-grpc",
             Transport.BriosaProtocolIdentity.ClientGenerationContract);
         Assert.Equal(
-            "795f3dee39e8114e10e50e61f4aaf2b71e794f04",
+            "59f8e695100a033901091cd6646ab07f495d9514",
             Transport.BriosaProtocolIdentity.SourceRevision);
-        Assert.Equal(3U, Transport.BriosaProtocolIdentity.CompatibilityMajor);
-        // The artifact declares revision 3. The client still requires only 0.
-        Assert.Equal(3U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
+        Assert.Equal(4U, Transport.BriosaProtocolIdentity.CompatibilityMajor);
+        Assert.Equal(0U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
         Assert.Equal(0U, ServerSelectionPolicy.MinimumCompatibilityRevision);
         Assert.Equal(
             "2024.1.0508.5",
@@ -901,7 +900,7 @@ public sealed partial class ClientContractTests
                     : Transport.SpatialAnalyzerExecutionReadinessState.Unverified,
                 ReadyForMp = ready,
                 TargetIsolationMode = Transport.TargetIsolationMode.SingleTenant,
-                Compatibility = new Transport.CompatibilityContract { Major = 3 },
+                Compatibility = new Transport.CompatibilityContract { Major = 4 },
             };
             var capabilities = new Transport.ListCapabilitiesResponse
             {

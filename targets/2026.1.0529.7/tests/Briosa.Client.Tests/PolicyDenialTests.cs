@@ -464,7 +464,7 @@ public sealed class PolicyDenialTests
                 ProtocolPackage = Transport.BriosaProtocolIdentity.ProtocolPackage,
                 SpatialAnalyzerTarget = Transport.BriosaProtocolIdentity.SpatialAnalyzerTarget,
             },
-            Compatibility = new Transport.CompatibilityContract { Major = 3, Revision = 1 },
+            Compatibility = new Transport.CompatibilityContract { Major = 4, Revision = 1 },
             TargetIsolationMode = Transport.TargetIsolationMode.SingleTenant,
         },
         new Transport.ListCapabilitiesResponse

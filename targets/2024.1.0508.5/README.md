@@ -624,11 +624,11 @@ The [shared selection contract](https://github.com/spatialanalyzer/briosa/blob/m
 owns these rules and the [compatibility matrix](https://github.com/spatialanalyzer/briosa/blob/main/compatibility/matrix.json)
 distinguishes tested pairs from declared forward compatibility.
 
-This example pins Server 0.13.0. To omit unused relationship lists, pin
-0.13.1 or select a compatible installation that supports those omissions.
+This example pins the stable version once it is released. For a development
+package, use its full version and set `AllowPrerelease = true`.
 
 ```csharp
-var selection = new BriosaServerSelection { Version = "0.13.0" };
+var selection = new BriosaServerSelection { Version = "0.14.0" };
 var report = BriosaInstallations.Discover(selection); // no process launch
 await briosa.StartAsync(new BriosaStartOptions { ServerSelection = selection });
 

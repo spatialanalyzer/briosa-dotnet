@@ -37365,6 +37365,10 @@ namespace Briosa.Client.Transport {
 
   }
 
+  /// <summary>
+  /// Supply all eleven fields in a request, including zero distances and false flags.
+  /// Each proximity mode must name a supported choice.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class FilterProximitySettings : pb::IMessage<FilterProximitySettings>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE

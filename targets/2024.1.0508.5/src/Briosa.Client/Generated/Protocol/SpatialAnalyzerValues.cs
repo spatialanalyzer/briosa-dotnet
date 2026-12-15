@@ -2011,6 +2011,9 @@ namespace Briosa.Client.Transport {
 
   }
 
+  /// <summary>
+  /// Requests require a nonblank collection name and an explicit instrument ID.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class CollectionInstrumentId : pb::IMessage<CollectionInstrumentId>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -2277,6 +2280,9 @@ namespace Briosa.Client.Transport {
 
   }
 
+  /// <summary>
+  /// Requests require a nonblank collection name and an explicit machine ID.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class CollectionMachineId : pb::IMessage<CollectionMachineId>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4000,6 +4006,9 @@ namespace Briosa.Client.Transport {
 
   }
 
+  /// <summary>
+  /// Supply all three coordinates in a request, including any that are zero.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class Vector : pb::IMessage<Vector>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -4508,6 +4517,9 @@ namespace Briosa.Client.Transport {
 
   }
 
+  /// <summary>
+  /// Requests require a transform and an explicit scale factor. Send 1 for unit scale.
+  /// </summary>
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class WorldTransform : pb::IMessage<WorldTransform>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE

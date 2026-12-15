@@ -15,10 +15,8 @@ internal static class ServerSelectionPolicy
     internal const string LegacyVersion = "0.6.1";
     internal const string LegacyRevision = "32a3b56ba4ae31ea5ec6ec3b2aa051eb61c866aa";
 
-    // The minimum revision this client requires, in installation selection and
-    // in live discovery alike. The imported artifact declares revision 3.
-    // Server 0.10.0 (revision 0) remains eligible. Live coordinates must
-    // still match the selected installation's manifest exactly.
+    // The imported major and this floor apply to both selection and discovery.
+    // Server 0.14.0 starts at 4.0. Discovery must also match the selected manifest.
     internal const uint MinimumCompatibilityRevision = 0;
 
     internal static bool Compatible(uint major, uint revision, string version, string source,

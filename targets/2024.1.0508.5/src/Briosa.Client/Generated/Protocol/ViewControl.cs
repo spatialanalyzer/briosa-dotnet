@@ -4734,7 +4734,7 @@ namespace Briosa.Client.Transport {
         = pb::FieldCodec.ForMessage(10, global::Briosa.Client.Transport.CollectionObjectName.Parser);
     private readonly pbc::RepeatedField<global::Briosa.Client.Transport.CollectionObjectName> objectNames_ = new pbc::RepeatedField<global::Briosa.Client.Transport.CollectionObjectName>();
     /// <summary>
-    /// An empty selection clears all highlights.
+    /// To clear all object highlights, send no names and omit high_light_objects or set it to false.
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -5656,7 +5656,7 @@ namespace Briosa.Client.Transport {
         = pb::FieldCodec.ForMessage(10, global::Briosa.Client.Transport.CollectionItemName.Parser);
     private readonly pbc::RepeatedField<global::Briosa.Client.Transport.CollectionItemName> relationships_ = new pbc::RepeatedField<global::Briosa.Client.Transport.CollectionItemName>();
     /// <summary>
-    /// An empty selection clears all highlights.
+    /// To clear all relationship highlights, send no names and omit high_light_relationships or set it to false.
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]

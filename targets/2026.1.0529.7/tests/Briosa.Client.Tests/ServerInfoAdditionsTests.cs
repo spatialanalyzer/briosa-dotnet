@@ -3,9 +3,8 @@ using Transport = Briosa.Client.Transport;
 namespace Briosa.Client.Tests;
 
 /// <summary>
-/// Lifecycle bounds and the configured interaction mode from Server 0.10.1
-/// (spatialanalyzer/briosa#400), and the minimum revision that keeps Server
-/// 0.10.0 compatible (briosa#397 and #400, decision Q3/Q4).
+/// Lifecycle bounds, the configured interaction mode and compatibility checks
+/// for the server generation selected by this client.
 /// </summary>
 public sealed class ServerInfoAdditionsTests
 {
@@ -43,7 +42,7 @@ public sealed class ServerInfoAdditionsTests
         Assert.Equal(ConfiguredSpatialAnalyzerInteractionMode.Silent, snapshot.ConfiguredInteractionMode);
     }
 
-    // Server 0.10.0: no bounds and an UNSPECIFIED mode.
+    // Simulate missing bounds and an UNSPECIFIED mode.
     [Fact]
     public void WithoutPublishedBoundsTheSnapshotSaysSo()
     {
@@ -150,31 +149,29 @@ public sealed class ServerInfoAdditionsTests
     }
 
     [Fact]
-    public void TheClientRequiresRevisionZeroWhileTheArtifactDeclaresThree()
+    public void NewCompatibilityMajorStartsAtRevisionZero()
     {
-        Assert.Equal(3U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
+        Assert.Equal(4U, Transport.BriosaProtocolIdentity.CompatibilityMajor);
+        Assert.Equal(0U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
         Assert.Equal(0U, ServerSelectionPolicy.MinimumCompatibilityRevision);
     }
 
-    // Live discovery: Server 0.10.0 declares 3.0 and Server 0.10.1 declares 3.1.
     [Theory]
     [InlineData(0U)]
     [InlineData(1U)]
     [InlineData(2U)]
-    public void LiveDiscoveryAcceptsEveryRevisionOfMajorThree(uint revision)
+    public void LiveDiscoveryAcceptsRevisionsOfMajorFour(uint revision)
     {
         var snapshot = ProtocolMapping.MapSnapshot(ServerInfo(revision), Capabilities());
 
-        Assert.Equal("0.10.1", snapshot.BriosaVersion);
+        Assert.Equal("0.14.1", snapshot.BriosaVersion);
     }
 
-    // Installation selection: a 3.0 and a 3.1 installation are both eligible,
-    // and the newest compatible release wins.
     [Fact]
     public void SelectionAcceptsInstallationsDeclaringRevisionZeroOrOne()
     {
-        var released = Installation("released", "0.10.0", revision: 0);
-        var patch = Installation("patch", "0.10.1", revision: 1);
+        var released = Installation("released", "0.14.0", revision: 0);
+        var patch = Installation("patch", "0.14.1", revision: 1);
 
         Assert.Equal("released", ServerSelectionPolicy.Select([released], new BriosaServerSelection()).Selected?.InstallationId);
         Assert.Equal("patch", ServerSelectionPolicy.Select([patch], new BriosaServerSelection()).Selected?.InstallationId);
@@ -183,9 +180,32 @@ public sealed class ServerInfoAdditionsTests
             "released",
             ServerSelectionPolicy.Select(
                 [released, patch],
-                new BriosaServerSelection { MaximumVersionExclusive = "0.10.1" }).Selected?.InstallationId);
-        Assert.True(ServerSelectionPolicy.Compatible(3, 0, "0.10.0", new string('a', 40)));
-        Assert.True(ServerSelectionPolicy.Compatible(3, 1, "0.10.1", new string('a', 40)));
+                new BriosaServerSelection { MaximumVersionExclusive = "0.14.1" }).Selected?.InstallationId);
+        Assert.True(ServerSelectionPolicy.Compatible(4, 0, "0.14.0", new string('a', 40)));
+        Assert.True(ServerSelectionPolicy.Compatible(4, 1, "0.14.1", new string('a', 40)));
+    }
+
+    [Theory]
+    [InlineData("0.10.0", 0U)]
+    [InlineData("0.10.1", 1U)]
+    [InlineData("0.13.1", 3U)]
+    public void OlderMajorIsIncompatibleDuringSelectionAndLiveDiscovery(string version, uint revision)
+    {
+        var old = Installation("previous", version, revision) with { ContractMajor = 3 };
+        var current = Installation("current", "0.14.0", 0);
+
+        Assert.False(ServerSelectionPolicy.Compatible(3, revision, version, old.SourceRevision));
+        Assert.Same(current, ServerSelectionPolicy.Select([old, current], new BriosaServerSelection()).Selected);
+        var (selected, code) = ServerSelectionPolicy.Select([old, current], new BriosaServerSelection { Version = version });
+        Assert.Null(selected);
+        Assert.Equal("server-installation-incompatible", code);
+
+        var server = ServerInfo(revision);
+        server.Compatibility.Major = 3;
+        server.Version.BriosaVersion = version;
+        var failure = Assert.Throws<BriosaCompatibilityException>(
+            () => BriosaProtocolCompatibility.Validate(server, Capabilities()));
+        Assert.Equal("server-contract-incompatible", failure.DiagnosticCode);
     }
 
     // Live coordinates must still match the selected installation's manifest.
@@ -197,7 +217,7 @@ public sealed class ServerInfoAdditionsTests
     public void LiveCoordinatesMustMatchTheSelectedInstallation(uint live, uint manifest, bool matches)
     {
         var server = ServerInfo(live);
-        var installation = Installation("selected", "0.10.1", manifest);
+        var installation = Installation("selected", "0.14.1", manifest);
 
         if (matches)
         {
@@ -213,19 +233,19 @@ public sealed class ServerInfoAdditionsTests
 
     private static BriosaInstallation Installation(string id, string version, uint revision) =>
         new(id, $@"C:\Briosa\{id}\Briosa.Server.exe", version, new string('a', 40),
-            Transport.BriosaProtocolIdentity.SpatialAnalyzerTarget, "win-x64", 3, revision,
+            Transport.BriosaProtocolIdentity.SpatialAnalyzerTarget, "win-x64", 4, revision,
             new string(id[0], 64), "user");
 
     private static Transport.GetServerInfoResponse ServerInfo(uint revision) => new()
     {
         Version = new Transport.VersionCoordinates
         {
-            BriosaVersion = "0.10.1",
+            BriosaVersion = "0.14.1",
             SourceRevision = new string('a', 40),
             ProtocolPackage = Transport.BriosaProtocolIdentity.ProtocolPackage,
             SpatialAnalyzerTarget = Transport.BriosaProtocolIdentity.SpatialAnalyzerTarget,
         },
-        Compatibility = new Transport.CompatibilityContract { Major = 3, Revision = revision },
+        Compatibility = new Transport.CompatibilityContract { Major = 4, Revision = revision },
         TargetIsolationMode = Transport.TargetIsolationMode.SingleTenant,
     };
 
