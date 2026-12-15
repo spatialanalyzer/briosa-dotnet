@@ -81,7 +81,7 @@ public sealed partial class ClientContractTests
             "standard-protobuf-grpc",
             Transport.BriosaProtocolIdentity.ClientGenerationContract);
         Assert.Equal(
-            "59f8e695100a033901091cd6646ab07f495d9514",
+            "5693498b076ea80fc56571288ac44de9d3f58117",
             Transport.BriosaProtocolIdentity.SourceRevision);
         Assert.Equal(4U, Transport.BriosaProtocolIdentity.CompatibilityMajor);
         Assert.Equal(0U, Transport.BriosaProtocolIdentity.CompatibilityRevision);

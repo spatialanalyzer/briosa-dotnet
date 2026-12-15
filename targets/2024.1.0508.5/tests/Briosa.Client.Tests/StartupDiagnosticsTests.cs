@@ -98,6 +98,7 @@ public sealed class StartupDiagnosticsTests
                 ServerSelection = new()
                 {
                     ExecutablePath = Environment.GetEnvironmentVariable(TestServer),
+                    AllowPrerelease = true,
                     SpatialAnalyzerExecutablePath = Path.Combine(root.FullName, "Spatial Analyzer64.exe")
                 },
                 Logging = new()

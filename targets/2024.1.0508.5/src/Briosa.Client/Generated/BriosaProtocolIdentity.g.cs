@@ -7,11 +7,11 @@ internal static class BriosaProtocolIdentity
     /// <summary>Gets the protocol artifact's stable name.</summary>
     public const string ArtifactName = "briosa-protocol-0.14.0-dev.2-sa-2024.1.0508.5";
     /// <summary>Gets the SHA-256 of the complete protocol ZIP.</summary>
-    public const string ArtifactSha256 = "7f9d6a70c67e2db3b510792d3f280a2bdc9758a0783e8db5839c723288fbbb99";
+    public const string ArtifactSha256 = "ed498b332c916679f1dd5eea2e511d26cc9d7e841a0c24e5c1f475f19aceba29";
     /// <summary>Gets the Briosa version coordinate used to build the artifact.</summary>
     public const string BriosaVersion = "0.14.0-dev.2";
     /// <summary>Gets the immutable Briosa source revision used to build the artifact.</summary>
-    public const string SourceRevision = "59f8e695100a033901091cd6646ab07f495d9514";
+    public const string SourceRevision = "5693498b076ea80fc56571288ac44de9d3f58117";
     /// <summary>Gets the behavioral contract major that the protocol artifact declares and the client requires.</summary>
     public const uint CompatibilityMajor = 4;
     /// <summary>Gets the behavioral contract revision that the protocol artifact declares. The client's minimum is ServerSelectionPolicy.MinimumCompatibilityRevision.</summary>
