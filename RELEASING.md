@@ -1,8 +1,8 @@
 # Releasing NuGet clients
 
-Each release publishes two independent exact-SA products. The current
-published version is `0.6.0` for Server 0.13.1. This branch prepares
-`0.7.0` for Server 0.14.0. The checkpoint `0.14.0-dev.2` comes from the
+Client `0.7.0` targets Server `0.14.0`. Use Client `0.6.0` with
+Server `0.13.1`. Publish both exact-SA packages together.
+The checkpoint `0.14.0-dev.2` comes from the
 exact server revision in each `protocol.lock.json`. Keep the server and
 client versions distinct. Before publishing, verify the current checkpoint,
 the two migration guides and the published install examples on both targets.

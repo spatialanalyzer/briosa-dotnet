@@ -12,9 +12,11 @@ Windows x64. Its full protocol identity is pinned in
 
 ## Moving to Client 0.7.0
 
-Client 0.7.0 requires **Server 0.14.0** for the same exact
-SpatialAnalyzer release. Use **Client 0.6.0 with Server 0.13.1** for the
-published combination. The two lines can be installed side by side.
+**Server 0.14.0** is the matching release for Client 0.7.0. The client
+requires the same exact SpatialAnalyzer release and compatibility
+major 4, revision 0 or later. If you use **Server 0.13.1, keep Client 0.6.0**.
+You can install both server versions side by side. Each client selects
+a compatible server.
 
 ### Rebuild machine references
 
@@ -57,21 +59,24 @@ The NuGet package and assembly are both named `Briosa.2024.1.0508.5`.
 
 ### Server 0.14.0
 
-Use the package feed containing your verified local build. If you have
-the unsuffixed 0.7.0 package, install it from that feed with
+Install the matching package from NuGet.org in your application project.
 
 ```powershell
 dotnet add package Briosa.2024.1.0508.5 --version 0.7.0
 ```
 
-This command assumes the package is present in a configured source.
-NuGet can reuse a cached copy of the same ID and version. Use a unique
-suffix for local builds as shown below. To select Server `0.14.0-dev.2`,
-set `AllowPrerelease = true` in `BriosaServerSelection`, even with a pin.
-The published client for Server 0.13.1 is still 0.6.0. See the
+If you tested a local build, check which package your project resolved.
+NuGet can reuse a cached package with the same name and version. Give
+local builds a unique suffix as shown below. If you pin a prerelease
+server such as `0.14.0-dev.2`, set `AllowPrerelease = true` in
+`BriosaServerSelection`.
+
+For Server 0.13.1, use Client 0.6.0. See the
 [0.6.0 migration notes](#breaking-changes-in-060) when moving from 0.5.2.
 
-To test this branch with Server 0.14.0, pack Client 0.7.0 from `targets/2024.1.0508.5/`.
+### Test a local build
+
+Pack Client 0.7.0 from `targets/2024.1.0508.5/` with a unique suffix.
 
 ```powershell
 dotnet pack src/Briosa.Client/Briosa.Client.csproj -c Release -o artifacts/local-package --version-suffix local.1
@@ -102,11 +107,10 @@ dotnet add package Briosa.2024.1.0508.5 --version 0.7.0-local.1
 
 Use a new suffix, such as `local.2`, for each rebuild.
 
-When you're done, first set the reference back to the version you used before,
-such as `0.6.0`.
+After testing, switch back to Client 0.7.0 for Server 0.14.0.
 
 ```powershell
-dotnet add package Briosa.2024.1.0508.5 --version 0.6.0
+dotnet add package Briosa.2024.1.0508.5 --version 0.7.0
 ```
 
 If you added the package only for the trial, remove it instead:
@@ -118,7 +122,7 @@ dotnet remove package Briosa.2024.1.0508.5
 Then remove the `briosa-local` entry, or the file if you created it, and run
 `dotnet restore`. A local package reference can keep working from the cache
 even after you remove the feed. On another machine it can fail to restore or
-cause `NU1603` if NuGet finds a higher version.
+cause `NU1603` if NuGet substitutes 0.7.0 for the missing local build.
 
 Exact SpatialAnalyzer targets use separate package and assembly identities,
 while application code continues to use the stable `Briosa` namespace. An
@@ -669,8 +673,8 @@ The [shared selection contract](https://github.com/spatialanalyzer/briosa/blob/m
 owns these rules and the [compatibility matrix](https://github.com/spatialanalyzer/briosa/blob/main/compatibility/matrix.json)
 distinguishes tested pairs from declared forward compatibility.
 
-This example pins the stable version once it is released. For a development
-package, use its full version and set `AllowPrerelease = true`.
+This example selects the stable Server 0.14.0 release. For a prerelease
+server, use its full version and set `AllowPrerelease = true`.
 
 ```csharp
 var selection = new BriosaServerSelection { Version = "0.14.0" };
