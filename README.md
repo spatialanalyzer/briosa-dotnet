@@ -6,14 +6,15 @@ Independent exact-target clients for the [Briosa SpatialAnalyzer bridge](https:/
 
 | SpatialAnalyzer target | Product and development guide | Client for Server 0.13.1 | Client for Server 0.14.0 |
 | --- | --- | --- | --- |
-| 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.6.0 | 0.7.0 (local build) |
-| 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.6.0 | 0.7.0 (local build) |
+| 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.6.0 | 0.7.0 |
+| 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.6.0 | 0.7.0 |
 
 ## Moving to Client 0.7.0
 
 Client 0.7.0 requires **Server 0.14.0** for the same exact
-SpatialAnalyzer release. Use **Client 0.6.0 with Server 0.13.1** for the
-published combination. The two lines can be installed side by side.
+SpatialAnalyzer release. If you use **Server 0.13.1, keep Client 0.6.0**.
+You can install both server versions side by side. Each client selects
+a compatible server.
 
 ### Rebuild machine references
 
@@ -50,7 +51,7 @@ refused call alone. A previous call may have started with an unknown
 outcome. Follow its own replay guidance. Check SDK state before requesting
 recovery and respect an operator hold. The client never repeats either call.
 
-## Published clients
+## Choosing a client version
 
 Client 0.6.0 has breaking changes for applications built with Client 0.5.2.
 Read [Breaking changes in 0.6.0](#breaking-changes-in-060) before you upgrade.
@@ -107,7 +108,7 @@ client upgrade. Each release's notes state which client versions work with it;
 see the
 [server version convention and compatibility table](https://github.com/spatialanalyzer/briosa/blob/main/docs/versioning.md).
 
-The development packages pin `0.14.0-dev.2`. Each must reject Server 0.9.2,
+The 0.7.0 packages pin `0.14.0-dev.2`. Each must reject Server 0.9.2,
 0.10.0 and 0.13.1 before launch and pass the simulator checks on the
 matching development server. Client package versions are independent of the Briosa
 server version. See [Releasing](RELEASING.md) for registry publishing and
