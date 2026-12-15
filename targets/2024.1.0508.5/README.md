@@ -12,8 +12,9 @@ Windows x64. Its full protocol identity is pinned in
 
 ## Moving to Client 0.7.0
 
-Client 0.7.0 requires **Server 0.14.0** for the same exact
-SpatialAnalyzer release. If you use **Server 0.13.1, keep Client 0.6.0**.
+**Server 0.14.0** is the matching release for Client 0.7.0. The client
+requires the same exact SpatialAnalyzer release and compatibility
+major 4, revision 0 or later. If you use **Server 0.13.1, keep Client 0.6.0**.
 You can install both server versions side by side. Each client selects
 a compatible server.
 
