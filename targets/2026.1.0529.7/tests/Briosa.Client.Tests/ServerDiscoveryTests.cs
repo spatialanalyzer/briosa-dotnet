@@ -30,6 +30,8 @@ public sealed class ServerDiscoveryTests : IDisposable
         Assert.Null(code);
         Assert.Same(current, selected);
         Assert.Equal("server-installation-incompatible", ServerSelectionPolicy.Select([previous], selection).Code);
+        var previousPin = new BriosaServerSelection { Version = previous.Version };
+        Assert.Equal("server-installation-incompatible", ServerSelectionPolicy.Select([previous, current], previousPin).Code);
         Assert.Empty(sample.Groups[2].Value.Trim());
     }
 

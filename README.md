@@ -4,14 +4,14 @@
 
 Independent exact-target clients for the [Briosa SpatialAnalyzer bridge](https://github.com/spatialanalyzer/briosa).
 
-| SpatialAnalyzer target | Product and development guide | Published client |
-| --- | --- | --- |
-| 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.6.0 |
-| 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.6.0 |
+| SpatialAnalyzer target | Product and development guide | Client for Server 0.13.1 | Client for Server 0.14.0 |
+| --- | --- | --- | --- |
+| 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.6.0 | 0.7.0 (local build) |
+| 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.6.0 | 0.7.0 (local build) |
 
 ## Moving to Client 0.7.0
 
-This development package requires **Server 0.14.0** for the same exact
+Client 0.7.0 requires **Server 0.14.0** for the same exact
 SpatialAnalyzer release. Use **Client 0.6.0 with Server 0.13.1** for the
 published combination. The two lines can be installed side by side.
 

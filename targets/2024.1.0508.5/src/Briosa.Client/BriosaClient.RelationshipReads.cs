@@ -30,7 +30,8 @@ public sealed partial class BriosaClient
     /// <remarks>
     /// Pass <c>allowPartialResults: true</c> to accept the reviewed MP code 2 result
     /// with three refused lists. A retrieved empty list stays empty. MP code 4 still
-    /// requires every output. Older servers can return a typed failure in either mode.
+    /// requires every output. Client 0.7.0 rejects Server 0.13.1 and earlier
+    /// during installation selection or discovery, before sending this call.
     /// </remarks>
     public Task<RelationshipAssociatedDataWithRetrievals> GetRelationshipAssociatedDataWithRetrievalsAsync(
         CollectionItemName relationshipName,

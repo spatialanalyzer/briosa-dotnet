@@ -12,7 +12,7 @@ Windows x64. Its full protocol identity is pinned in
 
 ## Moving to Client 0.7.0
 
-This development package requires **Server 0.14.0** for the same exact
+Client 0.7.0 requires **Server 0.14.0** for the same exact
 SpatialAnalyzer release. Use **Client 0.6.0 with Server 0.13.1** for the
 published combination. The two lines can be installed side by side.
 
@@ -54,13 +54,19 @@ recovery and respect an operator hold. The client never repeats either call.
 ## Package Identity
 
 The NuGet package and assembly are both named `Briosa.2026.1.0529.7`.
-For the published Server 0.13.1, keep the following package. If you use
-Client 0.5.2, read [Breaking changes in 0.6.0](#breaking-changes-in-060)
-before upgrading.
+
+### Server 0.14.0
+
+Use the package feed containing your verified local build. If you have
+the unsuffixed 0.7.0 package, install it from that feed with
 
 ```powershell
-dotnet add package Briosa.2026.1.0529.7 --version 0.6.0
+dotnet add package Briosa.2026.1.0529.7 --version 0.7.0
 ```
+
+This command assumes the package is present in a configured source.
+The published client for Server 0.13.1 is still 0.6.0. See the
+[0.6.0 migration notes](#breaking-changes-in-060) when moving from 0.5.2.
 
 To test this branch with Server 0.14.0, pack Client 0.7.0 with a unique
 local suffix from `targets/2026.1.0529.7/`. NuGet can reuse a cached package
@@ -442,9 +448,8 @@ blank, which SpatialAnalyzer documents as no nominals group.
 
 ### Relationship lists in 0.5.2
 
-Clients 0.5.2 and 0.6.0 can omit the lists described below. Server 0.13.1
-accepts these omissions. Server 0.13.0 and earlier require every list, so
-keep supplying them all with those servers.
+Client 0.7.0 can omit these lists with Server 0.14.0. Clients 0.5.2 and
+0.6.0 can do so with Server 0.13.1. Earlier servers require every list.
 
 To update only the point groups on a relationship, call
 `await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);`.
