@@ -39,6 +39,7 @@ try {
         }
         $arguments = @{
             ExpectIncompatible = $pair.name -ne 'current'
+            RequiredContractMajor = 4
             ClientPackagePath = $packages[0].FullName
             ClientPackageSha256 = (Get-FileHash $packages[0].FullName -Algorithm SHA256).Hash.ToLowerInvariant()
             ClientVersion = $version; ArtifactPath = $pair.artifact; LockPath = $pair.lock

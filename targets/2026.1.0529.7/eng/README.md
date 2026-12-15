@@ -67,8 +67,13 @@ runner does not support it, and its rejection legs start no server.
 its own conformance lock; the legacy lock remains independently pinned to 0.9.2.
 `Test-PackageCompatibility.ps1` exercises the installed client against all
 three rejected server versions and the matching server, each with its
-own diagnostics folder. `Test-PublishedClientConformance.ps1` is also used by the
-server's retained published-client gate: it verifies the package digest and
+own diagnostics folder.
+
+The server's retained-client checks call `Test-PublishedClientConformance.ps1`.
+Pass `-RequiredContractMajor` from the tested package's inventory entry.
+For example, use `3` for a published 0.5.x package even when running it
+from this checkout. `Test-PackageCompatibility.ps1` supplies `4` for the new
+local package. The published-client script verifies the package digest and
 identity, creates an isolated consumer, and runs the public-API fixture without
 referencing client runtime source. The fixture compiles against every published
 0.5.x package: it asserts the client 0.5.1 additions only when the package is
