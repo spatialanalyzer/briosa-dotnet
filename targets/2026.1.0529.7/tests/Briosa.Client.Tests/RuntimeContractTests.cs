@@ -37,13 +37,14 @@ public sealed class RuntimeContractTests
     [Theory]
     [InlineData(1u, false)]
     [InlineData(2u, false)]
-    [InlineData(3u, true)]
-    [InlineData(4u, false)]
+    [InlineData(3u, false)]
+    [InlineData(4u, true)]
+    [InlineData(5u, false)]
     public void SelectionRequiresCurrentContractMajor(uint major, bool expected) =>
-        Assert.Equal(expected, ServerSelectionPolicy.Compatible(major, 0, "0.10.0", "source"));
+        Assert.Equal(expected, ServerSelectionPolicy.Compatible(major, 0, "0.14.0", "source"));
 
     [Fact]
-    public void LegacyBootstrapDoesNotBypassMajorThree() =>
+    public void LegacyBootstrapDoesNotBypassMajorFour() =>
         Assert.False(ServerSelectionPolicy.Compatible(
             0, 0, ServerSelectionPolicy.LegacyVersion, ServerSelectionPolicy.LegacyRevision));
 
@@ -59,7 +60,7 @@ public sealed class RuntimeContractTests
                 ProtocolPackage = Transport.BriosaProtocolIdentity.ProtocolPackage,
                 SpatialAnalyzerTarget = Transport.BriosaProtocolIdentity.SpatialAnalyzerTarget,
             },
-            Compatibility = new Transport.CompatibilityContract { Major = 3 },
+            Compatibility = new Transport.CompatibilityContract { Major = 4 },
             WorkerState = Transport.WorkerRuntimeState.Stopping,
             TargetIsolationMode = Transport.TargetIsolationMode.SingleTenant,
         };

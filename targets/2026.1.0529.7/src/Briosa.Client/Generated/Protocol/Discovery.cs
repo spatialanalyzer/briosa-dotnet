@@ -80,7 +80,7 @@ namespace Briosa.Client.Transport {
             "cGVyYXRpb25DYXBhYmlsaXR5EhkKEWFkbWlzc2lvbl9wcm9maWxlGAYgASgJ",
             "EhoKEnBvbGljeV9maW5nZXJwcmludBgHIAEoCUoECAEQAkoECAIQA1IKY2F0",
             "YWxvZ19pZFIQY2F0YWxvZ19yZXZpc2lvblIXdGFyZ2V0X3Byb3RvY29sX3Bh",
-            "Y2thZ2Ui8AQKE09wZXJhdGlvbkNhcGFiaWxpdHkSFAoMb3BlcmF0aW9uX2lk",
+            "Y2thZ2UigQUKE09wZXJhdGlvbkNhcGFiaWxpdHkSFAoMb3BlcmF0aW9uX2lk",
             "GAEgASgJEhQKDGdycGNfc2VydmljZRgCIAEoCRILCgNycGMYAyABKAkSHgoW",
             "ZnVsbHlfcXVhbGlmaWVkX21ldGhvZBgEIAEoCRInCgZlZmZlY3QYBSABKA4y",
             "Fy5icmlvc2EuT3BlcmF0aW9uRWZmZWN0EisKDXJlcGxheV9zYWZldHkYBiAB",
@@ -93,129 +93,130 @@ namespace Briosa.Client.Transport {
             "cmlvc2EuT3BlcmF0aW9uQWRtaXNzaW9uEjcKDXBvbGljeV9kZW5pYWwYDCAB",
             "KAsyGy5icmlvc2EuUG9saWN5RGVuaWFsRGV0YWlsc0gAiAEBEj0KD3JlcXVl",
             "c3Rfb3B0aW9ucxgNIAEoCzIfLmJyaW9zYS5PcGVyYXRpb25SZXF1ZXN0T3B0",
-            "aW9uc0gBiAEBQhAKDl9wb2xpY3lfZGVuaWFsQhIKEF9yZXF1ZXN0X29wdGlv",
-            "bnMiSgoXT3BlcmF0aW9uUmVxdWVzdE9wdGlvbnMSLwoHb3B0aW9ucxgBIAMo",
-            "CzIeLmJyaW9zYS5PcGVyYXRpb25SZXF1ZXN0T3B0aW9uIvACChZPcGVyYXRp",
-            "b25SZXF1ZXN0T3B0aW9uEhIKCmZpZWxkX25hbWUYASABKAkSNAoGZWZmZWN0",
-            "GAIgASgOMiQuYnJpb3NhLk9wZXJhdGlvblJlcXVlc3RPcHRpb25FZmZlY3QS",
-            "OgoJY29uZGl0aW9uGAMgASgOMicuYnJpb3NhLk9wZXJhdGlvblJlcXVlc3RP",
-            "cHRpb25Db25kaXRpb24SHAoUZW5hYmxpbmdfZW51bV92YWx1ZXMYBCADKAkS",
-            "OAoIb21pc3Npb24YBSABKA4yJi5icmlvc2EuT3BlcmF0aW9uUmVxdWVzdE9w",
-            "dGlvbk9taXNzaW9uEi0KCWFkbWlzc2lvbhgGIAEoDjIaLmJyaW9zYS5PcGVy",
-            "YXRpb25BZG1pc3Npb24SNwoNcG9saWN5X2RlbmlhbBgHIAEoCzIbLmJyaW9z",
-            "YS5Qb2xpY3lEZW5pYWxEZXRhaWxzSACIAQFCEAoOX3BvbGljeV9kZW5pYWwq",
-            "0gIKKENvbmZpZ3VyZWRTcGF0aWFsQW5hbHl6ZXJJbnRlcmFjdGlvbk1vZGUS",
-            "PAo4Q09ORklHVVJFRF9TUEFUSUFMX0FOQUxZWkVSX0lOVEVSQUNUSU9OX01P",
-            "REVfVU5TUEVDSUZJRUQQABI6CjZDT05GSUdVUkVEX1NQQVRJQUxfQU5BTFla",
-            "RVJfSU5URVJBQ1RJT05fTU9ERV9VTkNIQU5HRUQQARI3CjNDT05GSUdVUkVE",
-            "X1NQQVRJQUxfQU5BTFlaRVJfSU5URVJBQ1RJT05fTU9ERV9TSUxFTlQQAhI6",
-            "CjZDT05GSUdVUkVEX1NQQVRJQUxfQU5BTFlaRVJfSU5URVJBQ1RJT05fTU9E",
-            "RV9BVVRPTUFUSUMQAxI3CjNDT05GSUdVUkVEX1NQQVRJQUxfQU5BTFlaRVJf",
-            "SU5URVJBQ1RJT05fTU9ERV9NQU5VQUwQBCr5AQodUnVudGltZUlkZW50aXR5",
-            "RXZpZGVuY2VTb3VyY2USMAosUlVOVElNRV9JREVOVElUWV9FVklERU5DRV9T",
-            "T1VSQ0VfVU5TUEVDSUZJRUQQABIwCixSVU5USU1FX0lERU5USVRZX0VWSURF",
-            "TkNFX1NPVVJDRV9VTkFWQUlMQUJMRRABEjkKNVJVTlRJTUVfSURFTlRJVFlf",
-            "RVZJREVOQ0VfU09VUkNFX1JVTlRJTUVfVkVSSUZJQ0FUSU9OEAISOQo1UlVO",
-            "VElNRV9JREVOVElUWV9FVklERU5DRV9TT1VSQ0VfT1BFUkFUT1JfQVRURVNU",
-            "QVRJT04QAyrQAQoZUnVudGltZUlkZW50aXR5TWF0Y2hTdGF0ZRIsCihSVU5U",
-            "SU1FX0lERU5USVRZX01BVENIX1NUQVRFX1VOU1BFQ0lGSUVEEAASLAooUlVO",
-            "VElNRV9JREVOVElUWV9NQVRDSF9TVEFURV9VTkFWQUlMQUJMRRABEiwKKFJV",
-            "TlRJTUVfSURFTlRJVFlfTUFUQ0hfU1RBVEVfRVhBQ1RfTUFUQ0gQAhIpCiVS",
-            "VU5USU1FX0lERU5USVRZX01BVENIX1NUQVRFX01JU01BVENIEAMqjwEKE1Rh",
-            "cmdldElzb2xhdGlvbk1vZGUSJQohVEFSR0VUX0lTT0xBVElPTl9NT0RFX1VO",
-            "U1BFQ0lGSUVEEAASJwojVEFSR0VUX0lTT0xBVElPTl9NT0RFX1NJTkdMRV9U",
-            "RU5BTlQQARIoCiRUQVJHRVRfSVNPTEFUSU9OX01PREVfTEVBU0VfSVNPTEFU",
-            "RUQQAirlAQoSV29ya2VyUnVudGltZVN0YXRlEiQKIFdPUktFUl9SVU5USU1F",
-            "X1NUQVRFX1VOU1BFQ0lGSUVEEAASIAocV09SS0VSX1JVTlRJTUVfU1RBVEVf",
-            "U1RPUFBFRBABEiEKHVdPUktFUl9SVU5USU1FX1NUQVRFX1NUQVJUSU5HEAIS",
-            "HgoaV09SS0VSX1JVTlRJTUVfU1RBVEVfUkVBRFkQAxIhCh1XT1JLRVJfUlVO",
-            "VElNRV9TVEFURV9ERUdSQURFRBAEEiEKHVdPUktFUl9SVU5USU1FX1NUQVRF",
-            "X1NUT1BQSU5HEAUqyQIKHlNwYXRpYWxBbmFseXplckNvbm5lY3Rpb25TdGF0",
-            "ZRIxCi1TUEFUSUFMX0FOQUxZWkVSX0NPTk5FQ1RJT05fU1RBVEVfVU5TUEVD",
-            "SUZJRUQQABIyCi5TUEFUSUFMX0FOQUxZWkVSX0NPTk5FQ1RJT05fU1RBVEVf",
-            "RElTQ09OTkVDVEVEEAESMAosU1BBVElBTF9BTkFMWVpFUl9DT05ORUNUSU9O",
-            "X1NUQVRFX0NPTk5FQ1RJTkcQAhIvCitTUEFUSUFMX0FOQUxZWkVSX0NPTk5F",
-            "Q1RJT05fU1RBVEVfQ09OTkVDVEVEEAMSLQopU1BBVElBTF9BTkFMWVpFUl9D",
-            "T05ORUNUSU9OX1NUQVRFX0ZBVUxURUQQBBIuCipTUEFUSUFMX0FOQUxZWkVS",
-            "X0NPTk5FQ1RJT05fU1RBVEVfU1RPUFBJTkcQBSqvAwomU3BhdGlhbEFuYWx5",
-            "emVyRXhlY3V0aW9uUmVhZGluZXNzU3RhdGUSOgo2U1BBVElBTF9BTkFMWVpF",
-            "Ul9FWEVDVVRJT05fUkVBRElORVNTX1NUQVRFX1VOU1BFQ0lGSUVEEAASOQo1",
-            "U1BBVElBTF9BTkFMWVpFUl9FWEVDVVRJT05fUkVBRElORVNTX1NUQVRFX1VO",
-            "VkVSSUZJRUQQARI4CjRTUEFUSUFMX0FOQUxZWkVSX0VYRUNVVElPTl9SRUFE",
-            "SU5FU1NfU1RBVEVfVkVSSUZZSU5HEAISPgo6U1BBVElBTF9BTkFMWVpFUl9F",
-            "WEVDVVRJT05fUkVBRElORVNTX1NUQVRFX0VYRUNVVElPTl9SRUFEWRADEkkK",
-            "RVNQQVRJQUxfQU5BTFlaRVJfRVhFQ1VUSU9OX1JFQURJTkVTU19TVEFURV9D",
-            "T01QRVRJTkdfQ0xJRU5UX1NVU1BFQ1RFRBAEEkkKRVNQQVRJQUxfQU5BTFla",
-            "RVJfRVhFQ1VUSU9OX1JFQURJTkVTU19TVEFURV9PUEVSQVRPUl9SRUNPVkVS",
-            "WV9SRVFVSVJFRBAFKqYDCiRDb25uZWN0ZWRTcGF0aWFsQW5hbHl6ZXJWZXJz",
-            "aW9uU3RhdGUSOAo0Q09OTkVDVEVEX1NQQVRJQUxfQU5BTFlaRVJfVkVSU0lP",
-            "Tl9TVEFURV9VTlNQRUNJRklFRBAAEjgKNENPTk5FQ1RFRF9TUEFUSUFMX0FO",
-            "QUxZWkVSX1ZFUlNJT05fU1RBVEVfVU5BVkFJTEFCTEUQARI7CjdDT05ORUNU",
-            "RURfU1BBVElBTF9BTkFMWVpFUl9WRVJTSU9OX1NUQVRFX1ZFUklGSUVEX01B",
-            "VENIEAISPgo6Q09OTkVDVEVEX1NQQVRJQUxfQU5BTFlaRVJfVkVSU0lPTl9T",
-            "VEFURV9WRVJJRklFRF9NSVNNQVRDSBADEkQKQENPTk5FQ1RFRF9TUEFUSUFM",
-            "X0FOQUxZWkVSX1ZFUlNJT05fU1RBVEVfT1BFUkFUT1JfQVRURVNURURfTUFU",
-            "Q0gQBBJHCkNDT05ORUNURURfU1BBVElBTF9BTkFMWVpFUl9WRVJTSU9OX1NU",
-            "QVRFX09QRVJBVE9SX0FUVEVTVEVEX01JU01BVENIEAUquAEKHE9wZXJhdGlv",
-            "blJlcXVlc3RPcHRpb25FZmZlY3QSLworT1BFUkFUSU9OX1JFUVVFU1RfT1BU",
-            "SU9OX0VGRkVDVF9VTlNQRUNJRklFRBAAEjIKLk9QRVJBVElPTl9SRVFVRVNU",
-            "X09QVElPTl9FRkZFQ1RfSU5URVJBQ1RJVkVfVUkQARIzCi9PUEVSQVRJT05f",
-            "UkVRVUVTVF9PUFRJT05fRUZGRUNUX0JBQ0tHUk9VTkRfV09SSxACKtoCCh9P",
-            "cGVyYXRpb25SZXF1ZXN0T3B0aW9uQ29uZGl0aW9uEjIKLk9QRVJBVElPTl9S",
-            "RVFVRVNUX09QVElPTl9DT05ESVRJT05fVU5TUEVDSUZJRUQQABIwCixPUEVS",
-            "QVRJT05fUkVRVUVTVF9PUFRJT05fQ09ORElUSU9OX1dIRU5fVFJVRRABEjEK",
-            "LU9QRVJBVElPTl9SRVFVRVNUX09QVElPTl9DT05ESVRJT05fV0hFTl9GQUxT",
-            "RRACEjMKL09QRVJBVElPTl9SRVFVRVNUX09QVElPTl9DT05ESVRJT05fV0hF",
-            "Tl9QUkVTRU5UEAMSNQoxT1BFUkFUSU9OX1JFUVVFU1RfT1BUSU9OX0NPTkRJ",
-            "VElPTl9XSEVOX05PTl9FTVBUWRAEEjIKLk9QRVJBVElPTl9SRVFVRVNUX09Q",
-            "VElPTl9DT05ESVRJT05fV0hFTl9PTkVfT0YQBSrtAQoeT3BlcmF0aW9uUmVx",
-            "dWVzdE9wdGlvbk9taXNzaW9uEjEKLU9QRVJBVElPTl9SRVFVRVNUX09QVElP",
-            "Tl9PTUlTU0lPTl9VTlNQRUNJRklFRBAAEjcKM09QRVJBVElPTl9SRVFVRVNU",
-            "X09QVElPTl9PTUlTU0lPTl9ET0VTX05PVF9BQ1RJVkFURRABEi8KK09QRVJB",
-            "VElPTl9SRVFVRVNUX09QVElPTl9PTUlTU0lPTl9BQ1RJVkFURVMQAhIuCipP",
-            "UEVSQVRJT05fUkVRVUVTVF9PUFRJT05fT01JU1NJT05fUkVRVUlSRUQQAyr1",
-            "AwoRT3BlcmF0aW9uUmlza0ZsYWcSIwofT1BFUkFUSU9OX1JJU0tfRkxBR19V",
-            "TlNQRUNJRklFRBAAEisKJ09QRVJBVElPTl9SSVNLX0ZMQUdfRklMRVNZU1RF",
-            "TV9NRVRBREFUQRABEicKI09QRVJBVElPTl9SSVNLX0ZMQUdfRklMRVNZU1RF",
-            "TV9SRUFEEAISKAokT1BFUkFUSU9OX1JJU0tfRkxBR19GSUxFU1lTVEVNX1dS",
-            "SVRFEAMSKQolT1BFUkFUSU9OX1JJU0tfRkxBR19GSUxFU1lTVEVNX0RFTEVU",
-            "RRAEEiMKH09QRVJBVElPTl9SSVNLX0ZMQUdfREVTVFJVQ1RJVkUQBRImCiJP",
-            "UEVSQVRJT05fUklTS19GTEFHX0NPREVfRVhFQ1VUSU9OEAYSJwojT1BFUkFU",
-            "SU9OX1JJU0tfRkxBR19QSFlTSUNBTF9NT1RJT04QBxImCiJPUEVSQVRJT05f",
-            "UklTS19GTEFHX0RFVklDRV9TRVNTSU9OEAgSJQohT1BFUkFUSU9OX1JJU0tf",
-            "RkxBR19ERVZJQ0VfQ09ORklHEAkSJgoiT1BFUkFUSU9OX1JJU0tfRkxBR19J",
-            "TlRFUkFDVElWRV9VSRAKEiMKH09QRVJBVElPTl9SSVNLX0ZMQUdfRVhURVJO",
-            "QUxfSU8QCyq7AQoWT3BlcmF0aW9uRHVyYXRpb25DbGFzcxIoCiRPUEVSQVRJ",
-            "T05fRFVSQVRJT05fQ0xBU1NfVU5TUEVDSUZJRUQQABIiCh5PUEVSQVRJT05f",
-            "RFVSQVRJT05fQ0xBU1NfUVVJQ0sQARIpCiVPUEVSQVRJT05fRFVSQVRJT05f",
-            "Q0xBU1NfTE9OR19SVU5OSU5HEAISKAokT1BFUkFUSU9OX0RVUkFUSU9OX0NM",
-            "QVNTX0lOVEVSQUNUSVZFEAMq3wEKGU9wZXJhdGlvblZhbGlkYXRpb25TdGF0",
-            "dXMSKwonT1BFUkFUSU9OX1ZBTElEQVRJT05fU1RBVFVTX1VOU1BFQ0lGSUVE",
-            "EAASLworT1BFUkFUSU9OX1ZBTElEQVRJT05fU1RBVFVTX05PX1JFQ09SREVE",
-            "X0dBUBABEi8KK09QRVJBVElPTl9WQUxJREFUSU9OX1NUQVRVU19GSVhUVVJF",
-            "X1BFTkRJTkcQAhIzCi9PUEVSQVRJT05fVkFMSURBVElPTl9TVEFUVVNfQVRf",
-            "UklTS19VTlZBTElEQVRFRBADKqYCChJPcGVyYXRpb25BZG1pc3Npb24SIwof",
-            "T1BFUkFUSU9OX0FETUlTU0lPTl9VTlNQRUNJRklFRBAAEiAKHE9QRVJBVElP",
-            "Tl9BRE1JU1NJT05fQURNSVRURUQQARImCiJPUEVSQVRJT05fQURNSVNTSU9O",
-            "X0RFTklFRF9QUk9GSUxFEAISIwofT1BFUkFUSU9OX0FETUlTU0lPTl9ERU5J",
-            "RURfRkxBRxADEicKI09QRVJBVElPTl9BRE1JU1NJT05fREVOSUVEX09WRVJS",
-            "SURFEAQSKAokT1BFUkFUSU9OX0FETUlTU0lPTl9ERU5JRURfRVhDTFVTSVZF",
-            "EAUSKQolT1BFUkFUSU9OX0FETUlTU0lPTl9ERU5JRURfVU5SRVZJRVdFRBAG",
-            "KrECChdPcGVyYXRpb25FeGVjdXRpb25TY29wZRIpCiVPUEVSQVRJT05fRVhF",
-            "Q1VUSU9OX1NDT1BFX1VOU1BFQ0lGSUVEEAASLAooT1BFUkFUSU9OX0VYRUNV",
-            "VElPTl9TQ09QRV9TRUxGX0NPTlRBSU5FRBABEi8KK09QRVJBVElPTl9FWEVD",
-            "VVRJT05fU0NPUEVfR0xPQkFMX1NUQVRFX1JFQUQQAhIzCi9PUEVSQVRJT05f",
-            "RVhFQ1VUSU9OX1NDT1BFX0dMT0JBTF9TVEFURV9NVVRBVElPThADEjAKLE9Q",
-            "RVJBVElPTl9FWEVDVVRJT05fU0NPUEVfRVhDTFVTSVZFX1dPUktGTE9XEAQS",
-            "JQohT1BFUkFUSU9OX0VYRUNVVElPTl9TQ09QRV9VTktOT1dOEAUqkAEKD09w",
-            "ZXJhdGlvbkVmZmVjdBIgChxPUEVSQVRJT05fRUZGRUNUX1VOU1BFQ0lGSUVE",
-            "EAASHgoaT1BFUkFUSU9OX0VGRkVDVF9SRUFEX09OTFkQARIdChlPUEVSQVRJ",
-            "T05fRUZGRUNUX01VVEFUSU5HEAISHAoYT1BFUkFUSU9OX0VGRkVDVF9VTktO",
-            "T1dOEAMytwEKEERpc2NvdmVyeVNlcnZpY2USTAoNR2V0U2VydmVySW5mbxIc",
-            "LmJyaW9zYS5HZXRTZXJ2ZXJJbmZvUmVxdWVzdBodLmJyaW9zYS5HZXRTZXJ2",
-            "ZXJJbmZvUmVzcG9uc2USVQoQTGlzdENhcGFiaWxpdGllcxIfLmJyaW9zYS5M",
-            "aXN0Q2FwYWJpbGl0aWVzUmVxdWVzdBogLmJyaW9zYS5MaXN0Q2FwYWJpbGl0",
-            "aWVzUmVzcG9uc2VCCaoCBkJyaW9zYWIGcHJvdG8z"));
+            "aW9uc0gBiAEBEg8KB21wX3N0ZXAYDiABKAlCEAoOX3BvbGljeV9kZW5pYWxC",
+            "EgoQX3JlcXVlc3Rfb3B0aW9ucyJKChdPcGVyYXRpb25SZXF1ZXN0T3B0aW9u",
+            "cxIvCgdvcHRpb25zGAEgAygLMh4uYnJpb3NhLk9wZXJhdGlvblJlcXVlc3RP",
+            "cHRpb24i8AIKFk9wZXJhdGlvblJlcXVlc3RPcHRpb24SEgoKZmllbGRfbmFt",
+            "ZRgBIAEoCRI0CgZlZmZlY3QYAiABKA4yJC5icmlvc2EuT3BlcmF0aW9uUmVx",
+            "dWVzdE9wdGlvbkVmZmVjdBI6Cgljb25kaXRpb24YAyABKA4yJy5icmlvc2Eu",
+            "T3BlcmF0aW9uUmVxdWVzdE9wdGlvbkNvbmRpdGlvbhIcChRlbmFibGluZ19l",
+            "bnVtX3ZhbHVlcxgEIAMoCRI4CghvbWlzc2lvbhgFIAEoDjImLmJyaW9zYS5P",
+            "cGVyYXRpb25SZXF1ZXN0T3B0aW9uT21pc3Npb24SLQoJYWRtaXNzaW9uGAYg",
+            "ASgOMhouYnJpb3NhLk9wZXJhdGlvbkFkbWlzc2lvbhI3Cg1wb2xpY3lfZGVu",
+            "aWFsGAcgASgLMhsuYnJpb3NhLlBvbGljeURlbmlhbERldGFpbHNIAIgBAUIQ",
+            "Cg5fcG9saWN5X2RlbmlhbCrSAgooQ29uZmlndXJlZFNwYXRpYWxBbmFseXpl",
+            "ckludGVyYWN0aW9uTW9kZRI8CjhDT05GSUdVUkVEX1NQQVRJQUxfQU5BTFla",
+            "RVJfSU5URVJBQ1RJT05fTU9ERV9VTlNQRUNJRklFRBAAEjoKNkNPTkZJR1VS",
+            "RURfU1BBVElBTF9BTkFMWVpFUl9JTlRFUkFDVElPTl9NT0RFX1VOQ0hBTkdF",
+            "RBABEjcKM0NPTkZJR1VSRURfU1BBVElBTF9BTkFMWVpFUl9JTlRFUkFDVElP",
+            "Tl9NT0RFX1NJTEVOVBACEjoKNkNPTkZJR1VSRURfU1BBVElBTF9BTkFMWVpF",
+            "Ul9JTlRFUkFDVElPTl9NT0RFX0FVVE9NQVRJQxADEjcKM0NPTkZJR1VSRURf",
+            "U1BBVElBTF9BTkFMWVpFUl9JTlRFUkFDVElPTl9NT0RFX01BTlVBTBAEKvkB",
+            "Ch1SdW50aW1lSWRlbnRpdHlFdmlkZW5jZVNvdXJjZRIwCixSVU5USU1FX0lE",
+            "RU5USVRZX0VWSURFTkNFX1NPVVJDRV9VTlNQRUNJRklFRBAAEjAKLFJVTlRJ",
+            "TUVfSURFTlRJVFlfRVZJREVOQ0VfU09VUkNFX1VOQVZBSUxBQkxFEAESOQo1",
+            "UlVOVElNRV9JREVOVElUWV9FVklERU5DRV9TT1VSQ0VfUlVOVElNRV9WRVJJ",
+            "RklDQVRJT04QAhI5CjVSVU5USU1FX0lERU5USVRZX0VWSURFTkNFX1NPVVJD",
+            "RV9PUEVSQVRPUl9BVFRFU1RBVElPThADKtABChlSdW50aW1lSWRlbnRpdHlN",
+            "YXRjaFN0YXRlEiwKKFJVTlRJTUVfSURFTlRJVFlfTUFUQ0hfU1RBVEVfVU5T",
+            "UEVDSUZJRUQQABIsCihSVU5USU1FX0lERU5USVRZX01BVENIX1NUQVRFX1VO",
+            "QVZBSUxBQkxFEAESLAooUlVOVElNRV9JREVOVElUWV9NQVRDSF9TVEFURV9F",
+            "WEFDVF9NQVRDSBACEikKJVJVTlRJTUVfSURFTlRJVFlfTUFUQ0hfU1RBVEVf",
+            "TUlTTUFUQ0gQAyqPAQoTVGFyZ2V0SXNvbGF0aW9uTW9kZRIlCiFUQVJHRVRf",
+            "SVNPTEFUSU9OX01PREVfVU5TUEVDSUZJRUQQABInCiNUQVJHRVRfSVNPTEFU",
+            "SU9OX01PREVfU0lOR0xFX1RFTkFOVBABEigKJFRBUkdFVF9JU09MQVRJT05f",
+            "TU9ERV9MRUFTRV9JU09MQVRFRBACKuUBChJXb3JrZXJSdW50aW1lU3RhdGUS",
+            "JAogV09SS0VSX1JVTlRJTUVfU1RBVEVfVU5TUEVDSUZJRUQQABIgChxXT1JL",
+            "RVJfUlVOVElNRV9TVEFURV9TVE9QUEVEEAESIQodV09SS0VSX1JVTlRJTUVf",
+            "U1RBVEVfU1RBUlRJTkcQAhIeChpXT1JLRVJfUlVOVElNRV9TVEFURV9SRUFE",
+            "WRADEiEKHVdPUktFUl9SVU5USU1FX1NUQVRFX0RFR1JBREVEEAQSIQodV09S",
+            "S0VSX1JVTlRJTUVfU1RBVEVfU1RPUFBJTkcQBSrJAgoeU3BhdGlhbEFuYWx5",
+            "emVyQ29ubmVjdGlvblN0YXRlEjEKLVNQQVRJQUxfQU5BTFlaRVJfQ09OTkVD",
+            "VElPTl9TVEFURV9VTlNQRUNJRklFRBAAEjIKLlNQQVRJQUxfQU5BTFlaRVJf",
+            "Q09OTkVDVElPTl9TVEFURV9ESVNDT05ORUNURUQQARIwCixTUEFUSUFMX0FO",
+            "QUxZWkVSX0NPTk5FQ1RJT05fU1RBVEVfQ09OTkVDVElORxACEi8KK1NQQVRJ",
+            "QUxfQU5BTFlaRVJfQ09OTkVDVElPTl9TVEFURV9DT05ORUNURUQQAxItCilT",
+            "UEFUSUFMX0FOQUxZWkVSX0NPTk5FQ1RJT05fU1RBVEVfRkFVTFRFRBAEEi4K",
+            "KlNQQVRJQUxfQU5BTFlaRVJfQ09OTkVDVElPTl9TVEFURV9TVE9QUElORxAF",
+            "Kq8DCiZTcGF0aWFsQW5hbHl6ZXJFeGVjdXRpb25SZWFkaW5lc3NTdGF0ZRI6",
+            "CjZTUEFUSUFMX0FOQUxZWkVSX0VYRUNVVElPTl9SRUFESU5FU1NfU1RBVEVf",
+            "VU5TUEVDSUZJRUQQABI5CjVTUEFUSUFMX0FOQUxZWkVSX0VYRUNVVElPTl9S",
+            "RUFESU5FU1NfU1RBVEVfVU5WRVJJRklFRBABEjgKNFNQQVRJQUxfQU5BTFla",
+            "RVJfRVhFQ1VUSU9OX1JFQURJTkVTU19TVEFURV9WRVJJRllJTkcQAhI+CjpT",
+            "UEFUSUFMX0FOQUxZWkVSX0VYRUNVVElPTl9SRUFESU5FU1NfU1RBVEVfRVhF",
+            "Q1VUSU9OX1JFQURZEAMSSQpFU1BBVElBTF9BTkFMWVpFUl9FWEVDVVRJT05f",
+            "UkVBRElORVNTX1NUQVRFX0NPTVBFVElOR19DTElFTlRfU1VTUEVDVEVEEAQS",
+            "SQpFU1BBVElBTF9BTkFMWVpFUl9FWEVDVVRJT05fUkVBRElORVNTX1NUQVRF",
+            "X09QRVJBVE9SX1JFQ09WRVJZX1JFUVVJUkVEEAUqpgMKJENvbm5lY3RlZFNw",
+            "YXRpYWxBbmFseXplclZlcnNpb25TdGF0ZRI4CjRDT05ORUNURURfU1BBVElB",
+            "TF9BTkFMWVpFUl9WRVJTSU9OX1NUQVRFX1VOU1BFQ0lGSUVEEAASOAo0Q09O",
+            "TkVDVEVEX1NQQVRJQUxfQU5BTFlaRVJfVkVSU0lPTl9TVEFURV9VTkFWQUlM",
+            "QUJMRRABEjsKN0NPTk5FQ1RFRF9TUEFUSUFMX0FOQUxZWkVSX1ZFUlNJT05f",
+            "U1RBVEVfVkVSSUZJRURfTUFUQ0gQAhI+CjpDT05ORUNURURfU1BBVElBTF9B",
+            "TkFMWVpFUl9WRVJTSU9OX1NUQVRFX1ZFUklGSUVEX01JU01BVENIEAMSRApA",
+            "Q09OTkVDVEVEX1NQQVRJQUxfQU5BTFlaRVJfVkVSU0lPTl9TVEFURV9PUEVS",
+            "QVRPUl9BVFRFU1RFRF9NQVRDSBAEEkcKQ0NPTk5FQ1RFRF9TUEFUSUFMX0FO",
+            "QUxZWkVSX1ZFUlNJT05fU1RBVEVfT1BFUkFUT1JfQVRURVNURURfTUlTTUFU",
+            "Q0gQBSq4AQocT3BlcmF0aW9uUmVxdWVzdE9wdGlvbkVmZmVjdBIvCitPUEVS",
+            "QVRJT05fUkVRVUVTVF9PUFRJT05fRUZGRUNUX1VOU1BFQ0lGSUVEEAASMgou",
+            "T1BFUkFUSU9OX1JFUVVFU1RfT1BUSU9OX0VGRkVDVF9JTlRFUkFDVElWRV9V",
+            "SRABEjMKL09QRVJBVElPTl9SRVFVRVNUX09QVElPTl9FRkZFQ1RfQkFDS0dS",
+            "T1VORF9XT1JLEAIq2gIKH09wZXJhdGlvblJlcXVlc3RPcHRpb25Db25kaXRp",
+            "b24SMgouT1BFUkFUSU9OX1JFUVVFU1RfT1BUSU9OX0NPTkRJVElPTl9VTlNQ",
+            "RUNJRklFRBAAEjAKLE9QRVJBVElPTl9SRVFVRVNUX09QVElPTl9DT05ESVRJ",
+            "T05fV0hFTl9UUlVFEAESMQotT1BFUkFUSU9OX1JFUVVFU1RfT1BUSU9OX0NP",
+            "TkRJVElPTl9XSEVOX0ZBTFNFEAISMwovT1BFUkFUSU9OX1JFUVVFU1RfT1BU",
+            "SU9OX0NPTkRJVElPTl9XSEVOX1BSRVNFTlQQAxI1CjFPUEVSQVRJT05fUkVR",
+            "VUVTVF9PUFRJT05fQ09ORElUSU9OX1dIRU5fTk9OX0VNUFRZEAQSMgouT1BF",
+            "UkFUSU9OX1JFUVVFU1RfT1BUSU9OX0NPTkRJVElPTl9XSEVOX09ORV9PRhAF",
+            "Ku0BCh5PcGVyYXRpb25SZXF1ZXN0T3B0aW9uT21pc3Npb24SMQotT1BFUkFU",
+            "SU9OX1JFUVVFU1RfT1BUSU9OX09NSVNTSU9OX1VOU1BFQ0lGSUVEEAASNwoz",
+            "T1BFUkFUSU9OX1JFUVVFU1RfT1BUSU9OX09NSVNTSU9OX0RPRVNfTk9UX0FD",
+            "VElWQVRFEAESLworT1BFUkFUSU9OX1JFUVVFU1RfT1BUSU9OX09NSVNTSU9O",
+            "X0FDVElWQVRFUxACEi4KKk9QRVJBVElPTl9SRVFVRVNUX09QVElPTl9PTUlT",
+            "U0lPTl9SRVFVSVJFRBADKvUDChFPcGVyYXRpb25SaXNrRmxhZxIjCh9PUEVS",
+            "QVRJT05fUklTS19GTEFHX1VOU1BFQ0lGSUVEEAASKwonT1BFUkFUSU9OX1JJ",
+            "U0tfRkxBR19GSUxFU1lTVEVNX01FVEFEQVRBEAESJwojT1BFUkFUSU9OX1JJ",
+            "U0tfRkxBR19GSUxFU1lTVEVNX1JFQUQQAhIoCiRPUEVSQVRJT05fUklTS19G",
+            "TEFHX0ZJTEVTWVNURU1fV1JJVEUQAxIpCiVPUEVSQVRJT05fUklTS19GTEFH",
+            "X0ZJTEVTWVNURU1fREVMRVRFEAQSIwofT1BFUkFUSU9OX1JJU0tfRkxBR19E",
+            "RVNUUlVDVElWRRAFEiYKIk9QRVJBVElPTl9SSVNLX0ZMQUdfQ09ERV9FWEVD",
+            "VVRJT04QBhInCiNPUEVSQVRJT05fUklTS19GTEFHX1BIWVNJQ0FMX01PVElP",
+            "ThAHEiYKIk9QRVJBVElPTl9SSVNLX0ZMQUdfREVWSUNFX1NFU1NJT04QCBIl",
+            "CiFPUEVSQVRJT05fUklTS19GTEFHX0RFVklDRV9DT05GSUcQCRImCiJPUEVS",
+            "QVRJT05fUklTS19GTEFHX0lOVEVSQUNUSVZFX1VJEAoSIwofT1BFUkFUSU9O",
+            "X1JJU0tfRkxBR19FWFRFUk5BTF9JTxALKrsBChZPcGVyYXRpb25EdXJhdGlv",
+            "bkNsYXNzEigKJE9QRVJBVElPTl9EVVJBVElPTl9DTEFTU19VTlNQRUNJRklF",
+            "RBAAEiIKHk9QRVJBVElPTl9EVVJBVElPTl9DTEFTU19RVUlDSxABEikKJU9Q",
+            "RVJBVElPTl9EVVJBVElPTl9DTEFTU19MT05HX1JVTk5JTkcQAhIoCiRPUEVS",
+            "QVRJT05fRFVSQVRJT05fQ0xBU1NfSU5URVJBQ1RJVkUQAyrfAQoZT3BlcmF0",
+            "aW9uVmFsaWRhdGlvblN0YXR1cxIrCidPUEVSQVRJT05fVkFMSURBVElPTl9T",
+            "VEFUVVNfVU5TUEVDSUZJRUQQABIvCitPUEVSQVRJT05fVkFMSURBVElPTl9T",
+            "VEFUVVNfTk9fUkVDT1JERURfR0FQEAESLworT1BFUkFUSU9OX1ZBTElEQVRJ",
+            "T05fU1RBVFVTX0ZJWFRVUkVfUEVORElORxACEjMKL09QRVJBVElPTl9WQUxJ",
+            "REFUSU9OX1NUQVRVU19BVF9SSVNLX1VOVkFMSURBVEVEEAMqpgIKEk9wZXJh",
+            "dGlvbkFkbWlzc2lvbhIjCh9PUEVSQVRJT05fQURNSVNTSU9OX1VOU1BFQ0lG",
+            "SUVEEAASIAocT1BFUkFUSU9OX0FETUlTU0lPTl9BRE1JVFRFRBABEiYKIk9Q",
+            "RVJBVElPTl9BRE1JU1NJT05fREVOSUVEX1BST0ZJTEUQAhIjCh9PUEVSQVRJ",
+            "T05fQURNSVNTSU9OX0RFTklFRF9GTEFHEAMSJwojT1BFUkFUSU9OX0FETUlT",
+            "U0lPTl9ERU5JRURfT1ZFUlJJREUQBBIoCiRPUEVSQVRJT05fQURNSVNTSU9O",
+            "X0RFTklFRF9FWENMVVNJVkUQBRIpCiVPUEVSQVRJT05fQURNSVNTSU9OX0RF",
+            "TklFRF9VTlJFVklFV0VEEAYqsQIKF09wZXJhdGlvbkV4ZWN1dGlvblNjb3Bl",
+            "EikKJU9QRVJBVElPTl9FWEVDVVRJT05fU0NPUEVfVU5TUEVDSUZJRUQQABIs",
+            "CihPUEVSQVRJT05fRVhFQ1VUSU9OX1NDT1BFX1NFTEZfQ09OVEFJTkVEEAES",
+            "LworT1BFUkFUSU9OX0VYRUNVVElPTl9TQ09QRV9HTE9CQUxfU1RBVEVfUkVB",
+            "RBACEjMKL09QRVJBVElPTl9FWEVDVVRJT05fU0NPUEVfR0xPQkFMX1NUQVRF",
+            "X01VVEFUSU9OEAMSMAosT1BFUkFUSU9OX0VYRUNVVElPTl9TQ09QRV9FWENM",
+            "VVNJVkVfV09SS0ZMT1cQBBIlCiFPUEVSQVRJT05fRVhFQ1VUSU9OX1NDT1BF",
+            "X1VOS05PV04QBSqQAQoPT3BlcmF0aW9uRWZmZWN0EiAKHE9QRVJBVElPTl9F",
+            "RkZFQ1RfVU5TUEVDSUZJRUQQABIeChpPUEVSQVRJT05fRUZGRUNUX1JFQURf",
+            "T05MWRABEh0KGU9QRVJBVElPTl9FRkZFQ1RfTVVUQVRJTkcQAhIcChhPUEVS",
+            "QVRJT05fRUZGRUNUX1VOS05PV04QAzK3AQoQRGlzY292ZXJ5U2VydmljZRJM",
+            "Cg1HZXRTZXJ2ZXJJbmZvEhwuYnJpb3NhLkdldFNlcnZlckluZm9SZXF1ZXN0",
+            "Gh0uYnJpb3NhLkdldFNlcnZlckluZm9SZXNwb25zZRJVChBMaXN0Q2FwYWJp",
+            "bGl0aWVzEh8uYnJpb3NhLkxpc3RDYXBhYmlsaXRpZXNSZXF1ZXN0GiAuYnJp",
+            "b3NhLkxpc3RDYXBhYmlsaXRpZXNSZXNwb25zZUIJqgIGQnJpb3NhYgZwcm90",
+            "bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Briosa.Client.Transport.OperationOutcomesReflection.Descriptor, global::Briosa.Client.Transport.VersionCoordinatesReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Briosa.Client.Transport.ConfiguredSpatialAnalyzerInteractionMode), typeof(global::Briosa.Client.Transport.RuntimeIdentityEvidenceSource), typeof(global::Briosa.Client.Transport.RuntimeIdentityMatchState), typeof(global::Briosa.Client.Transport.TargetIsolationMode), typeof(global::Briosa.Client.Transport.WorkerRuntimeState), typeof(global::Briosa.Client.Transport.SpatialAnalyzerConnectionState), typeof(global::Briosa.Client.Transport.SpatialAnalyzerExecutionReadinessState), typeof(global::Briosa.Client.Transport.ConnectedSpatialAnalyzerVersionState), typeof(global::Briosa.Client.Transport.OperationRequestOptionEffect), typeof(global::Briosa.Client.Transport.OperationRequestOptionCondition), typeof(global::Briosa.Client.Transport.OperationRequestOptionOmission), typeof(global::Briosa.Client.Transport.OperationRiskFlag), typeof(global::Briosa.Client.Transport.OperationDurationClass), typeof(global::Briosa.Client.Transport.OperationValidationStatus), typeof(global::Briosa.Client.Transport.OperationAdmission), typeof(global::Briosa.Client.Transport.OperationExecutionScope), typeof(global::Briosa.Client.Transport.OperationEffect), }, null, new pbr::GeneratedClrTypeInfo[] {
@@ -228,7 +229,7 @@ namespace Briosa.Client.Transport {
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.RuntimeIdentityEvidence), global::Briosa.Client.Transport.RuntimeIdentityEvidence.Parser, new[]{ "Version", "Source", "MatchState" }, new[]{ "Version" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.ListCapabilitiesRequest), global::Briosa.Client.Transport.ListCapabilitiesRequest.Parser, new[]{ "IncludeDenied" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.ListCapabilitiesResponse), global::Briosa.Client.Transport.ListCapabilitiesResponse.Parser, new[]{ "SpatialAnalyzerTarget", "ProtocolPackage", "Operations", "AdmissionProfile", "PolicyFingerprint" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.OperationCapability), global::Briosa.Client.Transport.OperationCapability.Parser, new[]{ "OperationId", "GrpcService", "Rpc", "FullyQualifiedMethod", "Effect", "ReplaySafety", "ExecutionScope", "RiskFlags", "DurationClass", "ValidationStatus", "Admission", "PolicyDenial", "RequestOptions" }, new[]{ "PolicyDenial", "RequestOptions" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.OperationCapability), global::Briosa.Client.Transport.OperationCapability.Parser, new[]{ "OperationId", "GrpcService", "Rpc", "FullyQualifiedMethod", "Effect", "ReplaySafety", "ExecutionScope", "RiskFlags", "DurationClass", "ValidationStatus", "Admission", "PolicyDenial", "RequestOptions", "MpStep" }, new[]{ "PolicyDenial", "RequestOptions" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.OperationRequestOptions), global::Briosa.Client.Transport.OperationRequestOptions.Parser, new[]{ "Options" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.OperationRequestOption), global::Briosa.Client.Transport.OperationRequestOption.Parser, new[]{ "FieldName", "Effect", "Condition", "EnablingEnumValues", "Omission", "Admission", "PolicyDenial" }, new[]{ "PolicyDenial" }, null, null, null)
           }));
@@ -814,7 +815,14 @@ namespace Briosa.Client.Transport {
 
     private string connectedSpatialAnalyzerVersion_;
     /// <summary>
-    /// Present only when a reviewed runtime probe established the connected release.
+    /// The connected SpatialAnalyzer release, as connected_spatial_analyzer_identity
+    /// reports it. With VERIFIED_MATCH or VERIFIED_MISMATCH the server read it at
+    /// runtime with its readiness probe (Make a System String with SA Version), and
+    /// it is in canonical form: four dot-separated groups of ASCII digits, with the
+    /// vendor's zero padding kept (for example 2026.1.0529.7); the probe's raw text
+    /// is never published. With OPERATOR_ATTESTED_MATCH or
+    /// OPERATOR_ATTESTED_MISMATCH it is the attested version. Absent when neither
+    /// source supplied a version.
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -2884,7 +2892,9 @@ namespace Briosa.Client.Transport {
     private string version_;
     /// <summary>
     /// Present only when runtime verification or an explicit operator attestation
-    /// supplied a version. It is never copied from the configured target.
+    /// supplied a version. It is never copied from the configured target. A
+    /// runtime-verified version takes precedence over an operator attestation; an
+    /// attestation applies only when runtime evidence is unavailable.
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -3721,6 +3731,7 @@ namespace Briosa.Client.Transport {
       admission_ = other.admission_;
       policyDenial_ = other.policyDenial_ != null ? other.policyDenial_.Clone() : null;
       requestOptions_ = other.requestOptions_ != null ? other.requestOptions_.Clone() : null;
+      mpStep_ = other.mpStep_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -3914,6 +3925,25 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "mp_step" field.</summary>
+    public const int MpStepFieldNumber = 14;
+    private string mpStep_ = "";
+    /// <summary>
+    /// The exact name of the SpatialAnalyzer MP command that the operation
+    /// executes, for example "Get Working Directory". It names the command only
+    /// and never carries an argument or result value. Server 0.10.2 and later set
+    /// it on every listed operation, admitted or denied. Earlier servers leave it
+    /// empty, and clients that predate the field ignore it.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string MpStep {
+      get { return mpStep_; }
+      set {
+        mpStep_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -3942,6 +3972,7 @@ namespace Briosa.Client.Transport {
       if (Admission != other.Admission) return false;
       if (!object.Equals(PolicyDenial, other.PolicyDenial)) return false;
       if (!object.Equals(RequestOptions, other.RequestOptions)) return false;
+      if (MpStep != other.MpStep) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -3962,6 +3993,7 @@ namespace Briosa.Client.Transport {
       if (Admission != global::Briosa.Client.Transport.OperationAdmission.Unspecified) hash ^= Admission.GetHashCode();
       if (policyDenial_ != null) hash ^= PolicyDenial.GetHashCode();
       if (requestOptions_ != null) hash ^= RequestOptions.GetHashCode();
+      if (MpStep.Length != 0) hash ^= MpStep.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -4029,6 +4061,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(106);
         output.WriteMessage(RequestOptions);
       }
+      if (MpStep.Length != 0) {
+        output.WriteRawTag(114);
+        output.WriteString(MpStep);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -4088,6 +4124,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(106);
         output.WriteMessage(RequestOptions);
       }
+      if (MpStep.Length != 0) {
+        output.WriteRawTag(114);
+        output.WriteString(MpStep);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -4134,6 +4174,9 @@ namespace Briosa.Client.Transport {
       }
       if (requestOptions_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(RequestOptions);
+      }
+      if (MpStep.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(MpStep);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -4189,6 +4232,9 @@ namespace Briosa.Client.Transport {
           RequestOptions = new global::Briosa.Client.Transport.OperationRequestOptions();
         }
         RequestOptions.MergeFrom(other.RequestOptions);
+      }
+      if (other.MpStep.Length != 0) {
+        MpStep = other.MpStep;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -4268,6 +4314,10 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(RequestOptions);
             break;
           }
+          case 114: {
+            MpStep = input.ReadString();
+            break;
+          }
         }
       }
     #endif
@@ -4344,6 +4394,10 @@ namespace Briosa.Client.Transport {
               RequestOptions = new global::Briosa.Client.Transport.OperationRequestOptions();
             }
             input.ReadMessage(RequestOptions);
+            break;
+          }
+          case 114: {
+            MpStep = input.ReadString();
             break;
           }
         }

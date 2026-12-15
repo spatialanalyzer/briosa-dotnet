@@ -110,9 +110,7 @@ jobs:
       - name: Download pinned client conformance artifacts
         shell: pwsh
         run: |
-          # conformance.lock.json pins the server the client must reject (0.9.2);
-          # released-conformance.lock.json pins the published server it must
-          # still work with unchanged (0.10.0). Test-Conformance.ps1 verifies both.
+          # Reject the retained 0.9.2 and 0.10.0 installations before launch.
           $outputDirectory = Join-Path $PWD 'artifacts/conformance'
           New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
           foreach ($lockPath in @('conformance.lock.json', 'released-conformance.lock.json')) {
@@ -142,9 +140,9 @@ jobs:
       # gives the fake worker's first start 30 s on a slow runner; the runner
       # from Server 0.10.1 sets the same value itself and keeps a caller's.
       #
-      # The legs that expect a rejection use the frozen Server 0.9.2 runner,
+      # The legacy rejection uses the frozen Server 0.9.2 runner,
       # which has neither the diagnostics directory nor the 180 s fixture
-      # timeout. They are exempt: the client rejects that installation before
+      # timeout. The client rejects that installation before
       # launch, so no server or worker starts and no server log exists; the
       # fixture's stderr is in the step log.
       - name: Run shared client conformance suite
@@ -158,7 +156,7 @@ jobs:
           -EvidencePath artifacts/legacy-conformance-evidence.json
           -ExpectIncompatible
 
-      - name: Test the released server
+      - name: Reject Server 0.10.0 before launch
         shell: pwsh
         env:
           BRIOSA_CONFORMANCE_DIAGNOSTICS_DIRECTORY: ${{ runner.temp }}/conformance-diagnostics/released-server
@@ -168,7 +166,26 @@ jobs:
           ./eng/Test-Conformance.ps1 `
             -ArtifactPath "artifacts/conformance/$($lock.artifact.file_name)" `
             -LockPath released-conformance.lock.json `
-            -EvidencePath artifacts/released-conformance-evidence.json
+            -EvidencePath artifacts/released-conformance-evidence.json `
+            -ExpectIncompatible
+
+      - name: Reject Server 0.13.1 before launch
+        shell: pwsh
+        env:
+          BRIOSA_CONFORMANCE_DIAGNOSTICS_DIRECTORY: ${{ runner.temp }}/conformance-diagnostics/previous-server
+        run: |
+          $lock = Get-Content previous-conformance.lock.json -Raw | ConvertFrom-Json
+          if ($lock.target.spatial_analyzer -ne '${{ steps.protocol.outputs.spatial_analyzer_target }}') {
+            throw 'The previous server must target the exact SA release under test.'
+          }
+          $base = "https://github.com/spatialanalyzer/briosa/releases/download/v$($lock.artifact.briosa_version)"
+          $name = $lock.artifact.file_name
+          $zip = Join-Path $PWD "artifacts/conformance/$name"
+          Invoke-WebRequest "$base/$name" -OutFile $zip
+          Invoke-WebRequest "$base/$name.sha256" -OutFile "$zip.sha256"
+          ./eng/Test-Conformance.ps1 `
+            -ArtifactPath $zip -LockPath previous-conformance.lock.json `
+            -EvidencePath artifacts/previous-conformance-evidence.json -ExpectIncompatible
 
       - name: Test the contract-aware server from pinned source
         shell: pwsh
@@ -185,6 +202,7 @@ jobs:
           name: compatibility-${{ matrix.sa-target }}
           path: |
             targets/${{ matrix.sa-target }}/artifacts/legacy-conformance-evidence.json
+            targets/${{ matrix.sa-target }}/artifacts/previous-conformance-evidence.json
             targets/${{ matrix.sa-target }}/artifacts/released-conformance-evidence.json
             targets/${{ matrix.sa-target }}/artifacts/current-conformance/evidence.json
           if-no-files-found: error

@@ -664,7 +664,9 @@ public sealed partial class ClientContractTests
         {
             if (field.Name == "execution" && field.FieldType == FieldType.Message)
             {
-                field.Accessor.SetValue(message, FakeTransport.SucceededExecution());
+                field.Accessor.SetValue(message, message is Transport.GetRelationshipAssociatedDataResult
+                    ? RelationshipExecution()
+                    : FakeTransport.SucceededExecution());
                 continue;
             }
 

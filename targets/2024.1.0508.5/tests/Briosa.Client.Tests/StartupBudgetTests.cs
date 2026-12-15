@@ -703,7 +703,7 @@ public sealed partial class StartupBudgetTests
                     : Transport.SpatialAnalyzerExecutionReadinessState.Unverified,
                 ReadyForMp = ready,
                 TargetIsolationMode = Transport.TargetIsolationMode.SingleTenant,
-                Compatibility = new Transport.CompatibilityContract { Major = 3 },
+                Compatibility = new Transport.CompatibilityContract { Major = 4 },
             };
             var capabilities = new Transport.ListCapabilitiesResponse
             {

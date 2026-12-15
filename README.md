@@ -4,10 +4,53 @@
 
 Independent exact-target clients for the [Briosa SpatialAnalyzer bridge](https://github.com/spatialanalyzer/briosa).
 
-| SpatialAnalyzer target | Product and development guide | Client version |
-| --- | --- | --- |
-| 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.6.0 |
-| 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.6.0 |
+| SpatialAnalyzer target | Product and development guide | Client for Server 0.13.1 | Client for Server 0.14.0 |
+| --- | --- | --- | --- |
+| 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.6.0 | 0.7.0 (local build) |
+| 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.6.0 | 0.7.0 (local build) |
+
+## Moving to Client 0.7.0
+
+Client 0.7.0 requires **Server 0.14.0** for the same exact
+SpatialAnalyzer release. Use **Client 0.6.0 with Server 0.13.1** for the
+published combination. The two lines can be installed side by side.
+
+### Rebuild machine references
+
+Set both members of every `CollectionMachineId`. For example, if machine
+zero is the one you intend to address, write
+`new CollectionMachineId { CollectionName = "Robots", MachineId = 0 }`.
+Use the actual collection and ID from your job.
+
+`MachineId` is a required `int`. Omitting it in a new initializer causes
+`CS9035`. The default `System.Text.Json` reader throws `JsonException`
+when the property is missing. A caller already compiled against 0.6.0
+can still send zero for an omitted ID. Rebuild callers and check stored
+input before upgrading. Do the same for objects built by reflection,
+where the compiler cannot check the initializer.
+
+Supply a nonblank collection name and an explicit ID on every instrument
+and machine reference, including entries in a list. Set all three vector
+coordinates, all six distances, three modes and two flags in proximity
+settings, and the scale in a world transform. An explicit zero, `false`
+or unit scale counts as supplied. Omit an optional outer argument only
+when the operation permits it.
+
+### Choose how to handle a failed read
+
+`GetRelationshipAssociatedDataAsync` still requires all five outputs.
+`GetRelationshipAssociatedDataWithRetrievalsAsync` accepts a per-call
+`allowPartialResults` flag. A refused list is `null` and has a failed
+retrieval row. A retrieved list can be empty. Only the documented
+points-only result can succeed with missing lists.
+
+A call refused on a retired worker can report `sdk-recovery-required`,
+`NotStarted`, `WorkerReplacement` and `MayReplay`. These describe the
+refused call alone. A previous call may have started with an unknown
+outcome. Follow its own replay guidance. Check SDK state before requesting
+recovery and respect an operator hold. The client never repeats either call.
+
+## Published clients
 
 Client 0.6.0 has breaking changes for applications built with Client 0.5.2.
 Read [Breaking changes in 0.6.0](#breaking-changes-in-060) before you upgrade.
@@ -64,9 +107,9 @@ client upgrade. Each release's notes state which client versions work with it;
 see the
 [server version convention and compatibility table](https://github.com/spatialanalyzer/briosa/blob/main/docs/versioning.md).
 
-Each product pins its own generation artifact, retains Server 0.9.2 as a tested
-rejection baseline, and tests the released Server 0.10.0 as a baseline that must
-keep working unchanged. Client package versions are independent of the Briosa
+The development packages pin `0.14.0-dev.2`. Each must reject Server 0.9.2,
+0.10.0 and 0.13.1 before launch and pass the simulator checks on the
+matching development server. Client package versions are independent of the Briosa
 server version. See [Releasing](RELEASING.md) for registry publishing and
 validation.
 

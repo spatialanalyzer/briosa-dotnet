@@ -13,7 +13,7 @@ public sealed class ServerDiscoveryTests : IDisposable
     private readonly string _root = Path.Combine(Path.GetTempPath(), "briosa-selection-" + Guid.NewGuid());
 
     [Fact]
-    public void ReadmeSelectionMatchesPublishedServer()
+    public void ReadmeSelectionPinsTheIntendedStableServer()
     {
         var readme = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "README.md"));
         var sample = Assert.Single(Regex.Matches(readme,
@@ -21,13 +21,17 @@ public sealed class ServerDiscoveryTests : IDisposable
         var selection = new BriosaServerSelection { Version = sample.Groups[1].Value };
         selection.Validate();
 
-        // Version, source and compatibility from the published Server 0.13.0 win-x64 manifests.
         var target = Identity.SpatialAnalyzerTarget;
-        var released = new BriosaInstallation($"briosa-0.13.0-sa-{target}-win-x64", "Briosa.Server.exe",
-            "0.13.0", "68c989637d67d1380ccfd9dfb9f2f20db96216d6", target, "win-x64", 3, 3, "hash", "user");
-        var (selected, code) = ServerSelectionPolicy.Select([released], selection);
+        var previous = new BriosaInstallation($"briosa-0.13.1-sa-{target}-win-x64", "Briosa.Server.exe",
+            "0.13.1", "26f80ca4dee0f377ad52ff68c27f2a089bf878c2", target, "win-x64", 3, 3, "hash", "user");
+        var current = new BriosaInstallation($"briosa-0.14.0-sa-{target}-win-x64", "Briosa.Server.exe",
+            "0.14.0", Identity.SourceRevision, target, "win-x64", 4, 0, "hash", "user");
+        var (selected, code) = ServerSelectionPolicy.Select([previous, current], selection);
         Assert.Null(code);
-        Assert.Same(released, selected);
+        Assert.Same(current, selected);
+        Assert.Equal("server-installation-incompatible", ServerSelectionPolicy.Select([previous], selection).Code);
+        var previousPin = new BriosaServerSelection { Version = previous.Version };
+        Assert.Equal("server-installation-incompatible", ServerSelectionPolicy.Select([previous, current], previousPin).Code);
         Assert.Empty(sample.Groups[2].Value.Trim());
     }
 
@@ -91,7 +95,7 @@ public sealed class ServerDiscoveryTests : IDisposable
         var (server, capabilities) = Snapshot();
         BriosaProtocolCompatibility.Validate(server, capabilities);
         var installation = new BriosaInstallation("id", "path", server.Version.BriosaVersion,
-            server.Version.SourceRevision, Identity.SpatialAnalyzerTarget, "win-x64", 3, 0, "hash", "user");
+            server.Version.SourceRevision, Identity.SpatialAnalyzerTarget, "win-x64", 4, 0, "hash", "user");
         BriosaProtocolCompatibility.ValidateInstallation(server, installation);
         server.Version.SourceRevision = new string('b', 40);
         BriosaProtocolCompatibility.Validate(server, capabilities);
@@ -118,12 +122,12 @@ public sealed class ServerDiscoveryTests : IDisposable
         {
             Version = new Transport.VersionCoordinates
             {
-                BriosaVersion = "0.10.0",
+                BriosaVersion = "0.14.0",
                 SourceRevision = new string('a', 40),
                 ProtocolPackage = "briosa",
                 SpatialAnalyzerTarget = Identity.SpatialAnalyzerTarget
             },
-            Compatibility = new Transport.CompatibilityContract { Major = 3 },
+            Compatibility = new Transport.CompatibilityContract { Major = 4 },
             TargetIsolationMode = Transport.TargetIsolationMode.SingleTenant
         }, new Transport.ListCapabilitiesResponse { ProtocolPackage = "briosa", SpatialAnalyzerTarget = Identity.SpatialAnalyzerTarget });
 
@@ -131,7 +135,7 @@ public sealed class ServerDiscoveryTests : IDisposable
     public void ExplicitPathPinsArePortableEvenInsideAStore()
     {
         if (!OperatingSystem.IsWindows()) return;
-        var path = InstallCurrent("machine", "0.13.0");
+        var path = InstallCurrent("machine", "0.14.2");
         var pin = new BriosaServerSelection { ExecutablePath = path, AllowedScopes = ["machine"] };
         var failure = Assert.Throws<BriosaStartupException>(() => BriosaInstallations.Resolve(pin));
         Assert.Equal("server-installation-incompatible", failure.DiagnosticCode);
@@ -142,7 +146,7 @@ public sealed class ServerDiscoveryTests : IDisposable
         var portable = pin with { AllowedScopes = ["portable"] };
         Assert.Equal("portable", BriosaInstallations.Resolve(portable).Scope);
         var incompatible = Assert.Throws<BriosaStartupException>(() =>
-            BriosaInstallations.Resolve(portable with { Version = "0.12.0" }));
+            BriosaInstallations.Resolve(portable with { Version = "0.14.1" }));
         Assert.DoesNotContain("AllowedScopes", incompatible.Message, StringComparison.Ordinal);
     }
 
@@ -150,9 +154,9 @@ public sealed class ServerDiscoveryTests : IDisposable
     public void ElevatedDiscoveryExplainsEveryExcludedServerAndStillSelectsProtectedOnes()
     {
         Assert.Equal("server-distribution-not-found", Discover(true, _ => false).DiagnosticCode);
-        InstallCurrent("user", "0.11.0");
-        var first = InstallCurrent("machine", "0.12.0");
-        var second = InstallCurrent("machine", "0.13.0");
+        InstallCurrent("user", "0.14.0");
+        var first = InstallCurrent("machine", "0.14.1");
+        var second = InstallCurrent("machine", "0.14.2");
         var unprotected = Discover(true, _ => false);
         Assert.Null(unprotected.Selected);
         Assert.Equal("server-installation-unprotected", unprotected.DiagnosticCode);
@@ -183,13 +187,13 @@ public sealed class ServerDiscoveryTests : IDisposable
             files = new Dictionary<string, string> { ["Briosa.Installer.exe"] = new string('b', 64) },
         }));
         Assert.Equal("server-distribution-not-found", Discover(true, _ => false).DiagnosticCode);
-        var path = InstallCurrent("machine", "0.12.0");
+        var path = InstallCurrent("machine", "0.14.1");
         Assert.Equal("server-installation-unprotected", Discover(true, _ => false).DiagnosticCode);
         File.Delete(path);
         var damaged = Discover(true, _ => false);
         Assert.Equal("server-installation-invalid", damaged.DiagnosticCode);
         Assert.Equal(new BriosaDiscoveryDiagnostic(path, "server-installation-invalid"), Assert.Single(damaged.Diagnostics));
-        InstallCurrent("machine", "0.13.0");
+        InstallCurrent("machine", "0.14.2");
         var mixed = Discover(true, _ => false);
         Assert.Equal("server-installation-invalid", mixed.DiagnosticCode);
         Assert.Contains(mixed.Diagnostics, d => d.Code == "server-installation-unprotected");
@@ -200,7 +204,7 @@ public sealed class ServerDiscoveryTests : IDisposable
             elevated, Path.Combine(_root, "user"), Path.Combine(_root, "machine"), [], [], protection);
 
     private string InstallCurrent(string scope, string version) =>
-        Install(Path.Combine(_root, scope, "Briosa", "Packages"), version, 3, 3);
+        Install(Path.Combine(_root, scope, "Briosa", "Packages"), version, 4, 0);
 
     private string Install() => Install(_root, "0.7.0", 1, 0);
 

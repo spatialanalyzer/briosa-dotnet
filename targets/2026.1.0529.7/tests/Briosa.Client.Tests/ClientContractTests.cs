@@ -73,19 +73,18 @@ public sealed partial class ClientContractTests
     public void ProtocolIdentityMatchesReviewedCompatibilityArtifact()
     {
         Assert.Equal(
-            "briosa-protocol-0.10.1-dev.1-sa-2026.1.0529.7",
+            "briosa-protocol-0.14.0-dev.2-sa-2026.1.0529.7",
             Transport.BriosaProtocolIdentity.ArtifactName);
-        Assert.Equal("0.10.1-dev.1", Transport.BriosaProtocolIdentity.BriosaVersion);
+        Assert.Equal("0.14.0-dev.2", Transport.BriosaProtocolIdentity.BriosaVersion);
         Assert.Equal("briosa", Transport.BriosaProtocolIdentity.ProtocolPackage);
         Assert.Equal(
             "standard-protobuf-grpc",
             Transport.BriosaProtocolIdentity.ClientGenerationContract);
         Assert.Equal(
-            "d405779027085b3dc26dc09c62a669820db5c164",
+            "52fa80ae90d438445c5a9d9b1d7e988d4055ec97",
             Transport.BriosaProtocolIdentity.SourceRevision);
-        Assert.Equal(3U, Transport.BriosaProtocolIdentity.CompatibilityMajor);
-        // The artifact declares revision 1; the client still requires only 0.
-        Assert.Equal(1U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
+        Assert.Equal(4U, Transport.BriosaProtocolIdentity.CompatibilityMajor);
+        Assert.Equal(0U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
         Assert.Equal(0U, ServerSelectionPolicy.MinimumCompatibilityRevision);
         Assert.Equal(
             "2026.1.0529.7",
@@ -677,7 +676,8 @@ public sealed partial class ClientContractTests
         public IMessage? OperationResponse { get; set; }
 
         // A typed failure the next operation call throws instead of responding.
-        public RpcException? OperationFailure { get; init; }
+        public RpcException? OperationFailure { get; set; }
+        public Transport.SpatialAnalyzerSdkIncident? Retirement { get; set; }
         public IMessage? LastOperationRequest { get; private set; }
         public string? LastOperationService { get; private set; }
         public string? LastOperationRpc { get; private set; }
@@ -741,7 +741,18 @@ public sealed partial class ClientContractTests
             CancellationToken cancellationToken)
         {
             Calls.Add("get-sdk-state");
-            return Task.FromResult(SdkState());
+            var state = SdkState();
+            if (Retirement is not null)
+            {
+                state.SdkState = Transport.SpatialAnalyzerSdkState.Faulted;
+                state.ConnectionState = Transport.SpatialAnalyzerConnectionState.Disconnected;
+                state.ExecutionReadinessState = Transport.SpatialAnalyzerExecutionReadinessState.Unverified;
+                state.ReadyForMp = false;
+                state.RecoveryState = Transport.SpatialAnalyzerSdkRecoveryState.RecoveryAvailable;
+                state.LastIncident = Retirement;
+            }
+
+            return Task.FromResult(state);
         }
 
         public Task<Transport.SpatialAnalyzerSdkLifecycleState> StartSdkAsync(
@@ -795,6 +806,11 @@ public sealed partial class ClientContractTests
             CancellationToken cancellationToken)
         {
             Calls.Add("get-working-directory");
+            if (OperationFailure is not null)
+            {
+                throw OperationFailure;
+            }
+
             return Task.FromResult(new Transport.GetWorkingDirectoryResult
             {
                 Directory = "C:\\Working",
@@ -901,7 +917,7 @@ public sealed partial class ClientContractTests
                     : Transport.SpatialAnalyzerExecutionReadinessState.Unverified,
                 ReadyForMp = ready,
                 TargetIsolationMode = Transport.TargetIsolationMode.SingleTenant,
-                Compatibility = new Transport.CompatibilityContract { Major = 3 },
+                Compatibility = new Transport.CompatibilityContract { Major = 4 },
             };
             var capabilities = new Transport.ListCapabilitiesResponse
             {

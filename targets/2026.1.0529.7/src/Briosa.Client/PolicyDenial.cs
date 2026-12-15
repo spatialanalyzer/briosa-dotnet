@@ -1,14 +1,13 @@
 namespace Briosa;
 
 /// <summary>
-/// Which step of the server's active admission policy denied a call, an
-/// operation, or a request option. A later protocol value maps to
-/// <see cref="Unknown"/>.
+/// Which server policy or caller restriction denied a call, an operation,
+/// or a request option. A later protocol value maps to <see cref="Unknown"/>.
 /// </summary>
 /// <remarks>
-/// Each denied step names the same step as the <see cref="OperationAdmission"/>
-/// value with the same suffix, for example <see cref="Flag"/> and
-/// <see cref="OperationAdmission.DeniedFlag"/>.
+/// Server policy rules correspond to <see cref="OperationAdmission"/> values,
+/// for example <see cref="Flag"/> and <see cref="OperationAdmission.DeniedFlag"/>.
+/// Caller restrictions apply only to individual calls on Server 0.10.2 and later.
 /// </remarks>
 public enum PolicyDenialRule
 {
@@ -42,6 +41,12 @@ public enum PolicyDenialRule
     /// cannot be read against the operation's reviewed request options.
     /// </summary>
     Unreviewed = 5,
+
+    /// <summary>The caller's admission profile excludes the operation or one of its risks.</summary>
+    CallerProfile = 6,
+
+    /// <summary>The caller denies a risk flag of the request.</summary>
+    CallerFlag = 7,
 }
 
 /// <summary>
@@ -90,4 +95,38 @@ public sealed record PolicyDenialDetails
     /// cause.
     /// </remarks>
     public string? RequestOptionField { get; init; }
+
+    /// <summary>
+    /// Gets the caller's profile for a <see cref="PolicyDenialRule.CallerProfile"/>
+    /// denial, or <see langword="null"/> when absent. The server's profile is
+    /// reported separately in <see cref="AdmissionProfile"/>.
+    /// </summary>
+    public string? CallerAdmissionProfile { get; init; }
+
+    /// <summary>
+    /// Gets the risk flag the caller denied for a <see cref="PolicyDenialRule.CallerFlag"/>
+    /// denial, or <see langword="null"/> when absent. As with <see cref="DeniedFlag"/>,
+    /// an unrecognized name maps to <see cref="OperationRiskFlag.Unknown"/>.
+    /// </summary>
+    public OperationRiskFlag? CallerDeniedFlag { get; init; }
+
+    // Keep the existing capability text when the server sends no caller detail.
+    private bool PrintMembers(System.Text.StringBuilder builder)
+    {
+        builder.Append("Rule = ").Append(Rule.ToString());
+        builder.Append(", DeniedFlag = ").Append(DeniedFlag);
+        builder.Append(", AdmissionProfile = ").Append(AdmissionProfile);
+        builder.Append(", RequestOptionField = ").Append(RequestOptionField);
+        if (CallerAdmissionProfile is not null)
+        {
+            builder.Append(", CallerAdmissionProfile = ").Append(CallerAdmissionProfile);
+        }
+
+        if (CallerDeniedFlag is not null)
+        {
+            builder.Append(", CallerDeniedFlag = ").Append(CallerDeniedFlag);
+        }
+
+        return true;
+    }
 }

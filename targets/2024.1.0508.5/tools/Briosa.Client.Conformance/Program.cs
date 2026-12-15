@@ -266,7 +266,7 @@ static async Task AssertCapabilityDeniedAsync(BriosaClient briosa)
     Require(!snapshot.Supports(WorkingDirectoryMethod),
         "A policy-denied operation remained advertised.");
 
-    // Contract major 3: the packaged profile, each admitted capability's reviewed
+    // Check the packaged profile, each admitted capability's reviewed
     // classification, and the diagnostic listing of denied operations.
     Require(snapshot.AdmissionProfile == "standard",
         "Discovery did not report the packaged standard admission profile.");
@@ -304,18 +304,19 @@ static async Task AssertCapabilityDeniedAsync(BriosaClient briosa)
 }
 
 #if BRIOSA_CLIENT_0_5_1
-// Server 0.10.1 and later publish their lifecycle bounds, configured interaction
-// mode, request options, and typed denial detail, and declare compatibility
-// revision 1. Server 0.10.0 publishes none of them and declares revision 0; client
-// 0.5.1 then reports each of them as absent. The expectation comes from the
-// installation that discovery selected, independently of the reply under test,
-// and never from the version label: the server's own CI labels its packages
-// 0.2.0-ci.
+// Read the selected manifest independently of the reply under test. The
+// lifecycle bounds, interaction mode, request options and typed denial
+// details appeared in 3.1 and are present from 4.0 onwards.
 static bool PublishesServerAdditions()
 {
     var selected = BriosaInstallations.Discover(FixtureServerSelection()).Selected ??
         throw new InvalidOperationException("The fixture could not identify the selected server installation.");
-    return selected.ContractRevision >= 1;
+    return selected.ContractMajor switch
+    {
+        3 => selected.ContractRevision >= 1,
+        4 => true,
+        _ => throw new InvalidOperationException("Unexpected server compatibility major.")
+    };
 }
 
 static void AssertServerInfoAdditions(BriosaServerSnapshot snapshot)
@@ -326,11 +327,11 @@ static void AssertServerInfoAdditions(BriosaServerSnapshot snapshot)
         Require(bounds?.StartSdk is not null && bounds.LaunchSpatialAnalyzer is not null &&
                 bounds.ConnectToSpatialAnalyzer is not null && bounds.StartupWithLaunch is not null &&
                 bounds.StartupWithoutLaunch is not null,
-            "Server 0.10.1 did not publish its lifecycle bounds.");
+            "The server did not publish its lifecycle bounds.");
         Require(snapshot.ConfiguredInteractionMode != ConfiguredSpatialAnalyzerInteractionMode.Unknown,
-            "Server 0.10.1 did not report its configured interaction mode.");
+            "The server did not report its configured interaction mode.");
         Require(snapshot.Operations.All(operation => operation.RequestOptions is not null),
-            "Server 0.10.1 did not describe every capability's request options.");
+            "The server did not describe every capability's request options.");
     }
     else
     {

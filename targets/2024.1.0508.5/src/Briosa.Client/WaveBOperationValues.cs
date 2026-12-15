@@ -387,7 +387,7 @@ public sealed record CloudToCadAlignmentResult
 public sealed record CollectionMachineId
 {
     public required string CollectionName { get; init; }
-    public int MachineId { get; init; }
+    public required int MachineId { get; init; }
 }
 
 public sealed record CurrentTrappingStatus
