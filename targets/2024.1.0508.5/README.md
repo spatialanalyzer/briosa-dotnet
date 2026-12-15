@@ -65,12 +65,13 @@ dotnet add package Briosa.2024.1.0508.5 --version 0.7.0
 ```
 
 This command assumes the package is present in a configured source.
+NuGet can reuse a cached copy of the same ID and version. Use a unique
+suffix for local builds as shown below. To select Server `0.14.0-dev.2`,
+set `AllowPrerelease = true` in `BriosaServerSelection`, even with a pin.
 The published client for Server 0.13.1 is still 0.6.0. See the
 [0.6.0 migration notes](#breaking-changes-in-060) when moving from 0.5.2.
 
-To test this branch with Server 0.14.0, pack Client 0.7.0 with a unique
-local suffix from `targets/2024.1.0508.5/`. NuGet can reuse a cached package
-when the ID and version match a previous build.
+To test this branch with Server 0.14.0, pack Client 0.7.0 from `targets/2024.1.0508.5/`.
 
 ```powershell
 dotnet pack src/Briosa.Client/Briosa.Client.csproj -c Release -o artifacts/local-package --version-suffix local.1
@@ -461,8 +462,13 @@ for the rules on required inputs.
 
 ### Reading relationship data with unavailable lists
 
+Server 0.14.0 reports `FixturePending` in `ValidationStatus` for this operation
+while the opt-in case awaits licensed validation. A filter that keeps only
+operations with no recorded gap omits the strict read too. The status does
+not change admission.
+
 `GetRelationshipAssociatedDataAsync(relationship)` remains strict. To inspect
-all five output rows, use the development client's
+all five output rows, use Client 0.7.0's
 `GetRelationshipAssociatedDataWithRetrievalsAsync`. Pass `allowPartialResults: false`
 to require every output or opt in for one call as shown here.
 
