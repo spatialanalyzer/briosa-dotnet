@@ -14,7 +14,7 @@ Server 0.14.0 candidate revision recorded in `protocol.lock.json`:
 # From a briosa checkout at the pinned source revision:
 ./targets/2024.1.0508.5/eng/New-ProtocolArtifact.ps1 `
   -Version 0.14.0-dev.2 `
-  -SourceRevision 5693498b076ea80fc56571288ac44de9d3f58117 `
+  -SourceRevision 52fa80ae90d438445c5a9d9b1d7e988d4055ec97 `
   -OutputDirectory C:\path\to\protocol
 
 # From this directory:
