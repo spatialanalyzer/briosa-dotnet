@@ -676,7 +676,8 @@ public sealed partial class ClientContractTests
         public IMessage? OperationResponse { get; set; }
 
         // A typed failure the next operation call throws instead of responding.
-        public RpcException? OperationFailure { get; init; }
+        public RpcException? OperationFailure { get; set; }
+        public Transport.SpatialAnalyzerSdkIncident? Retirement { get; set; }
         public IMessage? LastOperationRequest { get; private set; }
         public string? LastOperationService { get; private set; }
         public string? LastOperationRpc { get; private set; }
@@ -740,7 +741,18 @@ public sealed partial class ClientContractTests
             CancellationToken cancellationToken)
         {
             Calls.Add("get-sdk-state");
-            return Task.FromResult(SdkState());
+            var state = SdkState();
+            if (Retirement is not null)
+            {
+                state.SdkState = Transport.SpatialAnalyzerSdkState.Faulted;
+                state.ConnectionState = Transport.SpatialAnalyzerConnectionState.Disconnected;
+                state.ExecutionReadinessState = Transport.SpatialAnalyzerExecutionReadinessState.Unverified;
+                state.ReadyForMp = false;
+                state.RecoveryState = Transport.SpatialAnalyzerSdkRecoveryState.RecoveryAvailable;
+                state.LastIncident = Retirement;
+            }
+
+            return Task.FromResult(state);
         }
 
         public Task<Transport.SpatialAnalyzerSdkLifecycleState> StartSdkAsync(
@@ -794,6 +806,11 @@ public sealed partial class ClientContractTests
             CancellationToken cancellationToken)
         {
             Calls.Add("get-working-directory");
+            if (OperationFailure is not null)
+            {
+                throw OperationFailure;
+            }
+
             return Task.FromResult(new Transport.GetWorkingDirectoryResult
             {
                 Directory = "C:\\Working",

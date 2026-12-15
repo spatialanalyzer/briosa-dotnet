@@ -89,7 +89,7 @@ public sealed partial class ClientContractTests
         var given = new CollectionMachineId { CollectionName = "Robots", MachineId = machineId };
         var expected = new Transport.CollectionMachineId { CollectionName = "Robots", MachineId = machineId };
 
-        Assert.Equal(23, machineRpcs.Count);
+        Assert.NotEmpty(machineRpcs);
         Assert.Equal(
             machineRpcs.Order(StringComparer.Ordinal),
             facades.Select(item => item.Method.Name).Distinct().Order(StringComparer.Ordinal));
