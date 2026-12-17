@@ -6,27 +6,30 @@ namespace beneath `Briosa.Client.Transport`, and records exact artifact, source,
 schema, descriptor, package, generation-contract, and SA-target identities.
 Verification mode regenerates into a temporary directory and fails on any drift.
 
-The pinned generation artifact is the checkpoint `0.14.0-dev.2`, which the
+The pinned generation artifact is the checkpoint `0.14.0-dev.4`, which the
 server's `targets/2026.1.0529.7/eng/New-ProtocolArtifact.ps1` builds from the
 Server 0.14.0 candidate revision recorded in `protocol.lock.json`:
 
 ```powershell
 # From a briosa checkout at the pinned source revision:
 ./targets/2026.1.0529.7/eng/New-ProtocolArtifact.ps1 `
-  -Version 0.14.0-dev.2 `
-  -SourceRevision 52fa80ae90d438445c5a9d9b1d7e988d4055ec97 `
+  -Version 0.14.0-dev.4 `
+  -SourceRevision 5f4016bb5dd92feaa25e6e9592989b8930768702 `
   -OutputDirectory C:\path\to\protocol
 
 # From this directory:
 ./eng/Import-ProtocolArtifact.ps1 `
-  -ArtifactPath C:\path\to\protocol\briosa-protocol-0.14.0-dev.2-sa-2026.1.0529.7.zip `
+  -ArtifactPath C:\path\to\protocol\briosa-protocol-0.14.0-dev.4-sa-2026.1.0529.7.zip `
   -Update `
   -SourceChannel source_commit_bootstrap
 ```
 
-The artifact and the client both specify compatibility 4.0. Installation
-selection accepts a higher revision of 4. Live discovery also checks that
-the running server matches the selected installation.
+The artifact and the client both specify compatibility 4.1. The earlier
+checkpoint `0.14.0-dev.3` also declares 4.1 but has only the TCP fixture item
+fields. It cannot read the other item inputs. Test this source with the
+pinned checkpoint. Installation selection accepts a higher revision of 4.
+Live discovery also checks that the running server matches the selected
+installation.
 
 `Test-Conformance.ps1` verifies the immutable package named by
 `conformance.lock.json`, then runs the shared Briosa scenario runner against the

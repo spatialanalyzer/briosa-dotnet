@@ -73,19 +73,19 @@ public sealed partial class ClientContractTests
     public void ProtocolIdentityMatchesReviewedCompatibilityArtifact()
     {
         Assert.Equal(
-            "briosa-protocol-0.14.0-dev.2-sa-2026.1.0529.7",
+            "briosa-protocol-0.14.0-dev.4-sa-2026.1.0529.7",
             Transport.BriosaProtocolIdentity.ArtifactName);
-        Assert.Equal("0.14.0-dev.2", Transport.BriosaProtocolIdentity.BriosaVersion);
+        Assert.Equal("0.14.0-dev.4", Transport.BriosaProtocolIdentity.BriosaVersion);
         Assert.Equal("briosa", Transport.BriosaProtocolIdentity.ProtocolPackage);
         Assert.Equal(
             "standard-protobuf-grpc",
             Transport.BriosaProtocolIdentity.ClientGenerationContract);
         Assert.Equal(
-            "52fa80ae90d438445c5a9d9b1d7e988d4055ec97",
+            "5f4016bb5dd92feaa25e6e9592989b8930768702",
             Transport.BriosaProtocolIdentity.SourceRevision);
         Assert.Equal(4U, Transport.BriosaProtocolIdentity.CompatibilityMajor);
-        Assert.Equal(0U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
-        Assert.Equal(0U, ServerSelectionPolicy.MinimumCompatibilityRevision);
+        Assert.Equal(1U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
+        Assert.Equal(1U, ServerSelectionPolicy.MinimumCompatibilityRevision);
         Assert.Equal(
             "2026.1.0529.7",
             Transport.BriosaProtocolIdentity.SpatialAnalyzerTarget);
@@ -319,11 +319,11 @@ public sealed partial class ClientContractTests
         await client.StartAsync();
 
         await client.SetRelationshipFitConstraintsScalarTypeAsync(
-            new CollectionObjectName
+            new CollectionItemName
             {
                 CollectionName = "C",
-                ObjectName = "R",
-                ObjectType = ObjectType.Any,
+                ItemName = "R",
+                ItemType = ItemType.Relationship,
             });
 
         var request = Assert.IsType<Transport.SetRelationshipFitConstraintsScalarTypeRequest>(
@@ -917,7 +917,7 @@ public sealed partial class ClientContractTests
                     : Transport.SpatialAnalyzerExecutionReadinessState.Unverified,
                 ReadyForMp = ready,
                 TargetIsolationMode = Transport.TargetIsolationMode.SingleTenant,
-                Compatibility = new Transport.CompatibilityContract { Major = 4 },
+                Compatibility = new Transport.CompatibilityContract { Major = 4, Revision = 1 },
             };
             var capabilities = new Transport.ListCapabilitiesResponse
             {

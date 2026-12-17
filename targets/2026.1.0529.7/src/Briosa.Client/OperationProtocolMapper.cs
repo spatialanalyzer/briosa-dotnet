@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using Google.Protobuf;
 using Google.Protobuf.Reflection;
+using Transport = Briosa.Client.Transport;
 
 namespace Briosa;
 
@@ -48,7 +49,7 @@ internal static class OperationProtocolMapper
 
         if (fields.Length == 1)
         {
-            return (TResult)ReadField(response, fields[0], typeof(TResult));
+            return (TResult)ReadOutput(response, fields[0], typeof(TResult));
         }
 
         var result = Activator.CreateInstance<TResult>();
@@ -61,11 +62,15 @@ internal static class OperationProtocolMapper
         {
             var property = typeof(TResult).GetProperty(ToPascalCase(field.Name)) ??
                 throw new BriosaProtocolException("operation-result-field-drift");
-            property.SetValue(result, ReadField(response, field, property.PropertyType));
+            property.SetValue(result, ReadOutput(response, field, property.PropertyType));
         }
 
         return result;
     }
+
+    public static TValue MapMessage<TValue>(IMessage message)
+        where TValue : class =>
+        (TValue)FromWireMessage(message, typeof(TValue));
 
     private static void AssignField(IMessage message, FieldDescriptor field, object? value)
     {
@@ -170,6 +175,67 @@ internal static class OperationProtocolMapper
         }
 
         return message;
+    }
+
+    // A completed read is not a selector. Only a request or a list member
+    // may omit the item type. The caller has already observed completion.
+    private static object ReadOutput(IMessage response, FieldDescriptor field, Type targetType)
+    {
+        var output = ReadField(response, field, targetType);
+        switch (output)
+        {
+            case CollectionObjectName reference:
+                var allowsAny = response is Transport.GetCollectionObjectNameVariableResult or
+                    Transport.GetWorkingFramePropertiesResult or Transport.GetGeomRelationshipAutoVectorsResult or
+                    Transport.GetIthVectorFromVectorNameRefListResult or Transport.GetGeomRelationshipProjectionPlaneResult or
+                    Transport.MakeCollectionObjectNameEnsureUniqueResult;
+                if (string.IsNullOrWhiteSpace(reference.CollectionName) ||
+                    string.IsNullOrWhiteSpace(reference.ObjectName) ||
+                    (!allowsAny && reference.ObjectType == ObjectType.Any))
+                {
+                    throw new BriosaProtocolException("object-reference-incomplete");
+                }
+
+                break;
+            case CollectionItemName item:
+                RequireReturnedItem(item);
+                break;
+            case CurrentTrappingStatus status:
+                RequireReturnedItem(status.FocusedItem);
+                if (status.Instrument is null)
+                {
+                    throw new BriosaProtocolException("required-domain-field-missing:instrument");
+                }
+
+                break;
+            default:
+                return output;
+        }
+
+        var expected = output is CurrentTrappingStatus
+            ? new HashSet<string>(["status.active", "status.focused_item", "status.instrument"], StringComparer.Ordinal)
+            : response.Descriptor.Fields.InFieldNumberOrder()
+                .Where(candidate => candidate.Name != "execution")
+                .Select(candidate => candidate.Name).ToHashSet(StringComparer.Ordinal);
+        if (response.Descriptor.FindFieldByName("execution")?.Accessor.GetValue(response)
+            is not Transport.MpExecutionDetails execution ||
+            execution.OutputRetrievals.Count != expected.Count ||
+            execution.OutputRetrievals.Any(row => row.State != Transport.OutputRetrievalState.Retrieved ||
+                row.HasDiagnosticCode || !expected.Remove(row.FieldName)))
+        {
+            throw new BriosaProtocolException("name-retrieval-invalid");
+        }
+
+        return output;
+    }
+
+    private static void RequireReturnedItem(CollectionItemName? item)
+    {
+        if (item?.ItemType is null || string.IsNullOrWhiteSpace(item.CollectionName) ||
+            string.IsNullOrWhiteSpace(item.ItemName))
+        {
+            throw new BriosaProtocolException("item-reference-incomplete");
+        }
     }
 
     private static object ReadField(IMessage message, FieldDescriptor field, Type targetType)

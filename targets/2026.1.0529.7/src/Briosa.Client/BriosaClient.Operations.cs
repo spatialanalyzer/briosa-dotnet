@@ -16,7 +16,7 @@ public sealed partial class BriosaClient
             service, rpc, request, responseParser,
             OperationProtocolMapper.MapResponse<TResult>, onMpCompletion, cancellationToken);
 
-    private async Task<TResult> InvokeOperationAsync<TResult>(
+    internal async Task<TResult> InvokeOperationAsync<TResult>(
         string service,
         string rpc,
         IMessage request,

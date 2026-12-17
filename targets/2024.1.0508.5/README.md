@@ -10,6 +10,31 @@ current package targets SpatialAnalyzer `2024.1.0508.5` exactly and .NET 10 on
 Windows x64. Its full protocol identity is pinned in
 [`protocol.lock.json`](protocol.lock.json).
 
+## Unreleased changes after Client 0.7.0
+
+The source in this repository changes 90 methods and needs a newer server
+than the published 0.7.0 packages. Rebuild every caller.
+
+On 86 methods, 91 inputs that name a relationship, event, dimension, scale
+bar, chart, SA report, report template, watch window or calibration
+appliance node now take a `CollectionItemName`. They include `itemsToReport`,
+`geometryRelationships` and the optional `saReportTemplate`. Parameter names,
+defaults and all other inputs are unchanged. Choose the `ItemType` by name
+and never cast an `ObjectType`, because the numbers differ. See
+[Item references](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/docs/item-reference-migration.md) for every method and the code change.
+
+Four TCP fixture methods change too. `ConstructTcpFixtureAsync`
+takes and returns a `CollectionItemName`. `AddNominalPointToTcpFixtureAsync`,
+`CalculateTcpFixtureUncertaintiesAsync` and
+`GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixAsync` take one. Use
+`ItemType.TcpFixture`. See
+[TCP fixture references](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/docs/tcp-fixture-item-migration.md) for the code change
+and for what to do if a result is invalid.
+
+This source requires compatibility 4.1 or a later revision of 4, so it
+rejects Server 0.14.0-dev.2. Portable tests cover every changed input. No
+licensed check of these changes has run from this client on either target.
+
 ## Moving to Client 0.7.0
 
 **Server 0.14.0** is the matching release for Client 0.7.0. The client
@@ -563,7 +588,8 @@ needed.
 
 Client 0.7.0 targets Server 0.14.0 and pins `0.14.0-dev.2`. It requires
 compatibility 4.0 or a higher revision of 4, including live discovery.
-The exact target and the running server must agree with the selected
+The source after 0.7.0 pins `0.14.0-dev.4` and requires 4.1 or a later
+revision of 4. The exact target and the running server must agree with the selected
 installation. Older servers fail before launch, even with an explicit pin.
 
 The published 0.5.x and 0.6.0 packages work with Servers 0.10.0 through
@@ -706,7 +732,8 @@ dotnet pack src/Briosa.Client/Briosa.Client.csproj -c Release --no-build --no-re
 ```
 
 For `-SourceTarget` use the checkout at the server revision in
-`protocol.lock.json`. Unit tests use a fake private transport. The shared conformance suite runs the
+`protocol.lock.json`. Unit tests use a fake private transport and a loopback gRPC
+test peer. The shared conformance suite runs the
 real client and server against a portable fake SDK/application host. Neither
 path requires SpatialAnalyzer or a license.
 
@@ -717,12 +744,12 @@ script:
 
 ```powershell
 ./eng/Import-ProtocolArtifact.ps1 `
-  -ArtifactPath C:\path\to\briosa-protocol-0.14.0-dev.2-sa-2024.1.0508.5.zip `
+  -ArtifactPath C:\path\to\briosa-protocol-0.14.0-dev.4-sa-2024.1.0508.5.zip `
   -Update `
   -SourceChannel source_commit_bootstrap
 
 ./eng/Import-ProtocolArtifact.ps1 `
-  -ArtifactPath C:\path\to\briosa-protocol-0.14.0-dev.2-sa-2024.1.0508.5.zip
+  -ArtifactPath C:\path\to\briosa-protocol-0.14.0-dev.4-sa-2024.1.0508.5.zip
 ```
 
 Never edit `src/Briosa.Client/Generated` or `protocol.lock.json` by hand.

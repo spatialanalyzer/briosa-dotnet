@@ -27,327 +27,384 @@ namespace Briosa.Client.Transport {
             "Cjhicmlvc2Evcm9ib3RfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVfb3Bl",
             "cmF0aW9ucy5wcm90bxIGYnJpb3NhGh9icmlvc2Evb3BlcmF0aW9uX291dGNv",
             "bWVzLnByb3RvGiRicmlvc2Evc3BhdGlhbF9hbmFseXplcl92YWx1ZXMucHJv",
-            "dG8imAEKIkFkZENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZVJlcXVlc3QSTAoh",
+            "dG8ilAIKIkFkZENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZVJlcXVlc3QSTAoh",
             "Y2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVfdG9fYWRkGAEgASgLMhwuYnJp",
-            "b3NhLkNvbGxlY3Rpb25PYmplY3ROYW1lSACIAQFCJAoiX2NhbGlicmF0aW9u",
-            "X2FwcGxpYW5jZV9ub2RlX3RvX2FkZCJTCiFBZGRDYWxpYnJhdGlvbkFwcGxp",
-            "YW5jZU5vZGVSZXN1bHQSLgoJZXhlY3V0aW9uGOgHIAEoCzIaLmJyaW9zYS5N",
-            "cEV4ZWN1dGlvbkRldGFpbHMinwEKN0NsZWFyQ2FsaWJyYXRpb25BcHBsaWFu",
-            "Y2VOb2RlVHJhcE1hbmFnZXJSZXF1ZXN0c1JlcXVlc3QSRQoaY2FsaWJyYXRp",
-            "b25fYXBwbGlhbmNlX25vZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9i",
-            "amVjdE5hbWVIAIgBAUIdChtfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGUi",
-            "aAo2Q2xlYXJDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVUcmFwTWFuYWdlclJl",
-            "cXVlc3RzUmVzdWx0Ei4KCWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBF",
-            "eGVjdXRpb25EZXRhaWxzIroBCjBDb25uZWN0RGlzY29ubmVjdENhbGlicmF0",
-            "aW9uQXBwbGlhbmNlTm9kZVJlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBwbGlh",
-            "bmNlX25vZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5hbWVI",
-            "AIgBARIUCgdjb25uZWN0GAIgASgISAGIAQFCHQobX2NhbGlicmF0aW9uX2Fw",
-            "cGxpYW5jZV9ub2RlQgoKCF9jb25uZWN0ImEKL0Nvbm5lY3REaXNjb25uZWN0",
-            "Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlUmVzdWx0Ei4KCWV4ZWN1dGlvbhjo",
-            "ByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxzIqEBCiVEZWxldGVD",
-            "YWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVSZXF1ZXN0Ek8KJGNhbGlicmF0aW9u",
-            "X2FwcGxpYW5jZV9ub2RlX3RvX2RlbGV0ZRgBIAEoCzIcLmJyaW9zYS5Db2xs",
-            "ZWN0aW9uT2JqZWN0TmFtZUgAiAEBQicKJV9jYWxpYnJhdGlvbl9hcHBsaWFu",
-            "Y2Vfbm9kZV90b19kZWxldGUiVgokRGVsZXRlQ2FsaWJyYXRpb25BcHBsaWFu",
-            "Y2VOb2RlUmVzdWx0Ei4KCWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBF",
-            "eGVjdXRpb25EZXRhaWxzIvMBCj9FbmFibGVEaXNhYmxlQ2FsaWJyYXRpb25B",
-            "cHBsaWFuY2VOb2RlSW5zdHJ1bWVudEF1dG9Qb2ludFJlcXVlc3QSRQoaY2Fs",
-            "aWJyYXRpb25fYXBwbGlhbmNlX25vZGUYASABKAsyHC5icmlvc2EuQ29sbGVj",
-            "dGlvbk9iamVjdE5hbWVIAIgBARIpChxlbmFibGVfaW5zdHJ1bWVudF9hdXRv",
-            "X3BvaW50GAIgASgISAGIAQFCHQobX2NhbGlicmF0aW9uX2FwcGxpYW5jZV9u",
-            "b2RlQh8KHV9lbmFibGVfaW5zdHJ1bWVudF9hdXRvX3BvaW50InAKPkVuYWJs",
-            "ZURpc2FibGVDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVJbnN0cnVtZW50QXV0",
-            "b1BvaW50UmVzdWx0Ei4KCWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBF",
-            "eGVjdXRpb25EZXRhaWxzIr8BCjdFbmFibGVEaXNhYmxlQ2FsaWJyYXRpb25B",
-            "cHBsaWFuY2VOb2RlVHJhcE1hbmFnZXJSZXF1ZXN0EkUKGmNhbGlicmF0aW9u",
-            "X2FwcGxpYW5jZV9ub2RlGAEgASgLMhwuYnJpb3NhLkNvbGxlY3Rpb25PYmpl",
-            "Y3ROYW1lSACIAQESEwoGZW5hYmxlGAIgASgISAGIAQFCHQobX2NhbGlicmF0",
-            "aW9uX2FwcGxpYW5jZV9ub2RlQgkKB19lbmFibGUiaAo2RW5hYmxlRGlzYWJs",
-            "ZUNhbGlicmF0aW9uQXBwbGlhbmNlTm9kZVRyYXBNYW5hZ2VyUmVzdWx0Ei4K",
-            "CWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxz",
-            "IsIBCiZHZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVEYXRhUmVxdWVzdBJF",
-            "ChpjYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZRgBIAEoCzIcLmJyaW9zYS5D",
-            "b2xsZWN0aW9uT2JqZWN0TmFtZUgAiAEBEh0KEHJlYWxfdmFsdWVfY291bnQY",
-            "AiABKAVIAYgBAUIdChtfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVCEwoR",
-            "X3JlYWxfdmFsdWVfY291bnQibAolR2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VO",
-            "b2RlRGF0YVJlc3VsdBITCgtyZWFsX3ZhbHVlcxgBIAMoARIuCglleGVjdXRp",
-            "b24Y6AcgASgLMhouYnJpb3NhLk1wRXhlY3V0aW9uRGV0YWlscyLCAQouR2V0",
-            "Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlSW50ZWdlclZhbHVlUmVxdWVzdBJF",
-            "ChpjYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZRgBIAEoCzIcLmJyaW9zYS5D",
-            "b2xsZWN0aW9uT2JqZWN0TmFtZUgAiAEBEhkKDGluZGV4X29mZnNldBgCIAEo",
-            "BUgBiAEBQh0KG19jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZUIPCg1faW5k",
-            "ZXhfb2Zmc2V0Io0BCi1HZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVJbnRl",
-            "Z2VyVmFsdWVSZXN1bHQSGgoNaW50ZWdlcl92YWx1ZRgBIAEoBUgAiAEBEi4K",
-            "CWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxz",
-            "QhAKDl9pbnRlZ2VyX3ZhbHVlIr8BCitHZXRDYWxpYnJhdGlvbkFwcGxpYW5j",
-            "ZU5vZGVSZWFsVmFsdWVSZXF1ZXN0EkUKGmNhbGlicmF0aW9uX2FwcGxpYW5j",
-            "ZV9ub2RlGAEgASgLMhwuYnJpb3NhLkNvbGxlY3Rpb25PYmplY3ROYW1lSACI",
-            "AQESGQoMaW5kZXhfb2Zmc2V0GAIgASgFSAGIAQFCHQobX2NhbGlicmF0aW9u",
-            "X2FwcGxpYW5jZV9ub2RlQg8KDV9pbmRleF9vZmZzZXQihAEKKkdldENhbGli",
-            "cmF0aW9uQXBwbGlhbmNlTm9kZVJlYWxWYWx1ZVJlc3VsdBIXCgpyZWFsX3Zh",
-            "bHVlGAEgASgBSACIAQESLgoJZXhlY3V0aW9uGOgHIAEoCzIaLmJyaW9zYS5N",
-            "cEV4ZWN1dGlvbkRldGFpbHNCDQoLX3JlYWxfdmFsdWUikAEKKEdldENhbGli",
-            "cmF0aW9uQXBwbGlhbmNlTm9kZVN0YXR1c1JlcXVlc3QSRQoaY2FsaWJyYXRp",
-            "b25fYXBwbGlhbmNlX25vZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9i",
-            "amVjdE5hbWVIAIgBAUIdChtfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGUi",
-            "5wEKJ0dldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZVN0YXR1c1Jlc3VsdBIh",
-            "ChRpbnN0cnVtZW50X2Nvbm5lY3RlZBgBIAEoCEgAiAEBEiwKH2NhbGlicmF0",
-            "aW9uX2FwcGxpYW5jZV9jb25uZWN0ZWQYAiABKAhIAYgBARIuCglleGVjdXRp",
-            "b24Y6AcgASgLMhouYnJpb3NhLk1wRXhlY3V0aW9uRGV0YWlsc0IXChVfaW5z",
-            "dHJ1bWVudF9jb25uZWN0ZWRCIgogX2NhbGlicmF0aW9uX2FwcGxpYW5jZV9j",
-            "b25uZWN0ZWQi+wEKP1NldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZUNhbGli",
-            "cmF0aW9uQXBwbGlhbmNlSXBBZGRyZXNzUmVxdWVzdBJFChpjYWxpYnJhdGlv",
-            "bl9hcHBsaWFuY2Vfbm9kZRgBIAEoCzIcLmJyaW9zYS5Db2xsZWN0aW9uT2Jq",
-            "ZWN0TmFtZUgAiAEBEi0KIGNhbGlicmF0aW9uX2FwcGxpYW5jZV9pcF9hZGRy",
-            "ZXNzGAIgASgJSAGIAQFCHQobX2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2Rl",
-            "QiMKIV9jYWxpYnJhdGlvbl9hcHBsaWFuY2VfaXBfYWRkcmVzcyJwCj5TZXRD",
-            "YWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVDYWxpYnJhdGlvbkFwcGxpYW5jZUlw",
-            "QWRkcmVzc1Jlc3VsdBIuCglleGVjdXRpb24Y6AcgASgLMhouYnJpb3NhLk1w",
-            "RXhlY3V0aW9uRGV0YWlscyKjAQomU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VO",
-            "b2RlRGF0YVJlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGUY",
-            "ASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5hbWVIAIgBARITCgty",
-            "ZWFsX3ZhbHVlcxgCIAMoAUIdChtfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25v",
-            "ZGUiVwolU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlRGF0YVJlc3VsdBIu",
-            "CglleGVjdXRpb24Y6AcgASgLMhouYnJpb3NhLk1wRXhlY3V0aW9uRGV0YWls",
-            "cyLbAQouU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlRGlzcGxheVJvYm90",
-            "UmVxdWVzdBJFChpjYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZRgBIAEoCzIc",
-            "LmJyaW9zYS5Db2xsZWN0aW9uT2JqZWN0TmFtZUgAiAEBEjQKCm1hY2hpbmVf",
-            "aWQYAiABKAsyGy5icmlvc2EuQ29sbGVjdGlvbk1hY2hpbmVJZEgBiAEBQh0K",
-            "G19jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZUINCgtfbWFjaGluZV9pZCJf",
-            "Ci1TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVEaXNwbGF5Um9ib3RSZXN1",
-            "bHQSLgoJZXhlY3V0aW9uGOgHIAEoCzIaLmJyaW9zYS5NcEV4ZWN1dGlvbkRl",
-            "dGFpbHMi3QEKNVNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZUluc3RydW1l",
-            "bnREd2VsbFRpbWVSZXF1ZXN0EkUKGmNhbGlicmF0aW9uX2FwcGxpYW5jZV9u",
-            "b2RlGAEgASgLMhwuYnJpb3NhLkNvbGxlY3Rpb25PYmplY3ROYW1lSACIAQES",
-            "IwoWbWVhc3VyZW1lbnRfZHdlbGxfdGltZRgCIAEoAUgBiAEBQh0KG19jYWxp",
-            "YnJhdGlvbl9hcHBsaWFuY2Vfbm9kZUIZChdfbWVhc3VyZW1lbnRfZHdlbGxf",
-            "dGltZSJmCjRTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVJbnN0cnVtZW50",
-            "RHdlbGxUaW1lUmVzdWx0Ei4KCWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2Eu",
-            "TXBFeGVjdXRpb25EZXRhaWxzItwBCixTZXRDYWxpYnJhdGlvbkFwcGxpYW5j",
-            "ZU5vZGVJbnN0cnVtZW50UmVxdWVzdBJFChpjYWxpYnJhdGlvbl9hcHBsaWFu",
-            "Y2Vfbm9kZRgBIAEoCzIcLmJyaW9zYS5Db2xsZWN0aW9uT2JqZWN0TmFtZUgA",
-            "iAEBEjcKCmluc3RydW1lbnQYAiABKAsyHi5icmlvc2EuQ29sbGVjdGlvbklu",
-            "c3RydW1lbnRJZEgBiAEBQh0KG19jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9k",
-            "ZUINCgtfaW5zdHJ1bWVudCJdCitTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5v",
-            "ZGVJbnN0cnVtZW50UmVzdWx0Ei4KCWV4ZWN1dGlvbhjoByABKAsyGi5icmlv",
-            "c2EuTXBFeGVjdXRpb25EZXRhaWxzIvABCi5TZXRDYWxpYnJhdGlvbkFwcGxp",
-            "YW5jZU5vZGVJbnRlZ2VyVmFsdWVSZXF1ZXN0EkUKGmNhbGlicmF0aW9uX2Fw",
-            "cGxpYW5jZV9ub2RlGAEgASgLMhwuYnJpb3NhLkNvbGxlY3Rpb25PYmplY3RO",
-            "YW1lSACIAQESGQoMaW5kZXhfb2Zmc2V0GAIgASgFSAGIAQESGgoNaW50ZWdl",
-            "cl92YWx1ZRgDIAEoBUgCiAEBQh0KG19jYWxpYnJhdGlvbl9hcHBsaWFuY2Vf",
-            "bm9kZUIPCg1faW5kZXhfb2Zmc2V0QhAKDl9pbnRlZ2VyX3ZhbHVlIl8KLVNl",
-            "dENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZUludGVnZXJWYWx1ZVJlc3VsdBIu",
-            "CglleGVjdXRpb24Y6AcgASgLMhouYnJpb3NhLk1wRXhlY3V0aW9uRGV0YWls",
-            "cyKCAgoyU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlTWVhc3VyZW1lbnRG",
-            "cmFtZVJlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGUYASAB",
-            "KAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5hbWVIAIgBARJGChttZWFz",
-            "dXJlbWVudF9yZWZlcmVuY2VfZnJhbWUYAiABKAsyHC5icmlvc2EuQ29sbGVj",
-            "dGlvbk9iamVjdE5hbWVIAYgBAUIdChtfY2FsaWJyYXRpb25fYXBwbGlhbmNl",
-            "X25vZGVCHgocX21lYXN1cmVtZW50X3JlZmVyZW5jZV9mcmFtZSJjCjFTZXRD",
-            "YWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVudEZyYW1lUmVzdWx0",
-            "Ei4KCWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRh",
-            "aWxzIoMCCjxTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVu",
-            "dE9mZnNldFRyYW5zZm9ybVJlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBwbGlh",
-            "bmNlX25vZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5hbWVI",
-            "AIgBARI8ChxtZWFzdXJlbWVudF9vZmZzZXRfdHJhbnNmb3JtGAIgASgLMhEu",
-            "YnJpb3NhLlRyYW5zZm9ybUgBiAEBQh0KG19jYWxpYnJhdGlvbl9hcHBsaWFu",
-            "Y2Vfbm9kZUIfCh1fbWVhc3VyZW1lbnRfb2Zmc2V0X3RyYW5zZm9ybSJtCjtT",
-            "ZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVudE9mZnNldFRy",
-            "YW5zZm9ybVJlc3VsdBIuCglleGVjdXRpb24Y6AcgASgLMhouYnJpb3NhLk1w",
-            "RXhlY3V0aW9uRGV0YWlscyLxAQo3U2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VO",
-            "b2RlTWVhc3VyZW1lbnRQb2ludEdyb3VwUmVxdWVzdBJFChpjYWxpYnJhdGlv",
-            "bl9hcHBsaWFuY2Vfbm9kZRgBIAEoCzIcLmJyaW9zYS5Db2xsZWN0aW9uT2Jq",
-            "ZWN0TmFtZUgAiAEBEjsKEHBvaW50X2dyb3VwX25hbWUYAiABKAsyHC5icmlv",
-            "c2EuQ29sbGVjdGlvbk9iamVjdE5hbWVIAYgBAUIdChtfY2FsaWJyYXRpb25f",
-            "YXBwbGlhbmNlX25vZGVCEwoRX3BvaW50X2dyb3VwX25hbWUiaAo2U2V0Q2Fs",
-            "aWJyYXRpb25BcHBsaWFuY2VOb2RlTWVhc3VyZW1lbnRQb2ludEdyb3VwUmVz",
+            "b3NhLkNvbGxlY3Rpb25PYmplY3ROYW1lSACIAQESTwomY2FsaWJyYXRpb25f",
+            "YXBwbGlhbmNlX25vZGVfdG9fYWRkX2l0ZW0YAiABKAsyGi5icmlvc2EuQ29s",
+            "bGVjdGlvbkl0ZW1OYW1lSAGIAQFCJAoiX2NhbGlicmF0aW9uX2FwcGxpYW5j",
+            "ZV9ub2RlX3RvX2FkZEIpCidfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVf",
+            "dG9fYWRkX2l0ZW0iUwohQWRkQ2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlUmVz",
             "dWx0Ei4KCWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25E",
-            "ZXRhaWxzItYBCjRTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJl",
-            "bWVudFByb2ZpbGVSZXF1ZXN0EkUKGmNhbGlicmF0aW9uX2FwcGxpYW5jZV9u",
-            "b2RlGAEgASgLMhwuYnJpb3NhLkNvbGxlY3Rpb25PYmplY3ROYW1lSACIAQES",
-            "IAoTbWVhc3VyZW1lbnRfcHJvZmlsZRgCIAEoCUgBiAEBQh0KG19jYWxpYnJh",
-            "dGlvbl9hcHBsaWFuY2Vfbm9kZUIWChRfbWVhc3VyZW1lbnRfcHJvZmlsZSJl",
-            "CjNTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVudFByb2Zp",
-            "bGVSZXN1bHQSLgoJZXhlY3V0aW9uGOgHIAEoCzIaLmJyaW9zYS5NcEV4ZWN1",
-            "dGlvbkRldGFpbHMi0wEKM1NldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZU1l",
-            "YXN1cmVtZW50VGFyZ2V0UmVxdWVzdBJFChpjYWxpYnJhdGlvbl9hcHBsaWFu",
-            "Y2Vfbm9kZRgBIAEoCzIcLmJyaW9zYS5Db2xsZWN0aW9uT2JqZWN0TmFtZUgA",
-            "iAEBEh8KEm1lYXN1cmVtZW50X3RhcmdldBgCIAEoCUgBiAEBQh0KG19jYWxp",
-            "YnJhdGlvbl9hcHBsaWFuY2Vfbm9kZUIVChNfbWVhc3VyZW1lbnRfdGFyZ2V0",
-            "ImQKMlNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZU1lYXN1cmVtZW50VGFy",
-            "Z2V0UmVzdWx0Ei4KCWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVj",
-            "dXRpb25EZXRhaWxzIucBCitTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVS",
+            "ZXRhaWxzIo0CCjdDbGVhckNhbGlicmF0aW9uQXBwbGlhbmNlTm9kZVRyYXBN",
+            "YW5hZ2VyUmVxdWVzdHNSZXF1ZXN0EkUKGmNhbGlicmF0aW9uX2FwcGxpYW5j",
+            "ZV9ub2RlGAEgASgLMhwuYnJpb3NhLkNvbGxlY3Rpb25PYmplY3ROYW1lSACI",
+            "AQESSAofY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVfaXRlbRgCIAEoCzIa",
+            "LmJyaW9zYS5Db2xsZWN0aW9uSXRlbU5hbWVIAYgBAUIdChtfY2FsaWJyYXRp",
+            "b25fYXBwbGlhbmNlX25vZGVCIgogX2NhbGlicmF0aW9uX2FwcGxpYW5jZV9u",
+            "b2RlX2l0ZW0iaAo2Q2xlYXJDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVUcmFw",
+            "TWFuYWdlclJlcXVlc3RzUmVzdWx0Ei4KCWV4ZWN1dGlvbhjoByABKAsyGi5i",
+            "cmlvc2EuTXBFeGVjdXRpb25EZXRhaWxzIqgCCjBDb25uZWN0RGlzY29ubmVj",
+            "dENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZVJlcXVlc3QSRQoaY2FsaWJyYXRp",
+            "b25fYXBwbGlhbmNlX25vZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9i",
+            "amVjdE5hbWVIAIgBARIUCgdjb25uZWN0GAIgASgISAGIAQESSAofY2FsaWJy",
+            "YXRpb25fYXBwbGlhbmNlX25vZGVfaXRlbRgDIAEoCzIaLmJyaW9zYS5Db2xs",
+            "ZWN0aW9uSXRlbU5hbWVIAogBAUIdChtfY2FsaWJyYXRpb25fYXBwbGlhbmNl",
+            "X25vZGVCCgoIX2Nvbm5lY3RCIgogX2NhbGlicmF0aW9uX2FwcGxpYW5jZV9u",
+            "b2RlX2l0ZW0iYQovQ29ubmVjdERpc2Nvbm5lY3RDYWxpYnJhdGlvbkFwcGxp",
+            "YW5jZU5vZGVSZXN1bHQSLgoJZXhlY3V0aW9uGOgHIAEoCzIaLmJyaW9zYS5N",
+            "cEV4ZWN1dGlvbkRldGFpbHMiowIKJURlbGV0ZUNhbGlicmF0aW9uQXBwbGlh",
+            "bmNlTm9kZVJlcXVlc3QSTwokY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVf",
+            "dG9fZGVsZXRlGAEgASgLMhwuYnJpb3NhLkNvbGxlY3Rpb25PYmplY3ROYW1l",
+            "SACIAQESUgopY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVfdG9fZGVsZXRl",
+            "X2l0ZW0YAiABKAsyGi5icmlvc2EuQ29sbGVjdGlvbkl0ZW1OYW1lSAGIAQFC",
+            "JwolX2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlX3RvX2RlbGV0ZUIsCipf",
+            "Y2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVfdG9fZGVsZXRlX2l0ZW0iVgok",
+            "RGVsZXRlQ2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlUmVzdWx0Ei4KCWV4ZWN1",
+            "dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxzIuECCj9F",
+            "bmFibGVEaXNhYmxlQ2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlSW5zdHJ1bWVu",
+            "dEF1dG9Qb2ludFJlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBwbGlhbmNlX25v",
+            "ZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5hbWVIAIgBARIp",
+            "ChxlbmFibGVfaW5zdHJ1bWVudF9hdXRvX3BvaW50GAIgASgISAGIAQESSAof",
+            "Y2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVfaXRlbRgDIAEoCzIaLmJyaW9z",
+            "YS5Db2xsZWN0aW9uSXRlbU5hbWVIAogBAUIdChtfY2FsaWJyYXRpb25fYXBw",
+            "bGlhbmNlX25vZGVCHwodX2VuYWJsZV9pbnN0cnVtZW50X2F1dG9fcG9pbnRC",
+            "IgogX2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlX2l0ZW0icAo+RW5hYmxl",
+            "RGlzYWJsZUNhbGlicmF0aW9uQXBwbGlhbmNlTm9kZUluc3RydW1lbnRBdXRv",
+            "UG9pbnRSZXN1bHQSLgoJZXhlY3V0aW9uGOgHIAEoCzIaLmJyaW9zYS5NcEV4",
+            "ZWN1dGlvbkRldGFpbHMirQIKN0VuYWJsZURpc2FibGVDYWxpYnJhdGlvbkFw",
+            "cGxpYW5jZU5vZGVUcmFwTWFuYWdlclJlcXVlc3QSRQoaY2FsaWJyYXRpb25f",
+            "YXBwbGlhbmNlX25vZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVj",
+            "dE5hbWVIAIgBARITCgZlbmFibGUYAiABKAhIAYgBARJICh9jYWxpYnJhdGlv",
+            "bl9hcHBsaWFuY2Vfbm9kZV9pdGVtGAMgASgLMhouYnJpb3NhLkNvbGxlY3Rp",
+            "b25JdGVtTmFtZUgCiAEBQh0KG19jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9k",
+            "ZUIJCgdfZW5hYmxlQiIKIF9jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZV9p",
+            "dGVtImgKNkVuYWJsZURpc2FibGVDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVU",
+            "cmFwTWFuYWdlclJlc3VsdBIuCglleGVjdXRpb24Y6AcgASgLMhouYnJpb3Nh",
+            "Lk1wRXhlY3V0aW9uRGV0YWlscyLCAQomR2V0Q2FsaWJyYXRpb25BcHBsaWFu",
+            "Y2VOb2RlRGF0YVJlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBwbGlhbmNlX25v",
+            "ZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5hbWVIAIgBARId",
+            "ChByZWFsX3ZhbHVlX2NvdW50GAIgASgFSAGIAQFCHQobX2NhbGlicmF0aW9u",
+            "X2FwcGxpYW5jZV9ub2RlQhMKEV9yZWFsX3ZhbHVlX2NvdW50ImwKJUdldENh",
+            "bGlicmF0aW9uQXBwbGlhbmNlTm9kZURhdGFSZXN1bHQSEwoLcmVhbF92YWx1",
+            "ZXMYASADKAESLgoJZXhlY3V0aW9uGOgHIAEoCzIaLmJyaW9zYS5NcEV4ZWN1",
+            "dGlvbkRldGFpbHMisAIKLkdldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZUlu",
+            "dGVnZXJWYWx1ZVJlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBwbGlhbmNlX25v",
+            "ZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5hbWVIAIgBARIZ",
+            "CgxpbmRleF9vZmZzZXQYAiABKAVIAYgBARJICh9jYWxpYnJhdGlvbl9hcHBs",
+            "aWFuY2Vfbm9kZV9pdGVtGAMgASgLMhouYnJpb3NhLkNvbGxlY3Rpb25JdGVt",
+            "TmFtZUgCiAEBQh0KG19jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZUIPCg1f",
+            "aW5kZXhfb2Zmc2V0QiIKIF9jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZV9p",
+            "dGVtIo0BCi1HZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVJbnRlZ2VyVmFs",
+            "dWVSZXN1bHQSGgoNaW50ZWdlcl92YWx1ZRgBIAEoBUgAiAEBEi4KCWV4ZWN1",
+            "dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxzQhAKDl9p",
+            "bnRlZ2VyX3ZhbHVlIq0CCitHZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVS",
             "ZWFsVmFsdWVSZXF1ZXN0EkUKGmNhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2Rl",
             "GAEgASgLMhwuYnJpb3NhLkNvbGxlY3Rpb25PYmplY3ROYW1lSACIAQESGQoM",
-            "aW5kZXhfb2Zmc2V0GAIgASgFSAGIAQESFwoKcmVhbF92YWx1ZRgDIAEoAUgC",
-            "iAEBQh0KG19jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZUIPCg1faW5kZXhf",
-            "b2Zmc2V0Qg0KC19yZWFsX3ZhbHVlIlwKKlNldENhbGlicmF0aW9uQXBwbGlh",
-            "bmNlTm9kZVJlYWxWYWx1ZVJlc3VsdBIuCglleGVjdXRpb24Y6AcgASgLMhou",
-            "YnJpb3NhLk1wRXhlY3V0aW9uRGV0YWlscyLMAQowU2V0Q2FsaWJyYXRpb25B",
-            "cHBsaWFuY2VOb2RlVHJhcHBpbmdOb2RlSWRSZXF1ZXN0EkUKGmNhbGlicmF0",
-            "aW9uX2FwcGxpYW5jZV9ub2RlGAEgASgLMhwuYnJpb3NhLkNvbGxlY3Rpb25P",
-            "YmplY3ROYW1lSACIAQESHQoQdHJhcHBpbmdfbm9kZV9pZBgCIAEoBUgBiAEB",
-            "Qh0KG19jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZUITChFfdHJhcHBpbmdf",
-            "bm9kZV9pZCJhCi9TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVUcmFwcGlu",
-            "Z05vZGVJZFJlc3VsdBIuCglleGVjdXRpb24Y6AcgASgLMhouYnJpb3NhLk1w",
-            "RXhlY3V0aW9uRGV0YWlscyKWAQouU2tpcENhbGlicmF0aW9uQXBwbGlhbmNl",
-            "Tm9kZU1lYXN1cmVtZW50UmVxdWVzdBJFChpjYWxpYnJhdGlvbl9hcHBsaWFu",
-            "Y2Vfbm9kZRgBIAEoCzIcLmJyaW9zYS5Db2xsZWN0aW9uT2JqZWN0TmFtZUgA",
-            "iAEBQh0KG19jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZSJfCi1Ta2lwQ2Fs",
-            "aWJyYXRpb25BcHBsaWFuY2VOb2RlTWVhc3VyZW1lbnRSZXN1bHQSLgoJZXhl",
-            "Y3V0aW9uGOgHIAEoCzIaLmJyaW9zYS5NcEV4ZWN1dGlvbkRldGFpbHMi9wEK",
-            "N1VwZGF0ZUNhbGlicmF0aW9uQXBwbGlhbmNlTm9kZURpc3BsYXlSb2JvdEpv",
-            "aW50c1JlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGUYASAB",
-            "KAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5hbWVIAIgBARIvCiJlbmFi",
-            "bGVfZGlzcGxheV9yb2JvdF9qb2ludF91cGRhdGVzGAIgASgISAGIAQFCHQob",
-            "X2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlQiUKI19lbmFibGVfZGlzcGxh",
-            "eV9yb2JvdF9qb2ludF91cGRhdGVzImgKNlVwZGF0ZUNhbGlicmF0aW9uQXBw",
-            "bGlhbmNlTm9kZURpc3BsYXlSb2JvdEpvaW50c1Jlc3VsdBIuCglleGVjdXRp",
-            "b24Y6AcgASgLMhouYnJpb3NhLk1wRXhlY3V0aW9uRGV0YWlsczL7HwonUm9i",
-            "b3RDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVPcGVyYXRpb25zEsIBCjVTZXRD",
-            "YWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVudE9mZnNldFRyYW5z",
-            "Zm9ybRJELmJyaW9zYS5TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFz",
-            "dXJlbWVudE9mZnNldFRyYW5zZm9ybVJlcXVlc3QaQy5icmlvc2EuU2V0Q2Fs",
-            "aWJyYXRpb25BcHBsaWFuY2VOb2RlTWVhc3VyZW1lbnRPZmZzZXRUcmFuc2Zv",
-            "cm1SZXN1bHQSswEKMEVuYWJsZURpc2FibGVDYWxpYnJhdGlvbkFwcGxpYW5j",
-            "ZU5vZGVUcmFwTWFuYWdlchI/LmJyaW9zYS5FbmFibGVEaXNhYmxlQ2FsaWJy",
-            "YXRpb25BcHBsaWFuY2VOb2RlVHJhcE1hbmFnZXJSZXF1ZXN0Gj4uYnJpb3Nh",
-            "LkVuYWJsZURpc2FibGVDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVUcmFwTWFu",
-            "YWdlclJlc3VsdBKYAQonU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlSW50",
-            "ZWdlclZhbHVlEjYuYnJpb3NhLlNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9k",
-            "ZUludGVnZXJWYWx1ZVJlcXVlc3QaNS5icmlvc2EuU2V0Q2FsaWJyYXRpb25B",
-            "cHBsaWFuY2VOb2RlSW50ZWdlclZhbHVlUmVzdWx0Ep4BCilTZXRDYWxpYnJh",
-            "dGlvbkFwcGxpYW5jZU5vZGVUcmFwcGluZ05vZGVJZBI4LmJyaW9zYS5TZXRD",
-            "YWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVUcmFwcGluZ05vZGVJZFJlcXVlc3Qa",
-            "Ny5icmlvc2EuU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlVHJhcHBpbmdO",
-            "b2RlSWRSZXN1bHQSywEKOFNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZUNh",
-            "bGlicmF0aW9uQXBwbGlhbmNlSXBBZGRyZXNzEkcuYnJpb3NhLlNldENhbGli",
-            "cmF0aW9uQXBwbGlhbmNlTm9kZUNhbGlicmF0aW9uQXBwbGlhbmNlSXBBZGRy",
-            "ZXNzUmVxdWVzdBpGLmJyaW9zYS5TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5v",
-            "ZGVDYWxpYnJhdGlvbkFwcGxpYW5jZUlwQWRkcmVzc1Jlc3VsdBKPAQokR2V0",
-            "Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlUmVhbFZhbHVlEjMuYnJpb3NhLkdl",
-            "dENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZVJlYWxWYWx1ZVJlcXVlc3QaMi5i",
-            "cmlvc2EuR2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlUmVhbFZhbHVlUmVz",
-            "dWx0EqQBCitTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVu",
-            "dEZyYW1lEjouYnJpb3NhLlNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZU1l",
-            "YXN1cmVtZW50RnJhbWVSZXF1ZXN0GjkuYnJpb3NhLlNldENhbGlicmF0aW9u",
-            "QXBwbGlhbmNlTm9kZU1lYXN1cmVtZW50RnJhbWVSZXN1bHQSmAEKJ1NraXBD",
-            "YWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVudBI2LmJyaW9zYS5T",
-            "a2lwQ2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlTWVhc3VyZW1lbnRSZXF1ZXN0",
-            "GjUuYnJpb3NhLlNraXBDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJl",
-            "bWVudFJlc3VsdBKzAQowU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlTWVh",
-            "c3VyZW1lbnRQb2ludEdyb3VwEj8uYnJpb3NhLlNldENhbGlicmF0aW9uQXBw",
-            "bGlhbmNlTm9kZU1lYXN1cmVtZW50UG9pbnRHcm91cFJlcXVlc3QaPi5icmlv",
-            "c2EuU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlTWVhc3VyZW1lbnRQb2lu",
-            "dEdyb3VwUmVzdWx0EoABCh9TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVE",
-            "YXRhEi4uYnJpb3NhLlNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZURhdGFS",
-            "ZXF1ZXN0Gi0uYnJpb3NhLlNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZURh",
-            "dGFSZXN1bHQSngEKKUNvbm5lY3REaXNjb25uZWN0Q2FsaWJyYXRpb25BcHBs",
-            "aWFuY2VOb2RlEjguYnJpb3NhLkNvbm5lY3REaXNjb25uZWN0Q2FsaWJyYXRp",
-            "b25BcHBsaWFuY2VOb2RlUmVxdWVzdBo3LmJyaW9zYS5Db25uZWN0RGlzY29u",
-            "bmVjdENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZVJlc3VsdBKGAQohR2V0Q2Fs",
-            "aWJyYXRpb25BcHBsaWFuY2VOb2RlU3RhdHVzEjAuYnJpb3NhLkdldENhbGli",
-            "cmF0aW9uQXBwbGlhbmNlTm9kZVN0YXR1c1JlcXVlc3QaLy5icmlvc2EuR2V0",
-            "Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlU3RhdHVzUmVzdWx0Eo8BCiRTZXRD",
-            "YWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVSZWFsVmFsdWUSMy5icmlvc2EuU2V0",
+            "aW5kZXhfb2Zmc2V0GAIgASgFSAGIAQESSAofY2FsaWJyYXRpb25fYXBwbGlh",
+            "bmNlX25vZGVfaXRlbRgDIAEoCzIaLmJyaW9zYS5Db2xsZWN0aW9uSXRlbU5h",
+            "bWVIAogBAUIdChtfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVCDwoNX2lu",
+            "ZGV4X29mZnNldEIiCiBfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVfaXRl",
+            "bSKEAQoqR2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlUmVhbFZhbHVlUmVz",
+            "dWx0EhcKCnJlYWxfdmFsdWUYASABKAFIAIgBARIuCglleGVjdXRpb24Y6Acg",
+            "ASgLMhouYnJpb3NhLk1wRXhlY3V0aW9uRGV0YWlsc0INCgtfcmVhbF92YWx1",
+            "ZSL+AQooR2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlU3RhdHVzUmVxdWVz",
+            "dBJFChpjYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZRgBIAEoCzIcLmJyaW9z",
+            "YS5Db2xsZWN0aW9uT2JqZWN0TmFtZUgAiAEBEkgKH2NhbGlicmF0aW9uX2Fw",
+            "cGxpYW5jZV9ub2RlX2l0ZW0YAiABKAsyGi5icmlvc2EuQ29sbGVjdGlvbkl0",
+            "ZW1OYW1lSAGIAQFCHQobX2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlQiIK",
+            "IF9jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZV9pdGVtIucBCidHZXRDYWxp",
+            "YnJhdGlvbkFwcGxpYW5jZU5vZGVTdGF0dXNSZXN1bHQSIQoUaW5zdHJ1bWVu",
+            "dF9jb25uZWN0ZWQYASABKAhIAIgBARIsCh9jYWxpYnJhdGlvbl9hcHBsaWFu",
+            "Y2VfY29ubmVjdGVkGAIgASgISAGIAQESLgoJZXhlY3V0aW9uGOgHIAEoCzIa",
+            "LmJyaW9zYS5NcEV4ZWN1dGlvbkRldGFpbHNCFwoVX2luc3RydW1lbnRfY29u",
+            "bmVjdGVkQiIKIF9jYWxpYnJhdGlvbl9hcHBsaWFuY2VfY29ubmVjdGVkIukC",
+            "Cj9TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVDYWxpYnJhdGlvbkFwcGxp",
+            "YW5jZUlwQWRkcmVzc1JlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBwbGlhbmNl",
+            "X25vZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5hbWVIAIgB",
+            "ARItCiBjYWxpYnJhdGlvbl9hcHBsaWFuY2VfaXBfYWRkcmVzcxgCIAEoCUgB",
+            "iAEBEkgKH2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlX2l0ZW0YAyABKAsy",
+            "Gi5icmlvc2EuQ29sbGVjdGlvbkl0ZW1OYW1lSAKIAQFCHQobX2NhbGlicmF0",
+            "aW9uX2FwcGxpYW5jZV9ub2RlQiMKIV9jYWxpYnJhdGlvbl9hcHBsaWFuY2Vf",
+            "aXBfYWRkcmVzc0IiCiBfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVfaXRl",
+            "bSJwCj5TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVDYWxpYnJhdGlvbkFw",
+            "cGxpYW5jZUlwQWRkcmVzc1Jlc3VsdBIuCglleGVjdXRpb24Y6AcgASgLMhou",
+            "YnJpb3NhLk1wRXhlY3V0aW9uRGV0YWlscyKjAQomU2V0Q2FsaWJyYXRpb25B",
+            "cHBsaWFuY2VOb2RlRGF0YVJlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBwbGlh",
+            "bmNlX25vZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5hbWVI",
+            "AIgBARITCgtyZWFsX3ZhbHVlcxgCIAMoAUIdChtfY2FsaWJyYXRpb25fYXBw",
+            "bGlhbmNlX25vZGUiVwolU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlRGF0",
+            "YVJlc3VsdBIuCglleGVjdXRpb24Y6AcgASgLMhouYnJpb3NhLk1wRXhlY3V0",
+            "aW9uRGV0YWlscyLJAgouU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlRGlz",
+            "cGxheVJvYm90UmVxdWVzdBJFChpjYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9k",
+            "ZRgBIAEoCzIcLmJyaW9zYS5Db2xsZWN0aW9uT2JqZWN0TmFtZUgAiAEBEjQK",
+            "Cm1hY2hpbmVfaWQYAiABKAsyGy5icmlvc2EuQ29sbGVjdGlvbk1hY2hpbmVJ",
+            "ZEgBiAEBEkgKH2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlX2l0ZW0YAyAB",
+            "KAsyGi5icmlvc2EuQ29sbGVjdGlvbkl0ZW1OYW1lSAKIAQFCHQobX2NhbGli",
+            "cmF0aW9uX2FwcGxpYW5jZV9ub2RlQg0KC19tYWNoaW5lX2lkQiIKIF9jYWxp",
+            "YnJhdGlvbl9hcHBsaWFuY2Vfbm9kZV9pdGVtIl8KLVNldENhbGlicmF0aW9u",
+            "QXBwbGlhbmNlTm9kZURpc3BsYXlSb2JvdFJlc3VsdBIuCglleGVjdXRpb24Y",
+            "6AcgASgLMhouYnJpb3NhLk1wRXhlY3V0aW9uRGV0YWlscyLLAgo1U2V0Q2Fs",
+            "aWJyYXRpb25BcHBsaWFuY2VOb2RlSW5zdHJ1bWVudER3ZWxsVGltZVJlcXVl",
+            "c3QSRQoaY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGUYASABKAsyHC5icmlv",
+            "c2EuQ29sbGVjdGlvbk9iamVjdE5hbWVIAIgBARIjChZtZWFzdXJlbWVudF9k",
+            "d2VsbF90aW1lGAIgASgBSAGIAQESSAofY2FsaWJyYXRpb25fYXBwbGlhbmNl",
+            "X25vZGVfaXRlbRgDIAEoCzIaLmJyaW9zYS5Db2xsZWN0aW9uSXRlbU5hbWVI",
+            "AogBAUIdChtfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVCGQoXX21lYXN1",
+            "cmVtZW50X2R3ZWxsX3RpbWVCIgogX2NhbGlicmF0aW9uX2FwcGxpYW5jZV9u",
+            "b2RlX2l0ZW0iZgo0U2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlSW5zdHJ1",
+            "bWVudER3ZWxsVGltZVJlc3VsdBIuCglleGVjdXRpb24Y6AcgASgLMhouYnJp",
+            "b3NhLk1wRXhlY3V0aW9uRGV0YWlscyLKAgosU2V0Q2FsaWJyYXRpb25BcHBs",
+            "aWFuY2VOb2RlSW5zdHJ1bWVudFJlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBw",
+            "bGlhbmNlX25vZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5h",
+            "bWVIAIgBARI3CgppbnN0cnVtZW50GAIgASgLMh4uYnJpb3NhLkNvbGxlY3Rp",
+            "b25JbnN0cnVtZW50SWRIAYgBARJICh9jYWxpYnJhdGlvbl9hcHBsaWFuY2Vf",
+            "bm9kZV9pdGVtGAMgASgLMhouYnJpb3NhLkNvbGxlY3Rpb25JdGVtTmFtZUgC",
+            "iAEBQh0KG19jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZUINCgtfaW5zdHJ1",
+            "bWVudEIiCiBfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVfaXRlbSJdCitT",
+            "ZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVJbnN0cnVtZW50UmVzdWx0Ei4K",
+            "CWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxz",
+            "It4CCi5TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVJbnRlZ2VyVmFsdWVS",
+            "ZXF1ZXN0EkUKGmNhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlGAEgASgLMhwu",
+            "YnJpb3NhLkNvbGxlY3Rpb25PYmplY3ROYW1lSACIAQESGQoMaW5kZXhfb2Zm",
+            "c2V0GAIgASgFSAGIAQESGgoNaW50ZWdlcl92YWx1ZRgDIAEoBUgCiAEBEkgK",
+            "H2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlX2l0ZW0YBCABKAsyGi5icmlv",
+            "c2EuQ29sbGVjdGlvbkl0ZW1OYW1lSAOIAQFCHQobX2NhbGlicmF0aW9uX2Fw",
+            "cGxpYW5jZV9ub2RlQg8KDV9pbmRleF9vZmZzZXRCEAoOX2ludGVnZXJfdmFs",
+            "dWVCIgogX2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlX2l0ZW0iXwotU2V0",
+            "Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlSW50ZWdlclZhbHVlUmVzdWx0Ei4K",
+            "CWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxz",
+            "IvACCjJTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVudEZy",
+            "YW1lUmVxdWVzdBJFChpjYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZRgBIAEo",
+            "CzIcLmJyaW9zYS5Db2xsZWN0aW9uT2JqZWN0TmFtZUgAiAEBEkYKG21lYXN1",
+            "cmVtZW50X3JlZmVyZW5jZV9mcmFtZRgCIAEoCzIcLmJyaW9zYS5Db2xsZWN0",
+            "aW9uT2JqZWN0TmFtZUgBiAEBEkgKH2NhbGlicmF0aW9uX2FwcGxpYW5jZV9u",
+            "b2RlX2l0ZW0YAyABKAsyGi5icmlvc2EuQ29sbGVjdGlvbkl0ZW1OYW1lSAKI",
+            "AQFCHQobX2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlQh4KHF9tZWFzdXJl",
+            "bWVudF9yZWZlcmVuY2VfZnJhbWVCIgogX2NhbGlicmF0aW9uX2FwcGxpYW5j",
+            "ZV9ub2RlX2l0ZW0iYwoxU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlTWVh",
+            "c3VyZW1lbnRGcmFtZVJlc3VsdBIuCglleGVjdXRpb24Y6AcgASgLMhouYnJp",
+            "b3NhLk1wRXhlY3V0aW9uRGV0YWlscyLxAgo8U2V0Q2FsaWJyYXRpb25BcHBs",
+            "aWFuY2VOb2RlTWVhc3VyZW1lbnRPZmZzZXRUcmFuc2Zvcm1SZXF1ZXN0EkUK",
+            "GmNhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlGAEgASgLMhwuYnJpb3NhLkNv",
+            "bGxlY3Rpb25PYmplY3ROYW1lSACIAQESPAocbWVhc3VyZW1lbnRfb2Zmc2V0",
+            "X3RyYW5zZm9ybRgCIAEoCzIRLmJyaW9zYS5UcmFuc2Zvcm1IAYgBARJICh9j",
+            "YWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZV9pdGVtGAMgASgLMhouYnJpb3Nh",
+            "LkNvbGxlY3Rpb25JdGVtTmFtZUgCiAEBQh0KG19jYWxpYnJhdGlvbl9hcHBs",
+            "aWFuY2Vfbm9kZUIfCh1fbWVhc3VyZW1lbnRfb2Zmc2V0X3RyYW5zZm9ybUIi",
+            "CiBfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVfaXRlbSJtCjtTZXRDYWxp",
+            "YnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVudE9mZnNldFRyYW5zZm9y",
+            "bVJlc3VsdBIuCglleGVjdXRpb24Y6AcgASgLMhouYnJpb3NhLk1wRXhlY3V0",
+            "aW9uRGV0YWlscyLfAgo3U2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlTWVh",
+            "c3VyZW1lbnRQb2ludEdyb3VwUmVxdWVzdBJFChpjYWxpYnJhdGlvbl9hcHBs",
+            "aWFuY2Vfbm9kZRgBIAEoCzIcLmJyaW9zYS5Db2xsZWN0aW9uT2JqZWN0TmFt",
+            "ZUgAiAEBEjsKEHBvaW50X2dyb3VwX25hbWUYAiABKAsyHC5icmlvc2EuQ29s",
+            "bGVjdGlvbk9iamVjdE5hbWVIAYgBARJICh9jYWxpYnJhdGlvbl9hcHBsaWFu",
+            "Y2Vfbm9kZV9pdGVtGAMgASgLMhouYnJpb3NhLkNvbGxlY3Rpb25JdGVtTmFt",
+            "ZUgCiAEBQh0KG19jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZUITChFfcG9p",
+            "bnRfZ3JvdXBfbmFtZUIiCiBfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVf",
+            "aXRlbSJoCjZTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVu",
+            "dFBvaW50R3JvdXBSZXN1bHQSLgoJZXhlY3V0aW9uGOgHIAEoCzIaLmJyaW9z",
+            "YS5NcEV4ZWN1dGlvbkRldGFpbHMixAIKNFNldENhbGlicmF0aW9uQXBwbGlh",
+            "bmNlTm9kZU1lYXN1cmVtZW50UHJvZmlsZVJlcXVlc3QSRQoaY2FsaWJyYXRp",
+            "b25fYXBwbGlhbmNlX25vZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9i",
+            "amVjdE5hbWVIAIgBARIgChNtZWFzdXJlbWVudF9wcm9maWxlGAIgASgJSAGI",
+            "AQESSAofY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVfaXRlbRgDIAEoCzIa",
+            "LmJyaW9zYS5Db2xsZWN0aW9uSXRlbU5hbWVIAogBAUIdChtfY2FsaWJyYXRp",
+            "b25fYXBwbGlhbmNlX25vZGVCFgoUX21lYXN1cmVtZW50X3Byb2ZpbGVCIgog",
+            "X2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlX2l0ZW0iZQozU2V0Q2FsaWJy",
+            "YXRpb25BcHBsaWFuY2VOb2RlTWVhc3VyZW1lbnRQcm9maWxlUmVzdWx0Ei4K",
+            "CWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxz",
+            "IsECCjNTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVudFRh",
+            "cmdldFJlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGUYASAB",
+            "KAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5hbWVIAIgBARIfChJtZWFz",
+            "dXJlbWVudF90YXJnZXQYAiABKAlIAYgBARJICh9jYWxpYnJhdGlvbl9hcHBs",
+            "aWFuY2Vfbm9kZV9pdGVtGAMgASgLMhouYnJpb3NhLkNvbGxlY3Rpb25JdGVt",
+            "TmFtZUgCiAEBQh0KG19jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZUIVChNf",
+            "bWVhc3VyZW1lbnRfdGFyZ2V0QiIKIF9jYWxpYnJhdGlvbl9hcHBsaWFuY2Vf",
+            "bm9kZV9pdGVtImQKMlNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZU1lYXN1",
+            "cmVtZW50VGFyZ2V0UmVzdWx0Ei4KCWV4ZWN1dGlvbhjoByABKAsyGi5icmlv",
+            "c2EuTXBFeGVjdXRpb25EZXRhaWxzItUCCitTZXRDYWxpYnJhdGlvbkFwcGxp",
+            "YW5jZU5vZGVSZWFsVmFsdWVSZXF1ZXN0EkUKGmNhbGlicmF0aW9uX2FwcGxp",
+            "YW5jZV9ub2RlGAEgASgLMhwuYnJpb3NhLkNvbGxlY3Rpb25PYmplY3ROYW1l",
+            "SACIAQESGQoMaW5kZXhfb2Zmc2V0GAIgASgFSAGIAQESFwoKcmVhbF92YWx1",
+            "ZRgDIAEoAUgCiAEBEkgKH2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlX2l0",
+            "ZW0YBCABKAsyGi5icmlvc2EuQ29sbGVjdGlvbkl0ZW1OYW1lSAOIAQFCHQob",
+            "X2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2RlQg8KDV9pbmRleF9vZmZzZXRC",
+            "DQoLX3JlYWxfdmFsdWVCIgogX2NhbGlicmF0aW9uX2FwcGxpYW5jZV9ub2Rl",
+            "X2l0ZW0iXAoqU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlUmVhbFZhbHVl",
+            "UmVzdWx0Ei4KCWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRp",
+            "b25EZXRhaWxzIroCCjBTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVUcmFw",
+            "cGluZ05vZGVJZFJlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBwbGlhbmNlX25v",
+            "ZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5hbWVIAIgBARId",
+            "ChB0cmFwcGluZ19ub2RlX2lkGAIgASgFSAGIAQESSAofY2FsaWJyYXRpb25f",
+            "YXBwbGlhbmNlX25vZGVfaXRlbRgDIAEoCzIaLmJyaW9zYS5Db2xsZWN0aW9u",
+            "SXRlbU5hbWVIAogBAUIdChtfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVC",
+            "EwoRX3RyYXBwaW5nX25vZGVfaWRCIgogX2NhbGlicmF0aW9uX2FwcGxpYW5j",
+            "ZV9ub2RlX2l0ZW0iYQovU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlVHJh",
+            "cHBpbmdOb2RlSWRSZXN1bHQSLgoJZXhlY3V0aW9uGOgHIAEoCzIaLmJyaW9z",
+            "YS5NcEV4ZWN1dGlvbkRldGFpbHMihAIKLlNraXBDYWxpYnJhdGlvbkFwcGxp",
+            "YW5jZU5vZGVNZWFzdXJlbWVudFJlcXVlc3QSRQoaY2FsaWJyYXRpb25fYXBw",
+            "bGlhbmNlX25vZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5h",
+            "bWVIAIgBARJICh9jYWxpYnJhdGlvbl9hcHBsaWFuY2Vfbm9kZV9pdGVtGAIg",
+            "ASgLMhouYnJpb3NhLkNvbGxlY3Rpb25JdGVtTmFtZUgBiAEBQh0KG19jYWxp",
+            "YnJhdGlvbl9hcHBsaWFuY2Vfbm9kZUIiCiBfY2FsaWJyYXRpb25fYXBwbGlh",
+            "bmNlX25vZGVfaXRlbSJfCi1Ta2lwQ2FsaWJyYXRpb25BcHBsaWFuY2VOb2Rl",
+            "TWVhc3VyZW1lbnRSZXN1bHQSLgoJZXhlY3V0aW9uGOgHIAEoCzIaLmJyaW9z",
+            "YS5NcEV4ZWN1dGlvbkRldGFpbHMi5QIKN1VwZGF0ZUNhbGlicmF0aW9uQXBw",
+            "bGlhbmNlTm9kZURpc3BsYXlSb2JvdEpvaW50c1JlcXVlc3QSRQoaY2FsaWJy",
+            "YXRpb25fYXBwbGlhbmNlX25vZGUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlv",
+            "bk9iamVjdE5hbWVIAIgBARIvCiJlbmFibGVfZGlzcGxheV9yb2JvdF9qb2lu",
+            "dF91cGRhdGVzGAIgASgISAGIAQESSAofY2FsaWJyYXRpb25fYXBwbGlhbmNl",
+            "X25vZGVfaXRlbRgDIAEoCzIaLmJyaW9zYS5Db2xsZWN0aW9uSXRlbU5hbWVI",
+            "AogBAUIdChtfY2FsaWJyYXRpb25fYXBwbGlhbmNlX25vZGVCJQojX2VuYWJs",
+            "ZV9kaXNwbGF5X3JvYm90X2pvaW50X3VwZGF0ZXNCIgogX2NhbGlicmF0aW9u",
+            "X2FwcGxpYW5jZV9ub2RlX2l0ZW0iaAo2VXBkYXRlQ2FsaWJyYXRpb25BcHBs",
+            "aWFuY2VOb2RlRGlzcGxheVJvYm90Sm9pbnRzUmVzdWx0Ei4KCWV4ZWN1dGlv",
+            "bhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxzMvsfCidSb2Jv",
+            "dENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZU9wZXJhdGlvbnMSwgEKNVNldENh",
+            "bGlicmF0aW9uQXBwbGlhbmNlTm9kZU1lYXN1cmVtZW50T2Zmc2V0VHJhbnNm",
+            "b3JtEkQuYnJpb3NhLlNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZU1lYXN1",
+            "cmVtZW50T2Zmc2V0VHJhbnNmb3JtUmVxdWVzdBpDLmJyaW9zYS5TZXRDYWxp",
+            "YnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVudE9mZnNldFRyYW5zZm9y",
+            "bVJlc3VsdBKzAQowRW5hYmxlRGlzYWJsZUNhbGlicmF0aW9uQXBwbGlhbmNl",
+            "Tm9kZVRyYXBNYW5hZ2VyEj8uYnJpb3NhLkVuYWJsZURpc2FibGVDYWxpYnJh",
+            "dGlvbkFwcGxpYW5jZU5vZGVUcmFwTWFuYWdlclJlcXVlc3QaPi5icmlvc2Eu",
+            "RW5hYmxlRGlzYWJsZUNhbGlicmF0aW9uQXBwbGlhbmNlTm9kZVRyYXBNYW5h",
+            "Z2VyUmVzdWx0EpgBCidTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVJbnRl",
+            "Z2VyVmFsdWUSNi5icmlvc2EuU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2Rl",
+            "SW50ZWdlclZhbHVlUmVxdWVzdBo1LmJyaW9zYS5TZXRDYWxpYnJhdGlvbkFw",
+            "cGxpYW5jZU5vZGVJbnRlZ2VyVmFsdWVSZXN1bHQSngEKKVNldENhbGlicmF0",
+            "aW9uQXBwbGlhbmNlTm9kZVRyYXBwaW5nTm9kZUlkEjguYnJpb3NhLlNldENh",
+            "bGlicmF0aW9uQXBwbGlhbmNlTm9kZVRyYXBwaW5nTm9kZUlkUmVxdWVzdBo3",
+            "LmJyaW9zYS5TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVUcmFwcGluZ05v",
+            "ZGVJZFJlc3VsdBLLAQo4U2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlQ2Fs",
+            "aWJyYXRpb25BcHBsaWFuY2VJcEFkZHJlc3MSRy5icmlvc2EuU2V0Q2FsaWJy",
+            "YXRpb25BcHBsaWFuY2VOb2RlQ2FsaWJyYXRpb25BcHBsaWFuY2VJcEFkZHJl",
+            "c3NSZXF1ZXN0GkYuYnJpb3NhLlNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9k",
+            "ZUNhbGlicmF0aW9uQXBwbGlhbmNlSXBBZGRyZXNzUmVzdWx0Eo8BCiRHZXRD",
+            "YWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVSZWFsVmFsdWUSMy5icmlvc2EuR2V0",
             "Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlUmVhbFZhbHVlUmVxdWVzdBoyLmJy",
-            "aW9zYS5TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVSZWFsVmFsdWVSZXN1",
-            "bHQSfQoeRGVsZXRlQ2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlEi0uYnJpb3Nh",
-            "LkRlbGV0ZUNhbGlicmF0aW9uQXBwbGlhbmNlTm9kZVJlcXVlc3QaLC5icmlv",
-            "c2EuRGVsZXRlQ2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlUmVzdWx0ErMBCjBV",
-            "cGRhdGVDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVEaXNwbGF5Um9ib3RKb2lu",
-            "dHMSPy5icmlvc2EuVXBkYXRlQ2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlRGlz",
-            "cGxheVJvYm90Sm9pbnRzUmVxdWVzdBo+LmJyaW9zYS5VcGRhdGVDYWxpYnJh",
-            "dGlvbkFwcGxpYW5jZU5vZGVEaXNwbGF5Um9ib3RKb2ludHNSZXN1bHQSgAEK",
-            "H0dldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZURhdGESLi5icmlvc2EuR2V0",
-            "Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlRGF0YVJlcXVlc3QaLS5icmlvc2Eu",
-            "R2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlRGF0YVJlc3VsdBKSAQolU2V0",
-            "Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlSW5zdHJ1bWVudBI0LmJyaW9zYS5T",
-            "ZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVJbnN0cnVtZW50UmVxdWVzdBoz",
-            "LmJyaW9zYS5TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVJbnN0cnVtZW50",
-            "UmVzdWx0EqoBCi1TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJl",
-            "bWVudFByb2ZpbGUSPC5icmlvc2EuU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VO",
-            "b2RlTWVhc3VyZW1lbnRQcm9maWxlUmVxdWVzdBo7LmJyaW9zYS5TZXRDYWxp",
-            "YnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVudFByb2ZpbGVSZXN1bHQS",
-            "dAobQWRkQ2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlEiouYnJpb3NhLkFkZENh",
-            "bGlicmF0aW9uQXBwbGlhbmNlTm9kZVJlcXVlc3QaKS5icmlvc2EuQWRkQ2Fs",
-            "aWJyYXRpb25BcHBsaWFuY2VOb2RlUmVzdWx0EpgBCidHZXRDYWxpYnJhdGlv",
-            "bkFwcGxpYW5jZU5vZGVJbnRlZ2VyVmFsdWUSNi5icmlvc2EuR2V0Q2FsaWJy",
-            "YXRpb25BcHBsaWFuY2VOb2RlSW50ZWdlclZhbHVlUmVxdWVzdBo1LmJyaW9z",
-            "YS5HZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVJbnRlZ2VyVmFsdWVSZXN1",
-            "bHQSrQEKLlNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZUluc3RydW1lbnRE",
-            "d2VsbFRpbWUSPS5icmlvc2EuU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2Rl",
-            "SW5zdHJ1bWVudER3ZWxsVGltZVJlcXVlc3QaPC5icmlvc2EuU2V0Q2FsaWJy",
-            "YXRpb25BcHBsaWFuY2VOb2RlSW5zdHJ1bWVudER3ZWxsVGltZVJlc3VsdBLL",
-            "AQo4RW5hYmxlRGlzYWJsZUNhbGlicmF0aW9uQXBwbGlhbmNlTm9kZUluc3Ry",
-            "dW1lbnRBdXRvUG9pbnQSRy5icmlvc2EuRW5hYmxlRGlzYWJsZUNhbGlicmF0",
-            "aW9uQXBwbGlhbmNlTm9kZUluc3RydW1lbnRBdXRvUG9pbnRSZXF1ZXN0GkYu",
-            "YnJpb3NhLkVuYWJsZURpc2FibGVDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVJ",
-            "bnN0cnVtZW50QXV0b1BvaW50UmVzdWx0EqcBCixTZXRDYWxpYnJhdGlvbkFw",
-            "cGxpYW5jZU5vZGVNZWFzdXJlbWVudFRhcmdldBI7LmJyaW9zYS5TZXRDYWxp",
-            "YnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVudFRhcmdldFJlcXVlc3Qa",
-            "Oi5icmlvc2EuU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlTWVhc3VyZW1l",
-            "bnRUYXJnZXRSZXN1bHQSswEKMENsZWFyQ2FsaWJyYXRpb25BcHBsaWFuY2VO",
-            "b2RlVHJhcE1hbmFnZXJSZXF1ZXN0cxI/LmJyaW9zYS5DbGVhckNhbGlicmF0",
-            "aW9uQXBwbGlhbmNlTm9kZVRyYXBNYW5hZ2VyUmVxdWVzdHNSZXF1ZXN0Gj4u",
-            "YnJpb3NhLkNsZWFyQ2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlVHJhcE1hbmFn",
-            "ZXJSZXF1ZXN0c1Jlc3VsdBKYAQonU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VO",
-            "b2RlRGlzcGxheVJvYm90EjYuYnJpb3NhLlNldENhbGlicmF0aW9uQXBwbGlh",
-            "bmNlTm9kZURpc3BsYXlSb2JvdFJlcXVlc3QaNS5icmlvc2EuU2V0Q2FsaWJy",
-            "YXRpb25BcHBsaWFuY2VOb2RlRGlzcGxheVJvYm90UmVzdWx0QgmqAgZCcmlv",
-            "c2FiBnByb3RvMw=="));
+            "aW9zYS5HZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVSZWFsVmFsdWVSZXN1",
+            "bHQSpAEKK1NldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZU1lYXN1cmVtZW50",
+            "RnJhbWUSOi5icmlvc2EuU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlTWVh",
+            "c3VyZW1lbnRGcmFtZVJlcXVlc3QaOS5icmlvc2EuU2V0Q2FsaWJyYXRpb25B",
+            "cHBsaWFuY2VOb2RlTWVhc3VyZW1lbnRGcmFtZVJlc3VsdBKYAQonU2tpcENh",
+            "bGlicmF0aW9uQXBwbGlhbmNlTm9kZU1lYXN1cmVtZW50EjYuYnJpb3NhLlNr",
+            "aXBDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVudFJlcXVlc3Qa",
+            "NS5icmlvc2EuU2tpcENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZU1lYXN1cmVt",
+            "ZW50UmVzdWx0ErMBCjBTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFz",
+            "dXJlbWVudFBvaW50R3JvdXASPy5icmlvc2EuU2V0Q2FsaWJyYXRpb25BcHBs",
+            "aWFuY2VOb2RlTWVhc3VyZW1lbnRQb2ludEdyb3VwUmVxdWVzdBo+LmJyaW9z",
+            "YS5TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVudFBvaW50",
+            "R3JvdXBSZXN1bHQSgAEKH1NldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZURh",
+            "dGESLi5icmlvc2EuU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlRGF0YVJl",
+            "cXVlc3QaLS5icmlvc2EuU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlRGF0",
+            "YVJlc3VsdBKeAQopQ29ubmVjdERpc2Nvbm5lY3RDYWxpYnJhdGlvbkFwcGxp",
+            "YW5jZU5vZGUSOC5icmlvc2EuQ29ubmVjdERpc2Nvbm5lY3RDYWxpYnJhdGlv",
+            "bkFwcGxpYW5jZU5vZGVSZXF1ZXN0GjcuYnJpb3NhLkNvbm5lY3REaXNjb25u",
+            "ZWN0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlUmVzdWx0EoYBCiFHZXRDYWxp",
+            "YnJhdGlvbkFwcGxpYW5jZU5vZGVTdGF0dXMSMC5icmlvc2EuR2V0Q2FsaWJy",
+            "YXRpb25BcHBsaWFuY2VOb2RlU3RhdHVzUmVxdWVzdBovLmJyaW9zYS5HZXRD",
+            "YWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVTdGF0dXNSZXN1bHQSjwEKJFNldENh",
+            "bGlicmF0aW9uQXBwbGlhbmNlTm9kZVJlYWxWYWx1ZRIzLmJyaW9zYS5TZXRD",
+            "YWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVSZWFsVmFsdWVSZXF1ZXN0GjIuYnJp",
+            "b3NhLlNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZVJlYWxWYWx1ZVJlc3Vs",
+            "dBJ9Ch5EZWxldGVDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGUSLS5icmlvc2Eu",
+            "RGVsZXRlQ2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlUmVxdWVzdBosLmJyaW9z",
+            "YS5EZWxldGVDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVSZXN1bHQSswEKMFVw",
+            "ZGF0ZUNhbGlicmF0aW9uQXBwbGlhbmNlTm9kZURpc3BsYXlSb2JvdEpvaW50",
+            "cxI/LmJyaW9zYS5VcGRhdGVDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVEaXNw",
+            "bGF5Um9ib3RKb2ludHNSZXF1ZXN0Gj4uYnJpb3NhLlVwZGF0ZUNhbGlicmF0",
+            "aW9uQXBwbGlhbmNlTm9kZURpc3BsYXlSb2JvdEpvaW50c1Jlc3VsdBKAAQof",
+            "R2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlRGF0YRIuLmJyaW9zYS5HZXRD",
+            "YWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVEYXRhUmVxdWVzdBotLmJyaW9zYS5H",
+            "ZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVEYXRhUmVzdWx0EpIBCiVTZXRD",
+            "YWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVJbnN0cnVtZW50EjQuYnJpb3NhLlNl",
+            "dENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZUluc3RydW1lbnRSZXF1ZXN0GjMu",
+            "YnJpb3NhLlNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZUluc3RydW1lbnRS",
+            "ZXN1bHQSqgEKLVNldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZU1lYXN1cmVt",
+            "ZW50UHJvZmlsZRI8LmJyaW9zYS5TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5v",
+            "ZGVNZWFzdXJlbWVudFByb2ZpbGVSZXF1ZXN0GjsuYnJpb3NhLlNldENhbGli",
+            "cmF0aW9uQXBwbGlhbmNlTm9kZU1lYXN1cmVtZW50UHJvZmlsZVJlc3VsdBJ0",
+            "ChtBZGRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGUSKi5icmlvc2EuQWRkQ2Fs",
+            "aWJyYXRpb25BcHBsaWFuY2VOb2RlUmVxdWVzdBopLmJyaW9zYS5BZGRDYWxp",
+            "YnJhdGlvbkFwcGxpYW5jZU5vZGVSZXN1bHQSmAEKJ0dldENhbGlicmF0aW9u",
+            "QXBwbGlhbmNlTm9kZUludGVnZXJWYWx1ZRI2LmJyaW9zYS5HZXRDYWxpYnJh",
+            "dGlvbkFwcGxpYW5jZU5vZGVJbnRlZ2VyVmFsdWVSZXF1ZXN0GjUuYnJpb3Nh",
+            "LkdldENhbGlicmF0aW9uQXBwbGlhbmNlTm9kZUludGVnZXJWYWx1ZVJlc3Vs",
+            "dBKtAQouU2V0Q2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlSW5zdHJ1bWVudER3",
+            "ZWxsVGltZRI9LmJyaW9zYS5TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVJ",
+            "bnN0cnVtZW50RHdlbGxUaW1lUmVxdWVzdBo8LmJyaW9zYS5TZXRDYWxpYnJh",
+            "dGlvbkFwcGxpYW5jZU5vZGVJbnN0cnVtZW50RHdlbGxUaW1lUmVzdWx0EssB",
+            "CjhFbmFibGVEaXNhYmxlQ2FsaWJyYXRpb25BcHBsaWFuY2VOb2RlSW5zdHJ1",
+            "bWVudEF1dG9Qb2ludBJHLmJyaW9zYS5FbmFibGVEaXNhYmxlQ2FsaWJyYXRp",
+            "b25BcHBsaWFuY2VOb2RlSW5zdHJ1bWVudEF1dG9Qb2ludFJlcXVlc3QaRi5i",
+            "cmlvc2EuRW5hYmxlRGlzYWJsZUNhbGlicmF0aW9uQXBwbGlhbmNlTm9kZUlu",
+            "c3RydW1lbnRBdXRvUG9pbnRSZXN1bHQSpwEKLFNldENhbGlicmF0aW9uQXBw",
+            "bGlhbmNlTm9kZU1lYXN1cmVtZW50VGFyZ2V0EjsuYnJpb3NhLlNldENhbGli",
+            "cmF0aW9uQXBwbGlhbmNlTm9kZU1lYXN1cmVtZW50VGFyZ2V0UmVxdWVzdBo6",
+            "LmJyaW9zYS5TZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVNZWFzdXJlbWVu",
+            "dFRhcmdldFJlc3VsdBKzAQowQ2xlYXJDYWxpYnJhdGlvbkFwcGxpYW5jZU5v",
+            "ZGVUcmFwTWFuYWdlclJlcXVlc3RzEj8uYnJpb3NhLkNsZWFyQ2FsaWJyYXRp",
+            "b25BcHBsaWFuY2VOb2RlVHJhcE1hbmFnZXJSZXF1ZXN0c1JlcXVlc3QaPi5i",
+            "cmlvc2EuQ2xlYXJDYWxpYnJhdGlvbkFwcGxpYW5jZU5vZGVUcmFwTWFuYWdl",
+            "clJlcXVlc3RzUmVzdWx0EpgBCidTZXRDYWxpYnJhdGlvbkFwcGxpYW5jZU5v",
+            "ZGVEaXNwbGF5Um9ib3QSNi5icmlvc2EuU2V0Q2FsaWJyYXRpb25BcHBsaWFu",
+            "Y2VOb2RlRGlzcGxheVJvYm90UmVxdWVzdBo1LmJyaW9zYS5TZXRDYWxpYnJh",
+            "dGlvbkFwcGxpYW5jZU5vZGVEaXNwbGF5Um9ib3RSZXN1bHRCCaoCBkJyaW9z",
+            "YWIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Briosa.Client.Transport.OperationOutcomesReflection.Descriptor, global::Briosa.Client.Transport.SpatialAnalyzerValuesReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.AddCalibrationApplianceNodeRequest), global::Briosa.Client.Transport.AddCalibrationApplianceNodeRequest.Parser, new[]{ "CalibrationApplianceNodeToAdd" }, new[]{ "CalibrationApplianceNodeToAdd" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.AddCalibrationApplianceNodeRequest), global::Briosa.Client.Transport.AddCalibrationApplianceNodeRequest.Parser, new[]{ "CalibrationApplianceNodeToAdd", "CalibrationApplianceNodeToAddItem" }, new[]{ "CalibrationApplianceNodeToAdd", "CalibrationApplianceNodeToAddItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.AddCalibrationApplianceNodeResult), global::Briosa.Client.Transport.AddCalibrationApplianceNodeResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.ClearCalibrationApplianceNodeTrapManagerRequestsRequest), global::Briosa.Client.Transport.ClearCalibrationApplianceNodeTrapManagerRequestsRequest.Parser, new[]{ "CalibrationApplianceNode" }, new[]{ "CalibrationApplianceNode" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.ClearCalibrationApplianceNodeTrapManagerRequestsRequest), global::Briosa.Client.Transport.ClearCalibrationApplianceNodeTrapManagerRequestsRequest.Parser, new[]{ "CalibrationApplianceNode", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.ClearCalibrationApplianceNodeTrapManagerRequestsResult), global::Briosa.Client.Transport.ClearCalibrationApplianceNodeTrapManagerRequestsResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.ConnectDisconnectCalibrationApplianceNodeRequest), global::Briosa.Client.Transport.ConnectDisconnectCalibrationApplianceNodeRequest.Parser, new[]{ "CalibrationApplianceNode", "Connect" }, new[]{ "CalibrationApplianceNode", "Connect" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.ConnectDisconnectCalibrationApplianceNodeRequest), global::Briosa.Client.Transport.ConnectDisconnectCalibrationApplianceNodeRequest.Parser, new[]{ "CalibrationApplianceNode", "Connect", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "Connect", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.ConnectDisconnectCalibrationApplianceNodeResult), global::Briosa.Client.Transport.ConnectDisconnectCalibrationApplianceNodeResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.DeleteCalibrationApplianceNodeRequest), global::Briosa.Client.Transport.DeleteCalibrationApplianceNodeRequest.Parser, new[]{ "CalibrationApplianceNodeToDelete" }, new[]{ "CalibrationApplianceNodeToDelete" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.DeleteCalibrationApplianceNodeRequest), global::Briosa.Client.Transport.DeleteCalibrationApplianceNodeRequest.Parser, new[]{ "CalibrationApplianceNodeToDelete", "CalibrationApplianceNodeToDeleteItem" }, new[]{ "CalibrationApplianceNodeToDelete", "CalibrationApplianceNodeToDeleteItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.DeleteCalibrationApplianceNodeResult), global::Briosa.Client.Transport.DeleteCalibrationApplianceNodeResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.EnableDisableCalibrationApplianceNodeInstrumentAutoPointRequest), global::Briosa.Client.Transport.EnableDisableCalibrationApplianceNodeInstrumentAutoPointRequest.Parser, new[]{ "CalibrationApplianceNode", "EnableInstrumentAutoPoint" }, new[]{ "CalibrationApplianceNode", "EnableInstrumentAutoPoint" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.EnableDisableCalibrationApplianceNodeInstrumentAutoPointRequest), global::Briosa.Client.Transport.EnableDisableCalibrationApplianceNodeInstrumentAutoPointRequest.Parser, new[]{ "CalibrationApplianceNode", "EnableInstrumentAutoPoint", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "EnableInstrumentAutoPoint", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.EnableDisableCalibrationApplianceNodeInstrumentAutoPointResult), global::Briosa.Client.Transport.EnableDisableCalibrationApplianceNodeInstrumentAutoPointResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.EnableDisableCalibrationApplianceNodeTrapManagerRequest), global::Briosa.Client.Transport.EnableDisableCalibrationApplianceNodeTrapManagerRequest.Parser, new[]{ "CalibrationApplianceNode", "Enable" }, new[]{ "CalibrationApplianceNode", "Enable" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.EnableDisableCalibrationApplianceNodeTrapManagerRequest), global::Briosa.Client.Transport.EnableDisableCalibrationApplianceNodeTrapManagerRequest.Parser, new[]{ "CalibrationApplianceNode", "Enable", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "Enable", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.EnableDisableCalibrationApplianceNodeTrapManagerResult), global::Briosa.Client.Transport.EnableDisableCalibrationApplianceNodeTrapManagerResult.Parser, new[]{ "Execution" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetCalibrationApplianceNodeDataRequest), global::Briosa.Client.Transport.GetCalibrationApplianceNodeDataRequest.Parser, new[]{ "CalibrationApplianceNode", "RealValueCount" }, new[]{ "CalibrationApplianceNode", "RealValueCount" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetCalibrationApplianceNodeDataResult), global::Briosa.Client.Transport.GetCalibrationApplianceNodeDataResult.Parser, new[]{ "RealValues", "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetCalibrationApplianceNodeIntegerValueRequest), global::Briosa.Client.Transport.GetCalibrationApplianceNodeIntegerValueRequest.Parser, new[]{ "CalibrationApplianceNode", "IndexOffset" }, new[]{ "CalibrationApplianceNode", "IndexOffset" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetCalibrationApplianceNodeIntegerValueRequest), global::Briosa.Client.Transport.GetCalibrationApplianceNodeIntegerValueRequest.Parser, new[]{ "CalibrationApplianceNode", "IndexOffset", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "IndexOffset", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetCalibrationApplianceNodeIntegerValueResult), global::Briosa.Client.Transport.GetCalibrationApplianceNodeIntegerValueResult.Parser, new[]{ "IntegerValue", "Execution" }, new[]{ "IntegerValue" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetCalibrationApplianceNodeRealValueRequest), global::Briosa.Client.Transport.GetCalibrationApplianceNodeRealValueRequest.Parser, new[]{ "CalibrationApplianceNode", "IndexOffset" }, new[]{ "CalibrationApplianceNode", "IndexOffset" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetCalibrationApplianceNodeRealValueRequest), global::Briosa.Client.Transport.GetCalibrationApplianceNodeRealValueRequest.Parser, new[]{ "CalibrationApplianceNode", "IndexOffset", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "IndexOffset", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetCalibrationApplianceNodeRealValueResult), global::Briosa.Client.Transport.GetCalibrationApplianceNodeRealValueResult.Parser, new[]{ "RealValue", "Execution" }, new[]{ "RealValue" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetCalibrationApplianceNodeStatusRequest), global::Briosa.Client.Transport.GetCalibrationApplianceNodeStatusRequest.Parser, new[]{ "CalibrationApplianceNode" }, new[]{ "CalibrationApplianceNode" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetCalibrationApplianceNodeStatusRequest), global::Briosa.Client.Transport.GetCalibrationApplianceNodeStatusRequest.Parser, new[]{ "CalibrationApplianceNode", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetCalibrationApplianceNodeStatusResult), global::Briosa.Client.Transport.GetCalibrationApplianceNodeStatusResult.Parser, new[]{ "InstrumentConnected", "CalibrationApplianceConnected", "Execution" }, new[]{ "InstrumentConnected", "CalibrationApplianceConnected" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeCalibrationApplianceIpAddressRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeCalibrationApplianceIpAddressRequest.Parser, new[]{ "CalibrationApplianceNode", "CalibrationApplianceIpAddress" }, new[]{ "CalibrationApplianceNode", "CalibrationApplianceIpAddress" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeCalibrationApplianceIpAddressRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeCalibrationApplianceIpAddressRequest.Parser, new[]{ "CalibrationApplianceNode", "CalibrationApplianceIpAddress", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "CalibrationApplianceIpAddress", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeCalibrationApplianceIpAddressResult), global::Briosa.Client.Transport.SetCalibrationApplianceNodeCalibrationApplianceIpAddressResult.Parser, new[]{ "Execution" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeDataRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeDataRequest.Parser, new[]{ "CalibrationApplianceNode", "RealValues" }, new[]{ "CalibrationApplianceNode" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeDataResult), global::Briosa.Client.Transport.SetCalibrationApplianceNodeDataResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeDisplayRobotRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeDisplayRobotRequest.Parser, new[]{ "CalibrationApplianceNode", "MachineId" }, new[]{ "CalibrationApplianceNode", "MachineId" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeDisplayRobotRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeDisplayRobotRequest.Parser, new[]{ "CalibrationApplianceNode", "MachineId", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "MachineId", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeDisplayRobotResult), global::Briosa.Client.Transport.SetCalibrationApplianceNodeDisplayRobotResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeInstrumentDwellTimeRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeInstrumentDwellTimeRequest.Parser, new[]{ "CalibrationApplianceNode", "MeasurementDwellTime" }, new[]{ "CalibrationApplianceNode", "MeasurementDwellTime" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeInstrumentDwellTimeRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeInstrumentDwellTimeRequest.Parser, new[]{ "CalibrationApplianceNode", "MeasurementDwellTime", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "MeasurementDwellTime", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeInstrumentDwellTimeResult), global::Briosa.Client.Transport.SetCalibrationApplianceNodeInstrumentDwellTimeResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeInstrumentRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeInstrumentRequest.Parser, new[]{ "CalibrationApplianceNode", "Instrument" }, new[]{ "CalibrationApplianceNode", "Instrument" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeInstrumentRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeInstrumentRequest.Parser, new[]{ "CalibrationApplianceNode", "Instrument", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "Instrument", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeInstrumentResult), global::Briosa.Client.Transport.SetCalibrationApplianceNodeInstrumentResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeIntegerValueRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeIntegerValueRequest.Parser, new[]{ "CalibrationApplianceNode", "IndexOffset", "IntegerValue" }, new[]{ "CalibrationApplianceNode", "IndexOffset", "IntegerValue" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeIntegerValueRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeIntegerValueRequest.Parser, new[]{ "CalibrationApplianceNode", "IndexOffset", "IntegerValue", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "IndexOffset", "IntegerValue", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeIntegerValueResult), global::Briosa.Client.Transport.SetCalibrationApplianceNodeIntegerValueResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementFrameRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementFrameRequest.Parser, new[]{ "CalibrationApplianceNode", "MeasurementReferenceFrame" }, new[]{ "CalibrationApplianceNode", "MeasurementReferenceFrame" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementFrameRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementFrameRequest.Parser, new[]{ "CalibrationApplianceNode", "MeasurementReferenceFrame", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "MeasurementReferenceFrame", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementFrameResult), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementFrameResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementOffsetTransformRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementOffsetTransformRequest.Parser, new[]{ "CalibrationApplianceNode", "MeasurementOffsetTransform" }, new[]{ "CalibrationApplianceNode", "MeasurementOffsetTransform" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementOffsetTransformRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementOffsetTransformRequest.Parser, new[]{ "CalibrationApplianceNode", "MeasurementOffsetTransform", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "MeasurementOffsetTransform", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementOffsetTransformResult), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementOffsetTransformResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementPointGroupRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementPointGroupRequest.Parser, new[]{ "CalibrationApplianceNode", "PointGroupName" }, new[]{ "CalibrationApplianceNode", "PointGroupName" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementPointGroupRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementPointGroupRequest.Parser, new[]{ "CalibrationApplianceNode", "PointGroupName", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "PointGroupName", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementPointGroupResult), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementPointGroupResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementProfileRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementProfileRequest.Parser, new[]{ "CalibrationApplianceNode", "MeasurementProfile" }, new[]{ "CalibrationApplianceNode", "MeasurementProfile" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementProfileRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementProfileRequest.Parser, new[]{ "CalibrationApplianceNode", "MeasurementProfile", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "MeasurementProfile", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementProfileResult), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementProfileResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementTargetRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementTargetRequest.Parser, new[]{ "CalibrationApplianceNode", "MeasurementTarget" }, new[]{ "CalibrationApplianceNode", "MeasurementTarget" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementTargetRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementTargetRequest.Parser, new[]{ "CalibrationApplianceNode", "MeasurementTarget", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "MeasurementTarget", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementTargetResult), global::Briosa.Client.Transport.SetCalibrationApplianceNodeMeasurementTargetResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeRealValueRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeRealValueRequest.Parser, new[]{ "CalibrationApplianceNode", "IndexOffset", "RealValue" }, new[]{ "CalibrationApplianceNode", "IndexOffset", "RealValue" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeRealValueRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeRealValueRequest.Parser, new[]{ "CalibrationApplianceNode", "IndexOffset", "RealValue", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "IndexOffset", "RealValue", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeRealValueResult), global::Briosa.Client.Transport.SetCalibrationApplianceNodeRealValueResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeTrappingNodeIdRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeTrappingNodeIdRequest.Parser, new[]{ "CalibrationApplianceNode", "TrappingNodeId" }, new[]{ "CalibrationApplianceNode", "TrappingNodeId" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeTrappingNodeIdRequest), global::Briosa.Client.Transport.SetCalibrationApplianceNodeTrappingNodeIdRequest.Parser, new[]{ "CalibrationApplianceNode", "TrappingNodeId", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "TrappingNodeId", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SetCalibrationApplianceNodeTrappingNodeIdResult), global::Briosa.Client.Transport.SetCalibrationApplianceNodeTrappingNodeIdResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SkipCalibrationApplianceNodeMeasurementRequest), global::Briosa.Client.Transport.SkipCalibrationApplianceNodeMeasurementRequest.Parser, new[]{ "CalibrationApplianceNode" }, new[]{ "CalibrationApplianceNode" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SkipCalibrationApplianceNodeMeasurementRequest), global::Briosa.Client.Transport.SkipCalibrationApplianceNodeMeasurementRequest.Parser, new[]{ "CalibrationApplianceNode", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.SkipCalibrationApplianceNodeMeasurementResult), global::Briosa.Client.Transport.SkipCalibrationApplianceNodeMeasurementResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.UpdateCalibrationApplianceNodeDisplayRobotJointsRequest), global::Briosa.Client.Transport.UpdateCalibrationApplianceNodeDisplayRobotJointsRequest.Parser, new[]{ "CalibrationApplianceNode", "EnableDisplayRobotJointUpdates" }, new[]{ "CalibrationApplianceNode", "EnableDisplayRobotJointUpdates" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.UpdateCalibrationApplianceNodeDisplayRobotJointsRequest), global::Briosa.Client.Transport.UpdateCalibrationApplianceNodeDisplayRobotJointsRequest.Parser, new[]{ "CalibrationApplianceNode", "EnableDisplayRobotJointUpdates", "CalibrationApplianceNodeItem" }, new[]{ "CalibrationApplianceNode", "EnableDisplayRobotJointUpdates", "CalibrationApplianceNodeItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.UpdateCalibrationApplianceNodeDisplayRobotJointsResult), global::Briosa.Client.Transport.UpdateCalibrationApplianceNodeDisplayRobotJointsResult.Parser, new[]{ "Execution" }, null, null, null, null)
           }));
     }
@@ -391,6 +448,7 @@ namespace Briosa.Client.Transport {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public AddCalibrationApplianceNodeRequest(AddCalibrationApplianceNodeRequest other) : this() {
       calibrationApplianceNodeToAdd_ = other.calibrationApplianceNodeToAdd_ != null ? other.calibrationApplianceNodeToAdd_.Clone() : null;
+      calibrationApplianceNodeToAddItem_ = other.calibrationApplianceNodeToAddItem_ != null ? other.calibrationApplianceNodeToAddItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -412,6 +470,21 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_to_add_item" field.</summary>
+    public const int CalibrationApplianceNodeToAddItemFieldNumber = 2;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeToAddItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node_to_add. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeToAddItem {
+      get { return calibrationApplianceNodeToAddItem_; }
+      set {
+        calibrationApplianceNodeToAddItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -428,6 +501,7 @@ namespace Briosa.Client.Transport {
         return true;
       }
       if (!object.Equals(CalibrationApplianceNodeToAdd, other.CalibrationApplianceNodeToAdd)) return false;
+      if (!object.Equals(CalibrationApplianceNodeToAddItem, other.CalibrationApplianceNodeToAddItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -436,6 +510,7 @@ namespace Briosa.Client.Transport {
     public override int GetHashCode() {
       int hash = 1;
       if (calibrationApplianceNodeToAdd_ != null) hash ^= CalibrationApplianceNodeToAdd.GetHashCode();
+      if (calibrationApplianceNodeToAddItem_ != null) hash ^= CalibrationApplianceNodeToAddItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -458,6 +533,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(CalibrationApplianceNodeToAdd);
       }
+      if (calibrationApplianceNodeToAddItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(CalibrationApplianceNodeToAddItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -472,6 +551,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(CalibrationApplianceNodeToAdd);
       }
+      if (calibrationApplianceNodeToAddItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(CalibrationApplianceNodeToAddItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -484,6 +567,9 @@ namespace Briosa.Client.Transport {
       int size = 0;
       if (calibrationApplianceNodeToAdd_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeToAdd);
+      }
+      if (calibrationApplianceNodeToAddItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeToAddItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -502,6 +588,12 @@ namespace Briosa.Client.Transport {
           CalibrationApplianceNodeToAdd = new global::Briosa.Client.Transport.CollectionObjectName();
         }
         CalibrationApplianceNodeToAdd.MergeFrom(other.CalibrationApplianceNodeToAdd);
+      }
+      if (other.calibrationApplianceNodeToAddItem_ != null) {
+        if (calibrationApplianceNodeToAddItem_ == null) {
+          CalibrationApplianceNodeToAddItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeToAddItem.MergeFrom(other.CalibrationApplianceNodeToAddItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -529,6 +621,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(CalibrationApplianceNodeToAdd);
             break;
           }
+          case 18: {
+            if (calibrationApplianceNodeToAddItem_ == null) {
+              CalibrationApplianceNodeToAddItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeToAddItem);
+            break;
+          }
         }
       }
     #endif
@@ -553,6 +652,13 @@ namespace Briosa.Client.Transport {
               CalibrationApplianceNodeToAdd = new global::Briosa.Client.Transport.CollectionObjectName();
             }
             input.ReadMessage(CalibrationApplianceNodeToAdd);
+            break;
+          }
+          case 18: {
+            if (calibrationApplianceNodeToAddItem_ == null) {
+              CalibrationApplianceNodeToAddItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeToAddItem);
             break;
           }
         }
@@ -805,6 +911,7 @@ namespace Briosa.Client.Transport {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public ClearCalibrationApplianceNodeTrapManagerRequestsRequest(ClearCalibrationApplianceNodeTrapManagerRequestsRequest other) : this() {
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -826,6 +933,21 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 2;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -842,6 +964,7 @@ namespace Briosa.Client.Transport {
         return true;
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -850,6 +973,7 @@ namespace Briosa.Client.Transport {
     public override int GetHashCode() {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -872,6 +996,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(CalibrationApplianceNode);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -886,6 +1014,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(CalibrationApplianceNode);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -898,6 +1030,9 @@ namespace Briosa.Client.Transport {
       int size = 0;
       if (calibrationApplianceNode_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNode);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -916,6 +1051,12 @@ namespace Briosa.Client.Transport {
           CalibrationApplianceNode = new global::Briosa.Client.Transport.CollectionObjectName();
         }
         CalibrationApplianceNode.MergeFrom(other.CalibrationApplianceNode);
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -943,6 +1084,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(CalibrationApplianceNode);
             break;
           }
+          case 18: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -967,6 +1115,13 @@ namespace Briosa.Client.Transport {
               CalibrationApplianceNode = new global::Briosa.Client.Transport.CollectionObjectName();
             }
             input.ReadMessage(CalibrationApplianceNode);
+            break;
+          }
+          case 18: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -1222,6 +1377,7 @@ namespace Briosa.Client.Transport {
       _hasBits0 = other._hasBits0;
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       connect_ = other.connect_;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1270,6 +1426,21 @@ namespace Briosa.Client.Transport {
       _hasBits0 &= ~1;
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1287,6 +1458,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (Connect != other.Connect) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1296,6 +1468,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (HasConnect) hash ^= Connect.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1322,6 +1495,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteBool(Connect);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1340,6 +1517,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteBool(Connect);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1355,6 +1536,9 @@ namespace Briosa.Client.Transport {
       }
       if (HasConnect) {
         size += 1 + 1;
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1376,6 +1560,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasConnect) {
         Connect = other.Connect;
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1407,6 +1597,13 @@ namespace Briosa.Client.Transport {
             Connect = input.ReadBool();
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -1435,6 +1632,13 @@ namespace Briosa.Client.Transport {
           }
           case 16: {
             Connect = input.ReadBool();
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -1687,6 +1891,7 @@ namespace Briosa.Client.Transport {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public DeleteCalibrationApplianceNodeRequest(DeleteCalibrationApplianceNodeRequest other) : this() {
       calibrationApplianceNodeToDelete_ = other.calibrationApplianceNodeToDelete_ != null ? other.calibrationApplianceNodeToDelete_.Clone() : null;
+      calibrationApplianceNodeToDeleteItem_ = other.calibrationApplianceNodeToDeleteItem_ != null ? other.calibrationApplianceNodeToDeleteItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1708,6 +1913,21 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_to_delete_item" field.</summary>
+    public const int CalibrationApplianceNodeToDeleteItemFieldNumber = 2;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeToDeleteItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node_to_delete. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeToDeleteItem {
+      get { return calibrationApplianceNodeToDeleteItem_; }
+      set {
+        calibrationApplianceNodeToDeleteItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1724,6 +1944,7 @@ namespace Briosa.Client.Transport {
         return true;
       }
       if (!object.Equals(CalibrationApplianceNodeToDelete, other.CalibrationApplianceNodeToDelete)) return false;
+      if (!object.Equals(CalibrationApplianceNodeToDeleteItem, other.CalibrationApplianceNodeToDeleteItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1732,6 +1953,7 @@ namespace Briosa.Client.Transport {
     public override int GetHashCode() {
       int hash = 1;
       if (calibrationApplianceNodeToDelete_ != null) hash ^= CalibrationApplianceNodeToDelete.GetHashCode();
+      if (calibrationApplianceNodeToDeleteItem_ != null) hash ^= CalibrationApplianceNodeToDeleteItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1754,6 +1976,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(CalibrationApplianceNodeToDelete);
       }
+      if (calibrationApplianceNodeToDeleteItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(CalibrationApplianceNodeToDeleteItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1768,6 +1994,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(CalibrationApplianceNodeToDelete);
       }
+      if (calibrationApplianceNodeToDeleteItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(CalibrationApplianceNodeToDeleteItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1780,6 +2010,9 @@ namespace Briosa.Client.Transport {
       int size = 0;
       if (calibrationApplianceNodeToDelete_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeToDelete);
+      }
+      if (calibrationApplianceNodeToDeleteItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeToDeleteItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1798,6 +2031,12 @@ namespace Briosa.Client.Transport {
           CalibrationApplianceNodeToDelete = new global::Briosa.Client.Transport.CollectionObjectName();
         }
         CalibrationApplianceNodeToDelete.MergeFrom(other.CalibrationApplianceNodeToDelete);
+      }
+      if (other.calibrationApplianceNodeToDeleteItem_ != null) {
+        if (calibrationApplianceNodeToDeleteItem_ == null) {
+          CalibrationApplianceNodeToDeleteItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeToDeleteItem.MergeFrom(other.CalibrationApplianceNodeToDeleteItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1825,6 +2064,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(CalibrationApplianceNodeToDelete);
             break;
           }
+          case 18: {
+            if (calibrationApplianceNodeToDeleteItem_ == null) {
+              CalibrationApplianceNodeToDeleteItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeToDeleteItem);
+            break;
+          }
         }
       }
     #endif
@@ -1849,6 +2095,13 @@ namespace Briosa.Client.Transport {
               CalibrationApplianceNodeToDelete = new global::Briosa.Client.Transport.CollectionObjectName();
             }
             input.ReadMessage(CalibrationApplianceNodeToDelete);
+            break;
+          }
+          case 18: {
+            if (calibrationApplianceNodeToDeleteItem_ == null) {
+              CalibrationApplianceNodeToDeleteItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeToDeleteItem);
             break;
           }
         }
@@ -2104,6 +2357,7 @@ namespace Briosa.Client.Transport {
       _hasBits0 = other._hasBits0;
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       enableInstrumentAutoPoint_ = other.enableInstrumentAutoPoint_;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -2152,6 +2406,21 @@ namespace Briosa.Client.Transport {
       _hasBits0 &= ~1;
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -2169,6 +2438,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (EnableInstrumentAutoPoint != other.EnableInstrumentAutoPoint) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -2178,6 +2448,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (HasEnableInstrumentAutoPoint) hash ^= EnableInstrumentAutoPoint.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -2204,6 +2475,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteBool(EnableInstrumentAutoPoint);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -2222,6 +2497,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteBool(EnableInstrumentAutoPoint);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2237,6 +2516,9 @@ namespace Briosa.Client.Transport {
       }
       if (HasEnableInstrumentAutoPoint) {
         size += 1 + 1;
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -2258,6 +2540,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasEnableInstrumentAutoPoint) {
         EnableInstrumentAutoPoint = other.EnableInstrumentAutoPoint;
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -2289,6 +2577,13 @@ namespace Briosa.Client.Transport {
             EnableInstrumentAutoPoint = input.ReadBool();
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -2317,6 +2612,13 @@ namespace Briosa.Client.Transport {
           }
           case 16: {
             EnableInstrumentAutoPoint = input.ReadBool();
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -2572,6 +2874,7 @@ namespace Briosa.Client.Transport {
       _hasBits0 = other._hasBits0;
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       enable_ = other.enable_;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -2620,6 +2923,21 @@ namespace Briosa.Client.Transport {
       _hasBits0 &= ~1;
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -2637,6 +2955,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (Enable != other.Enable) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -2646,6 +2965,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (HasEnable) hash ^= Enable.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -2672,6 +2992,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteBool(Enable);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -2690,6 +3014,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteBool(Enable);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2705,6 +3033,9 @@ namespace Briosa.Client.Transport {
       }
       if (HasEnable) {
         size += 1 + 1;
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -2726,6 +3057,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasEnable) {
         Enable = other.Enable;
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -2757,6 +3094,13 @@ namespace Briosa.Client.Transport {
             Enable = input.ReadBool();
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -2785,6 +3129,13 @@ namespace Briosa.Client.Transport {
           }
           case 16: {
             Enable = input.ReadBool();
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -3536,6 +3887,7 @@ namespace Briosa.Client.Transport {
       _hasBits0 = other._hasBits0;
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       indexOffset_ = other.indexOffset_;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -3584,6 +3936,21 @@ namespace Briosa.Client.Transport {
       _hasBits0 &= ~1;
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -3601,6 +3968,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (IndexOffset != other.IndexOffset) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -3610,6 +3978,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (HasIndexOffset) hash ^= IndexOffset.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -3636,6 +4005,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteInt32(IndexOffset);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -3654,6 +4027,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteInt32(IndexOffset);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -3669,6 +4046,9 @@ namespace Briosa.Client.Transport {
       }
       if (HasIndexOffset) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(IndexOffset);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -3690,6 +4070,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasIndexOffset) {
         IndexOffset = other.IndexOffset;
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -3721,6 +4107,13 @@ namespace Briosa.Client.Transport {
             IndexOffset = input.ReadInt32();
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -3749,6 +4142,13 @@ namespace Briosa.Client.Transport {
           }
           case 16: {
             IndexOffset = input.ReadInt32();
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -4058,6 +4458,7 @@ namespace Briosa.Client.Transport {
       _hasBits0 = other._hasBits0;
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       indexOffset_ = other.indexOffset_;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -4106,6 +4507,21 @@ namespace Briosa.Client.Transport {
       _hasBits0 &= ~1;
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -4123,6 +4539,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (IndexOffset != other.IndexOffset) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -4132,6 +4549,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (HasIndexOffset) hash ^= IndexOffset.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -4158,6 +4576,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteInt32(IndexOffset);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -4176,6 +4598,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteInt32(IndexOffset);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -4191,6 +4617,9 @@ namespace Briosa.Client.Transport {
       }
       if (HasIndexOffset) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(IndexOffset);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -4212,6 +4641,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasIndexOffset) {
         IndexOffset = other.IndexOffset;
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -4243,6 +4678,13 @@ namespace Briosa.Client.Transport {
             IndexOffset = input.ReadInt32();
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -4271,6 +4713,13 @@ namespace Briosa.Client.Transport {
           }
           case 16: {
             IndexOffset = input.ReadInt32();
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -4577,6 +5026,7 @@ namespace Briosa.Client.Transport {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public GetCalibrationApplianceNodeStatusRequest(GetCalibrationApplianceNodeStatusRequest other) : this() {
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -4598,6 +5048,21 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 2;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -4614,6 +5079,7 @@ namespace Briosa.Client.Transport {
         return true;
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -4622,6 +5088,7 @@ namespace Briosa.Client.Transport {
     public override int GetHashCode() {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -4644,6 +5111,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(CalibrationApplianceNode);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -4658,6 +5129,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(CalibrationApplianceNode);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -4670,6 +5145,9 @@ namespace Briosa.Client.Transport {
       int size = 0;
       if (calibrationApplianceNode_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNode);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -4688,6 +5166,12 @@ namespace Briosa.Client.Transport {
           CalibrationApplianceNode = new global::Briosa.Client.Transport.CollectionObjectName();
         }
         CalibrationApplianceNode.MergeFrom(other.CalibrationApplianceNode);
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -4715,6 +5199,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(CalibrationApplianceNode);
             break;
           }
+          case 18: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -4739,6 +5230,13 @@ namespace Briosa.Client.Transport {
               CalibrationApplianceNode = new global::Briosa.Client.Transport.CollectionObjectName();
             }
             input.ReadMessage(CalibrationApplianceNode);
+            break;
+          }
+          case 18: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -5098,6 +5596,7 @@ namespace Briosa.Client.Transport {
     public SetCalibrationApplianceNodeCalibrationApplianceIpAddressRequest(SetCalibrationApplianceNodeCalibrationApplianceIpAddressRequest other) : this() {
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       calibrationApplianceIpAddress_ = other.calibrationApplianceIpAddress_;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -5145,6 +5644,21 @@ namespace Briosa.Client.Transport {
       calibrationApplianceIpAddress_ = null;
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -5162,6 +5676,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (CalibrationApplianceIpAddress != other.CalibrationApplianceIpAddress) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -5171,6 +5686,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (HasCalibrationApplianceIpAddress) hash ^= CalibrationApplianceIpAddress.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -5197,6 +5713,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteString(CalibrationApplianceIpAddress);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -5215,6 +5735,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteString(CalibrationApplianceIpAddress);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -5230,6 +5754,9 @@ namespace Briosa.Client.Transport {
       }
       if (HasCalibrationApplianceIpAddress) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(CalibrationApplianceIpAddress);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -5251,6 +5778,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasCalibrationApplianceIpAddress) {
         CalibrationApplianceIpAddress = other.CalibrationApplianceIpAddress;
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -5282,6 +5815,13 @@ namespace Briosa.Client.Transport {
             CalibrationApplianceIpAddress = input.ReadString();
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -5310,6 +5850,13 @@ namespace Briosa.Client.Transport {
           }
           case 18: {
             CalibrationApplianceIpAddress = input.ReadString();
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -6005,6 +6552,7 @@ namespace Briosa.Client.Transport {
     public SetCalibrationApplianceNodeDisplayRobotRequest(SetCalibrationApplianceNodeDisplayRobotRequest other) : this() {
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       machineId_ = other.machineId_ != null ? other.machineId_.Clone() : null;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -6038,6 +6586,21 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -6055,6 +6618,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (!object.Equals(MachineId, other.MachineId)) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -6064,6 +6628,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (machineId_ != null) hash ^= MachineId.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -6090,6 +6655,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteMessage(MachineId);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -6108,6 +6677,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteMessage(MachineId);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -6123,6 +6696,9 @@ namespace Briosa.Client.Transport {
       }
       if (machineId_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(MachineId);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -6147,6 +6723,12 @@ namespace Briosa.Client.Transport {
           MachineId = new global::Briosa.Client.Transport.CollectionMachineId();
         }
         MachineId.MergeFrom(other.MachineId);
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -6181,6 +6763,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(MachineId);
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -6212,6 +6801,13 @@ namespace Briosa.Client.Transport {
               MachineId = new global::Briosa.Client.Transport.CollectionMachineId();
             }
             input.ReadMessage(MachineId);
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -6467,6 +7063,7 @@ namespace Briosa.Client.Transport {
       _hasBits0 = other._hasBits0;
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       measurementDwellTime_ = other.measurementDwellTime_;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -6518,6 +7115,21 @@ namespace Briosa.Client.Transport {
       _hasBits0 &= ~1;
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -6535,6 +7147,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(MeasurementDwellTime, other.MeasurementDwellTime)) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -6544,6 +7157,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (HasMeasurementDwellTime) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(MeasurementDwellTime);
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -6570,6 +7184,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(17);
         output.WriteDouble(MeasurementDwellTime);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -6588,6 +7206,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(17);
         output.WriteDouble(MeasurementDwellTime);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -6603,6 +7225,9 @@ namespace Briosa.Client.Transport {
       }
       if (HasMeasurementDwellTime) {
         size += 1 + 8;
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -6624,6 +7249,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasMeasurementDwellTime) {
         MeasurementDwellTime = other.MeasurementDwellTime;
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -6655,6 +7286,13 @@ namespace Briosa.Client.Transport {
             MeasurementDwellTime = input.ReadDouble();
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -6683,6 +7321,13 @@ namespace Briosa.Client.Transport {
           }
           case 17: {
             MeasurementDwellTime = input.ReadDouble();
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -6936,6 +7581,7 @@ namespace Briosa.Client.Transport {
     public SetCalibrationApplianceNodeInstrumentRequest(SetCalibrationApplianceNodeInstrumentRequest other) : this() {
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       instrument_ = other.instrument_ != null ? other.instrument_.Clone() : null;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -6969,6 +7615,21 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -6986,6 +7647,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (!object.Equals(Instrument, other.Instrument)) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -6995,6 +7657,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (instrument_ != null) hash ^= Instrument.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -7021,6 +7684,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteMessage(Instrument);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -7039,6 +7706,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteMessage(Instrument);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -7054,6 +7725,9 @@ namespace Briosa.Client.Transport {
       }
       if (instrument_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(Instrument);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -7078,6 +7752,12 @@ namespace Briosa.Client.Transport {
           Instrument = new global::Briosa.Client.Transport.CollectionInstrumentId();
         }
         Instrument.MergeFrom(other.Instrument);
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -7112,6 +7792,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(Instrument);
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -7143,6 +7830,13 @@ namespace Briosa.Client.Transport {
               Instrument = new global::Briosa.Client.Transport.CollectionInstrumentId();
             }
             input.ReadMessage(Instrument);
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -7399,6 +8093,7 @@ namespace Briosa.Client.Transport {
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       indexOffset_ = other.indexOffset_;
       integerValue_ = other.integerValue_;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -7474,6 +8169,21 @@ namespace Briosa.Client.Transport {
       _hasBits0 &= ~2;
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 4;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -7492,6 +8202,7 @@ namespace Briosa.Client.Transport {
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (IndexOffset != other.IndexOffset) return false;
       if (IntegerValue != other.IntegerValue) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -7502,6 +8213,7 @@ namespace Briosa.Client.Transport {
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (HasIndexOffset) hash ^= IndexOffset.GetHashCode();
       if (HasIntegerValue) hash ^= IntegerValue.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -7532,6 +8244,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(24);
         output.WriteInt32(IntegerValue);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -7554,6 +8270,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(24);
         output.WriteInt32(IntegerValue);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -7572,6 +8292,9 @@ namespace Briosa.Client.Transport {
       }
       if (HasIntegerValue) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(IntegerValue);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -7596,6 +8319,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasIntegerValue) {
         IntegerValue = other.IntegerValue;
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -7631,6 +8360,13 @@ namespace Briosa.Client.Transport {
             IntegerValue = input.ReadInt32();
             break;
           }
+          case 34: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -7663,6 +8399,13 @@ namespace Briosa.Client.Transport {
           }
           case 24: {
             IntegerValue = input.ReadInt32();
+            break;
+          }
+          case 34: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -7916,6 +8659,7 @@ namespace Briosa.Client.Transport {
     public SetCalibrationApplianceNodeMeasurementFrameRequest(SetCalibrationApplianceNodeMeasurementFrameRequest other) : this() {
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       measurementReferenceFrame_ = other.measurementReferenceFrame_ != null ? other.measurementReferenceFrame_.Clone() : null;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -7949,6 +8693,21 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -7966,6 +8725,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (!object.Equals(MeasurementReferenceFrame, other.MeasurementReferenceFrame)) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -7975,6 +8735,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (measurementReferenceFrame_ != null) hash ^= MeasurementReferenceFrame.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -8001,6 +8762,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteMessage(MeasurementReferenceFrame);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -8019,6 +8784,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteMessage(MeasurementReferenceFrame);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -8034,6 +8803,9 @@ namespace Briosa.Client.Transport {
       }
       if (measurementReferenceFrame_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(MeasurementReferenceFrame);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -8058,6 +8830,12 @@ namespace Briosa.Client.Transport {
           MeasurementReferenceFrame = new global::Briosa.Client.Transport.CollectionObjectName();
         }
         MeasurementReferenceFrame.MergeFrom(other.MeasurementReferenceFrame);
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -8092,6 +8870,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(MeasurementReferenceFrame);
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -8123,6 +8908,13 @@ namespace Briosa.Client.Transport {
               MeasurementReferenceFrame = new global::Briosa.Client.Transport.CollectionObjectName();
             }
             input.ReadMessage(MeasurementReferenceFrame);
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -8376,6 +9168,7 @@ namespace Briosa.Client.Transport {
     public SetCalibrationApplianceNodeMeasurementOffsetTransformRequest(SetCalibrationApplianceNodeMeasurementOffsetTransformRequest other) : this() {
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       measurementOffsetTransform_ = other.measurementOffsetTransform_ != null ? other.measurementOffsetTransform_.Clone() : null;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -8409,6 +9202,21 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -8426,6 +9234,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (!object.Equals(MeasurementOffsetTransform, other.MeasurementOffsetTransform)) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -8435,6 +9244,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (measurementOffsetTransform_ != null) hash ^= MeasurementOffsetTransform.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -8461,6 +9271,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteMessage(MeasurementOffsetTransform);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -8479,6 +9293,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteMessage(MeasurementOffsetTransform);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -8494,6 +9312,9 @@ namespace Briosa.Client.Transport {
       }
       if (measurementOffsetTransform_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(MeasurementOffsetTransform);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -8518,6 +9339,12 @@ namespace Briosa.Client.Transport {
           MeasurementOffsetTransform = new global::Briosa.Client.Transport.Transform();
         }
         MeasurementOffsetTransform.MergeFrom(other.MeasurementOffsetTransform);
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -8552,6 +9379,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(MeasurementOffsetTransform);
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -8583,6 +9417,13 @@ namespace Briosa.Client.Transport {
               MeasurementOffsetTransform = new global::Briosa.Client.Transport.Transform();
             }
             input.ReadMessage(MeasurementOffsetTransform);
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -8836,6 +9677,7 @@ namespace Briosa.Client.Transport {
     public SetCalibrationApplianceNodeMeasurementPointGroupRequest(SetCalibrationApplianceNodeMeasurementPointGroupRequest other) : this() {
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       pointGroupName_ = other.pointGroupName_ != null ? other.pointGroupName_.Clone() : null;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -8869,6 +9711,21 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -8886,6 +9743,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (!object.Equals(PointGroupName, other.PointGroupName)) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -8895,6 +9753,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (pointGroupName_ != null) hash ^= PointGroupName.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -8921,6 +9780,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteMessage(PointGroupName);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -8939,6 +9802,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteMessage(PointGroupName);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -8954,6 +9821,9 @@ namespace Briosa.Client.Transport {
       }
       if (pointGroupName_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(PointGroupName);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -8978,6 +9848,12 @@ namespace Briosa.Client.Transport {
           PointGroupName = new global::Briosa.Client.Transport.CollectionObjectName();
         }
         PointGroupName.MergeFrom(other.PointGroupName);
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -9012,6 +9888,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(PointGroupName);
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -9043,6 +9926,13 @@ namespace Briosa.Client.Transport {
               PointGroupName = new global::Briosa.Client.Transport.CollectionObjectName();
             }
             input.ReadMessage(PointGroupName);
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -9296,6 +10186,7 @@ namespace Briosa.Client.Transport {
     public SetCalibrationApplianceNodeMeasurementProfileRequest(SetCalibrationApplianceNodeMeasurementProfileRequest other) : this() {
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       measurementProfile_ = other.measurementProfile_;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -9343,6 +10234,21 @@ namespace Briosa.Client.Transport {
       measurementProfile_ = null;
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -9360,6 +10266,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (MeasurementProfile != other.MeasurementProfile) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -9369,6 +10276,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (HasMeasurementProfile) hash ^= MeasurementProfile.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -9395,6 +10303,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteString(MeasurementProfile);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -9413,6 +10325,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteString(MeasurementProfile);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -9428,6 +10344,9 @@ namespace Briosa.Client.Transport {
       }
       if (HasMeasurementProfile) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(MeasurementProfile);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -9449,6 +10368,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasMeasurementProfile) {
         MeasurementProfile = other.MeasurementProfile;
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -9480,6 +10405,13 @@ namespace Briosa.Client.Transport {
             MeasurementProfile = input.ReadString();
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -9508,6 +10440,13 @@ namespace Briosa.Client.Transport {
           }
           case 18: {
             MeasurementProfile = input.ReadString();
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -9761,6 +10700,7 @@ namespace Briosa.Client.Transport {
     public SetCalibrationApplianceNodeMeasurementTargetRequest(SetCalibrationApplianceNodeMeasurementTargetRequest other) : this() {
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       measurementTarget_ = other.measurementTarget_;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -9808,6 +10748,21 @@ namespace Briosa.Client.Transport {
       measurementTarget_ = null;
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -9825,6 +10780,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (MeasurementTarget != other.MeasurementTarget) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -9834,6 +10790,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (HasMeasurementTarget) hash ^= MeasurementTarget.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -9860,6 +10817,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteString(MeasurementTarget);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -9878,6 +10839,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(18);
         output.WriteString(MeasurementTarget);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -9893,6 +10858,9 @@ namespace Briosa.Client.Transport {
       }
       if (HasMeasurementTarget) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(MeasurementTarget);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -9914,6 +10882,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasMeasurementTarget) {
         MeasurementTarget = other.MeasurementTarget;
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -9945,6 +10919,13 @@ namespace Briosa.Client.Transport {
             MeasurementTarget = input.ReadString();
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -9973,6 +10954,13 @@ namespace Briosa.Client.Transport {
           }
           case 18: {
             MeasurementTarget = input.ReadString();
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -10229,6 +11217,7 @@ namespace Briosa.Client.Transport {
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       indexOffset_ = other.indexOffset_;
       realValue_ = other.realValue_;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -10304,6 +11293,21 @@ namespace Briosa.Client.Transport {
       _hasBits0 &= ~2;
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 4;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -10322,6 +11326,7 @@ namespace Briosa.Client.Transport {
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (IndexOffset != other.IndexOffset) return false;
       if (!pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.Equals(RealValue, other.RealValue)) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -10332,6 +11337,7 @@ namespace Briosa.Client.Transport {
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (HasIndexOffset) hash ^= IndexOffset.GetHashCode();
       if (HasRealValue) hash ^= pbc::ProtobufEqualityComparers.BitwiseDoubleEqualityComparer.GetHashCode(RealValue);
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -10362,6 +11368,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(25);
         output.WriteDouble(RealValue);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -10384,6 +11394,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(25);
         output.WriteDouble(RealValue);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -10402,6 +11416,9 @@ namespace Briosa.Client.Transport {
       }
       if (HasRealValue) {
         size += 1 + 8;
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -10426,6 +11443,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasRealValue) {
         RealValue = other.RealValue;
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -10461,6 +11484,13 @@ namespace Briosa.Client.Transport {
             RealValue = input.ReadDouble();
             break;
           }
+          case 34: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -10493,6 +11523,13 @@ namespace Briosa.Client.Transport {
           }
           case 25: {
             RealValue = input.ReadDouble();
+            break;
+          }
+          case 34: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -10748,6 +11785,7 @@ namespace Briosa.Client.Transport {
       _hasBits0 = other._hasBits0;
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       trappingNodeId_ = other.trappingNodeId_;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -10796,6 +11834,21 @@ namespace Briosa.Client.Transport {
       _hasBits0 &= ~1;
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -10813,6 +11866,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (TrappingNodeId != other.TrappingNodeId) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -10822,6 +11876,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (HasTrappingNodeId) hash ^= TrappingNodeId.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -10848,6 +11903,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteInt32(TrappingNodeId);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -10866,6 +11925,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteInt32(TrappingNodeId);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -10881,6 +11944,9 @@ namespace Briosa.Client.Transport {
       }
       if (HasTrappingNodeId) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(TrappingNodeId);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -10902,6 +11968,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasTrappingNodeId) {
         TrappingNodeId = other.TrappingNodeId;
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -10933,6 +12005,13 @@ namespace Briosa.Client.Transport {
             TrappingNodeId = input.ReadInt32();
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -10961,6 +12040,13 @@ namespace Briosa.Client.Transport {
           }
           case 16: {
             TrappingNodeId = input.ReadInt32();
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -11213,6 +12299,7 @@ namespace Briosa.Client.Transport {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public SkipCalibrationApplianceNodeMeasurementRequest(SkipCalibrationApplianceNodeMeasurementRequest other) : this() {
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -11234,6 +12321,21 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 2;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -11250,6 +12352,7 @@ namespace Briosa.Client.Transport {
         return true;
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -11258,6 +12361,7 @@ namespace Briosa.Client.Transport {
     public override int GetHashCode() {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -11280,6 +12384,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(CalibrationApplianceNode);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -11294,6 +12402,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(CalibrationApplianceNode);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -11306,6 +12418,9 @@ namespace Briosa.Client.Transport {
       int size = 0;
       if (calibrationApplianceNode_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNode);
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -11324,6 +12439,12 @@ namespace Briosa.Client.Transport {
           CalibrationApplianceNode = new global::Briosa.Client.Transport.CollectionObjectName();
         }
         CalibrationApplianceNode.MergeFrom(other.CalibrationApplianceNode);
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -11351,6 +12472,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(CalibrationApplianceNode);
             break;
           }
+          case 18: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -11375,6 +12503,13 @@ namespace Briosa.Client.Transport {
               CalibrationApplianceNode = new global::Briosa.Client.Transport.CollectionObjectName();
             }
             input.ReadMessage(CalibrationApplianceNode);
+            break;
+          }
+          case 18: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }
@@ -11630,6 +12765,7 @@ namespace Briosa.Client.Transport {
       _hasBits0 = other._hasBits0;
       calibrationApplianceNode_ = other.calibrationApplianceNode_ != null ? other.calibrationApplianceNode_.Clone() : null;
       enableDisplayRobotJointUpdates_ = other.enableDisplayRobotJointUpdates_;
+      calibrationApplianceNodeItem_ = other.calibrationApplianceNodeItem_ != null ? other.calibrationApplianceNodeItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -11678,6 +12814,21 @@ namespace Briosa.Client.Transport {
       _hasBits0 &= ~1;
     }
 
+    /// <summary>Field number for the "calibration_appliance_node_item" field.</summary>
+    public const int CalibrationApplianceNodeItemFieldNumber = 3;
+    private global::Briosa.Client.Transport.CollectionItemName calibrationApplianceNodeItem_;
+    /// <summary>
+    /// Item alternative to calibration_appliance_node. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName CalibrationApplianceNodeItem {
+      get { return calibrationApplianceNodeItem_; }
+      set {
+        calibrationApplianceNodeItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -11695,6 +12846,7 @@ namespace Briosa.Client.Transport {
       }
       if (!object.Equals(CalibrationApplianceNode, other.CalibrationApplianceNode)) return false;
       if (EnableDisplayRobotJointUpdates != other.EnableDisplayRobotJointUpdates) return false;
+      if (!object.Equals(CalibrationApplianceNodeItem, other.CalibrationApplianceNodeItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -11704,6 +12856,7 @@ namespace Briosa.Client.Transport {
       int hash = 1;
       if (calibrationApplianceNode_ != null) hash ^= CalibrationApplianceNode.GetHashCode();
       if (HasEnableDisplayRobotJointUpdates) hash ^= EnableDisplayRobotJointUpdates.GetHashCode();
+      if (calibrationApplianceNodeItem_ != null) hash ^= CalibrationApplianceNodeItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -11730,6 +12883,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteBool(EnableDisplayRobotJointUpdates);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -11748,6 +12905,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(16);
         output.WriteBool(EnableDisplayRobotJointUpdates);
       }
+      if (calibrationApplianceNodeItem_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(CalibrationApplianceNodeItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -11763,6 +12924,9 @@ namespace Briosa.Client.Transport {
       }
       if (HasEnableDisplayRobotJointUpdates) {
         size += 1 + 1;
+      }
+      if (calibrationApplianceNodeItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(CalibrationApplianceNodeItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -11784,6 +12948,12 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasEnableDisplayRobotJointUpdates) {
         EnableDisplayRobotJointUpdates = other.EnableDisplayRobotJointUpdates;
+      }
+      if (other.calibrationApplianceNodeItem_ != null) {
+        if (calibrationApplianceNodeItem_ == null) {
+          CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        CalibrationApplianceNodeItem.MergeFrom(other.CalibrationApplianceNodeItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -11815,6 +12985,13 @@ namespace Briosa.Client.Transport {
             EnableDisplayRobotJointUpdates = input.ReadBool();
             break;
           }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
+            break;
+          }
         }
       }
     #endif
@@ -11843,6 +13020,13 @@ namespace Briosa.Client.Transport {
           }
           case 16: {
             EnableDisplayRobotJointUpdates = input.ReadBool();
+            break;
+          }
+          case 26: {
+            if (calibrationApplianceNodeItem_ == null) {
+              CalibrationApplianceNodeItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(CalibrationApplianceNodeItem);
             break;
           }
         }

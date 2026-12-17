@@ -9,6 +9,31 @@ Independent exact-target clients for the [Briosa SpatialAnalyzer bridge](https:/
 | 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.6.0 | 0.7.0 |
 | 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.6.0 | 0.7.0 |
 
+## Unreleased changes after Client 0.7.0
+
+The source in this repository changes 90 methods and needs a newer server
+than the published 0.7.0 packages. Rebuild every caller.
+
+On 86 methods, 91 inputs that name a relationship, event, dimension, scale
+bar, chart, SA report, report template, watch window or calibration
+appliance node now take a `CollectionItemName`. They include `itemsToReport`,
+`geometryRelationships` and the optional `saReportTemplate`. Parameter names,
+defaults and all other inputs are unchanged. Choose the `ItemType` by name
+and never cast an `ObjectType`, because the numbers differ. See
+[Item references](docs/item-reference-migration.md) for every method and the code change.
+
+Four TCP fixture methods change too. `ConstructTcpFixtureAsync`
+takes and returns a `CollectionItemName`. `AddNominalPointToTcpFixtureAsync`,
+`CalculateTcpFixtureUncertaintiesAsync` and
+`GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixAsync` take one. Use
+`ItemType.TcpFixture`. See
+[TCP fixture references](docs/tcp-fixture-item-migration.md) for the code change
+and for what to do if a result is invalid.
+
+This source requires compatibility 4.1 or a later revision of 4, so it
+rejects Server 0.14.0-dev.2. Portable tests cover every changed input. No
+licensed check of these changes has run from this client on either target.
+
 ## Moving to Client 0.7.0
 
 **Server 0.14.0** is the matching release for Client 0.7.0. The client
@@ -109,7 +134,8 @@ client upgrade. Each release's notes state which client versions work with it;
 see the
 [server version convention and compatibility table](https://github.com/spatialanalyzer/briosa/blob/main/docs/versioning.md).
 
-The 0.7.0 packages pin `0.14.0-dev.2`. Each must reject Server 0.9.2,
+The published 0.7.0 packages pin `0.14.0-dev.2`. The source after 0.7.0 pins
+`0.14.0-dev.4`. Each package must reject Server 0.9.2,
 0.10.0 and 0.13.1 before launch and pass the simulator checks on the
 matching development server. Client package versions are independent of the Briosa
 server version. See [Releasing](RELEASING.md) for registry publishing and

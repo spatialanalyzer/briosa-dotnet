@@ -25,7 +25,7 @@ public sealed class ServerDiscoveryTests : IDisposable
         var previous = new BriosaInstallation($"briosa-0.13.1-sa-{target}-win-x64", "Briosa.Server.exe",
             "0.13.1", "26f80ca4dee0f377ad52ff68c27f2a089bf878c2", target, "win-x64", 3, 3, "hash", "user");
         var current = new BriosaInstallation($"briosa-0.14.0-sa-{target}-win-x64", "Briosa.Server.exe",
-            "0.14.0", Identity.SourceRevision, target, "win-x64", 4, 0, "hash", "user");
+            "0.14.0", Identity.SourceRevision, target, "win-x64", 4, 1, "hash", "user");
         var (selected, code) = ServerSelectionPolicy.Select([previous, current], selection);
         Assert.Null(code);
         Assert.Same(current, selected);
@@ -95,7 +95,7 @@ public sealed class ServerDiscoveryTests : IDisposable
         var (server, capabilities) = Snapshot();
         BriosaProtocolCompatibility.Validate(server, capabilities);
         var installation = new BriosaInstallation("id", "path", server.Version.BriosaVersion,
-            server.Version.SourceRevision, Identity.SpatialAnalyzerTarget, "win-x64", 4, 0, "hash", "user");
+            server.Version.SourceRevision, Identity.SpatialAnalyzerTarget, "win-x64", 4, 1, "hash", "user");
         BriosaProtocolCompatibility.ValidateInstallation(server, installation);
         server.Version.SourceRevision = new string('b', 40);
         BriosaProtocolCompatibility.Validate(server, capabilities);
@@ -127,7 +127,7 @@ public sealed class ServerDiscoveryTests : IDisposable
                 ProtocolPackage = "briosa",
                 SpatialAnalyzerTarget = Identity.SpatialAnalyzerTarget
             },
-            Compatibility = new Transport.CompatibilityContract { Major = 4 },
+            Compatibility = new Transport.CompatibilityContract { Major = 4, Revision = 1 },
             TargetIsolationMode = Transport.TargetIsolationMode.SingleTenant
         }, new Transport.ListCapabilitiesResponse { ProtocolPackage = "briosa", SpatialAnalyzerTarget = Identity.SpatialAnalyzerTarget });
 
@@ -204,7 +204,7 @@ public sealed class ServerDiscoveryTests : IDisposable
             elevated, Path.Combine(_root, "user"), Path.Combine(_root, "machine"), [], [], protection);
 
     private string InstallCurrent(string scope, string version) =>
-        Install(Path.Combine(_root, scope, "Briosa", "Packages"), version, 4, 0);
+        Install(Path.Combine(_root, scope, "Briosa", "Packages"), version, 4, 1);
 
     private string Install() => Install(_root, "0.7.0", 1, 0);
 

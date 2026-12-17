@@ -26,49 +26,52 @@ namespace Briosa.Client.Transport {
           string.Concat(
             "CiFicmlvc2Evc2NhbGVfYmFyX29wZXJhdGlvbnMucHJvdG8SBmJyaW9zYRof",
             "YnJpb3NhL29wZXJhdGlvbl9vdXRjb21lcy5wcm90bxokYnJpb3NhL3NwYXRp",
-            "YWxfYW5hbHl6ZXJfdmFsdWVzLnByb3RvImUKFURlbGV0ZVNjYWxlQmFyUmVx",
-            "dWVzdBI5Cg5zY2FsZV9iYXJfbmFtZRgBIAEoCzIcLmJyaW9zYS5Db2xsZWN0",
-            "aW9uT2JqZWN0TmFtZUgAiAEBQhEKD19zY2FsZV9iYXJfbmFtZSJGChREZWxl",
-            "dGVTY2FsZUJhclJlc3VsdBIuCglleGVjdXRpb24Y6AcgASgLMhouYnJpb3Nh",
-            "Lk1wRXhlY3V0aW9uRGV0YWlscyJnChdHZXRTY2FsZUJhclN0YXRzUmVxdWVz",
-            "dBI5Cg5zY2FsZV9iYXJfbmFtZRgBIAEoCzIcLmJyaW9zYS5Db2xsZWN0aW9u",
-            "T2JqZWN0TmFtZUgAiAEBQhEKD19zY2FsZV9iYXJfbmFtZSLMAQoWR2V0U2Nh",
-            "bGVCYXJTdGF0c1Jlc3VsdBIbCg5ub21pbmFsX2xlbmd0aBgBIAEoAUgAiAEB",
-            "EhoKDWFjdHVhbF9sZW5ndGgYAiABKAFIAYgBARIWCglkZXZpYXRpb24YAyAB",
-            "KAFIAogBARIuCglleGVjdXRpb24Y6AcgASgLMhouYnJpb3NhLk1wRXhlY3V0",
-            "aW9uRGV0YWlsc0IRCg9fbm9taW5hbF9sZW5ndGhCEAoOX2FjdHVhbF9sZW5n",
-            "dGhCDAoKX2RldmlhdGlvbiLwAgoUU2NhbGVCYXJDaGVja1JlcXVlc3QSMQoR",
-            "c2NhbGVfYmFyX3BvaW50X2EYASABKAsyES5icmlvc2EuUG9pbnROYW1lSACI",
-            "AQESMQoRc2NhbGVfYmFyX3BvaW50X2IYAiABKAsyES5icmlvc2EuUG9pbnRO",
-            "YW1lSAGIAQESIAoTY3VycmVudF90ZW1wZXJhdHVyZRgDIAEoAUgCiAEBEiEK",
-            "FGxlbmd0aF9vZl9iYXJfYXRfNjhmGAQgASgBSAOIAQESGQoMbWF0ZXJpYWxf",
-            "Y3RlGAUgASgBSASIAQESFgoJdG9sZXJhbmNlGAYgASgBSAWIAQFCFAoSX3Nj",
-            "YWxlX2Jhcl9wb2ludF9hQhQKEl9zY2FsZV9iYXJfcG9pbnRfYkIWChRfY3Vy",
-            "cmVudF90ZW1wZXJhdHVyZUIXChVfbGVuZ3RoX29mX2Jhcl9hdF82OGZCDwoN",
-            "X21hdGVyaWFsX2N0ZUIMCgpfdG9sZXJhbmNlInkKE1NjYWxlQmFyQ2hlY2tS",
-            "ZXN1bHQSHQoQZGV2aWF0aW9uX2F0XzY4ZhgBIAEoAUgAiAEBEi4KCWV4ZWN1",
-            "dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxzQhMKEV9k",
-            "ZXZpYXRpb25fYXRfNjhmIpoBCh5TZXRJbndhcmRQb3NpdGl2ZU5vcm1hbFJl",
-            "cXVlc3QSNgoLb2JqZWN0X25hbWUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlv",
-            "bk9iamVjdE5hbWVIAIgBARIcCg9pbndhcmRfcG9zaXRpdmUYAiABKAhIAYgB",
-            "AUIOCgxfb2JqZWN0X25hbWVCEgoQX2lud2FyZF9wb3NpdGl2ZSJPCh1TZXRJ",
-            "bndhcmRQb3NpdGl2ZU5vcm1hbFJlc3VsdBIuCglleGVjdXRpb24Y6AcgASgL",
-            "MhouYnJpb3NhLk1wRXhlY3V0aW9uRGV0YWlsczLuAgoSU2NhbGVCYXJPcGVy",
-            "YXRpb25zEk0KDkRlbGV0ZVNjYWxlQmFyEh0uYnJpb3NhLkRlbGV0ZVNjYWxl",
-            "QmFyUmVxdWVzdBocLmJyaW9zYS5EZWxldGVTY2FsZUJhclJlc3VsdBJTChBH",
-            "ZXRTY2FsZUJhclN0YXRzEh8uYnJpb3NhLkdldFNjYWxlQmFyU3RhdHNSZXF1",
-            "ZXN0Gh4uYnJpb3NhLkdldFNjYWxlQmFyU3RhdHNSZXN1bHQSSgoNU2NhbGVC",
-            "YXJDaGVjaxIcLmJyaW9zYS5TY2FsZUJhckNoZWNrUmVxdWVzdBobLmJyaW9z",
-            "YS5TY2FsZUJhckNoZWNrUmVzdWx0EmgKF1NldElud2FyZFBvc2l0aXZlTm9y",
-            "bWFsEiYuYnJpb3NhLlNldElud2FyZFBvc2l0aXZlTm9ybWFsUmVxdWVzdBol",
-            "LmJyaW9zYS5TZXRJbndhcmRQb3NpdGl2ZU5vcm1hbFJlc3VsdEIJqgIGQnJp",
-            "b3NhYgZwcm90bzM="));
+            "YWxfYW5hbHl6ZXJfdmFsdWVzLnByb3RvIrEBChVEZWxldGVTY2FsZUJhclJl",
+            "cXVlc3QSOQoOc2NhbGVfYmFyX25hbWUYASABKAsyHC5icmlvc2EuQ29sbGVj",
+            "dGlvbk9iamVjdE5hbWVIAIgBARI3Cg5zY2FsZV9iYXJfaXRlbRgCIAEoCzIa",
+            "LmJyaW9zYS5Db2xsZWN0aW9uSXRlbU5hbWVIAYgBAUIRCg9fc2NhbGVfYmFy",
+            "X25hbWVCEQoPX3NjYWxlX2Jhcl9pdGVtIkYKFERlbGV0ZVNjYWxlQmFyUmVz",
+            "dWx0Ei4KCWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25E",
+            "ZXRhaWxzIrMBChdHZXRTY2FsZUJhclN0YXRzUmVxdWVzdBI5Cg5zY2FsZV9i",
+            "YXJfbmFtZRgBIAEoCzIcLmJyaW9zYS5Db2xsZWN0aW9uT2JqZWN0TmFtZUgA",
+            "iAEBEjcKDnNjYWxlX2Jhcl9pdGVtGAIgASgLMhouYnJpb3NhLkNvbGxlY3Rp",
+            "b25JdGVtTmFtZUgBiAEBQhEKD19zY2FsZV9iYXJfbmFtZUIRCg9fc2NhbGVf",
+            "YmFyX2l0ZW0izAEKFkdldFNjYWxlQmFyU3RhdHNSZXN1bHQSGwoObm9taW5h",
+            "bF9sZW5ndGgYASABKAFIAIgBARIaCg1hY3R1YWxfbGVuZ3RoGAIgASgBSAGI",
+            "AQESFgoJZGV2aWF0aW9uGAMgASgBSAKIAQESLgoJZXhlY3V0aW9uGOgHIAEo",
+            "CzIaLmJyaW9zYS5NcEV4ZWN1dGlvbkRldGFpbHNCEQoPX25vbWluYWxfbGVu",
+            "Z3RoQhAKDl9hY3R1YWxfbGVuZ3RoQgwKCl9kZXZpYXRpb24i8AIKFFNjYWxl",
+            "QmFyQ2hlY2tSZXF1ZXN0EjEKEXNjYWxlX2Jhcl9wb2ludF9hGAEgASgLMhEu",
+            "YnJpb3NhLlBvaW50TmFtZUgAiAEBEjEKEXNjYWxlX2Jhcl9wb2ludF9iGAIg",
+            "ASgLMhEuYnJpb3NhLlBvaW50TmFtZUgBiAEBEiAKE2N1cnJlbnRfdGVtcGVy",
+            "YXR1cmUYAyABKAFIAogBARIhChRsZW5ndGhfb2ZfYmFyX2F0XzY4ZhgEIAEo",
+            "AUgDiAEBEhkKDG1hdGVyaWFsX2N0ZRgFIAEoAUgEiAEBEhYKCXRvbGVyYW5j",
+            "ZRgGIAEoAUgFiAEBQhQKEl9zY2FsZV9iYXJfcG9pbnRfYUIUChJfc2NhbGVf",
+            "YmFyX3BvaW50X2JCFgoUX2N1cnJlbnRfdGVtcGVyYXR1cmVCFwoVX2xlbmd0",
+            "aF9vZl9iYXJfYXRfNjhmQg8KDV9tYXRlcmlhbF9jdGVCDAoKX3RvbGVyYW5j",
+            "ZSJ5ChNTY2FsZUJhckNoZWNrUmVzdWx0Eh0KEGRldmlhdGlvbl9hdF82OGYY",
+            "ASABKAFIAIgBARIuCglleGVjdXRpb24Y6AcgASgLMhouYnJpb3NhLk1wRXhl",
+            "Y3V0aW9uRGV0YWlsc0ITChFfZGV2aWF0aW9uX2F0XzY4ZiKaAQoeU2V0SW53",
+            "YXJkUG9zaXRpdmVOb3JtYWxSZXF1ZXN0EjYKC29iamVjdF9uYW1lGAEgASgL",
+            "MhwuYnJpb3NhLkNvbGxlY3Rpb25PYmplY3ROYW1lSACIAQESHAoPaW53YXJk",
+            "X3Bvc2l0aXZlGAIgASgISAGIAQFCDgoMX29iamVjdF9uYW1lQhIKEF9pbndh",
+            "cmRfcG9zaXRpdmUiTwodU2V0SW53YXJkUG9zaXRpdmVOb3JtYWxSZXN1bHQS",
+            "LgoJZXhlY3V0aW9uGOgHIAEoCzIaLmJyaW9zYS5NcEV4ZWN1dGlvbkRldGFp",
+            "bHMy7gIKElNjYWxlQmFyT3BlcmF0aW9ucxJNCg5EZWxldGVTY2FsZUJhchId",
+            "LmJyaW9zYS5EZWxldGVTY2FsZUJhclJlcXVlc3QaHC5icmlvc2EuRGVsZXRl",
+            "U2NhbGVCYXJSZXN1bHQSUwoQR2V0U2NhbGVCYXJTdGF0cxIfLmJyaW9zYS5H",
+            "ZXRTY2FsZUJhclN0YXRzUmVxdWVzdBoeLmJyaW9zYS5HZXRTY2FsZUJhclN0",
+            "YXRzUmVzdWx0EkoKDVNjYWxlQmFyQ2hlY2sSHC5icmlvc2EuU2NhbGVCYXJD",
+            "aGVja1JlcXVlc3QaGy5icmlvc2EuU2NhbGVCYXJDaGVja1Jlc3VsdBJoChdT",
+            "ZXRJbndhcmRQb3NpdGl2ZU5vcm1hbBImLmJyaW9zYS5TZXRJbndhcmRQb3Np",
+            "dGl2ZU5vcm1hbFJlcXVlc3QaJS5icmlvc2EuU2V0SW53YXJkUG9zaXRpdmVO",
+            "b3JtYWxSZXN1bHRCCaoCBkJyaW9zYWIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Briosa.Client.Transport.OperationOutcomesReflection.Descriptor, global::Briosa.Client.Transport.SpatialAnalyzerValuesReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.DeleteScaleBarRequest), global::Briosa.Client.Transport.DeleteScaleBarRequest.Parser, new[]{ "ScaleBarName" }, new[]{ "ScaleBarName" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.DeleteScaleBarRequest), global::Briosa.Client.Transport.DeleteScaleBarRequest.Parser, new[]{ "ScaleBarName", "ScaleBarItem" }, new[]{ "ScaleBarName", "ScaleBarItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.DeleteScaleBarResult), global::Briosa.Client.Transport.DeleteScaleBarResult.Parser, new[]{ "Execution" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetScaleBarStatsRequest), global::Briosa.Client.Transport.GetScaleBarStatsRequest.Parser, new[]{ "ScaleBarName" }, new[]{ "ScaleBarName" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetScaleBarStatsRequest), global::Briosa.Client.Transport.GetScaleBarStatsRequest.Parser, new[]{ "ScaleBarName", "ScaleBarItem" }, new[]{ "ScaleBarName", "ScaleBarItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetScaleBarStatsResult), global::Briosa.Client.Transport.GetScaleBarStatsResult.Parser, new[]{ "NominalLength", "ActualLength", "Deviation", "Execution" }, new[]{ "NominalLength", "ActualLength", "Deviation" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.ScaleBarCheckRequest), global::Briosa.Client.Transport.ScaleBarCheckRequest.Parser, new[]{ "ScaleBarPointA", "ScaleBarPointB", "CurrentTemperature", "LengthOfBarAt68F", "MaterialCte", "Tolerance" }, new[]{ "ScaleBarPointA", "ScaleBarPointB", "CurrentTemperature", "LengthOfBarAt68F", "MaterialCte", "Tolerance" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.ScaleBarCheckResult), global::Briosa.Client.Transport.ScaleBarCheckResult.Parser, new[]{ "DeviationAt68F", "Execution" }, new[]{ "DeviationAt68F" }, null, null, null),
@@ -116,6 +119,7 @@ namespace Briosa.Client.Transport {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public DeleteScaleBarRequest(DeleteScaleBarRequest other) : this() {
       scaleBarName_ = other.scaleBarName_ != null ? other.scaleBarName_.Clone() : null;
+      scaleBarItem_ = other.scaleBarItem_ != null ? other.scaleBarItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -137,6 +141,21 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "scale_bar_item" field.</summary>
+    public const int ScaleBarItemFieldNumber = 2;
+    private global::Briosa.Client.Transport.CollectionItemName scaleBarItem_;
+    /// <summary>
+    /// Item alternative to scale_bar_name. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName ScaleBarItem {
+      get { return scaleBarItem_; }
+      set {
+        scaleBarItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -153,6 +172,7 @@ namespace Briosa.Client.Transport {
         return true;
       }
       if (!object.Equals(ScaleBarName, other.ScaleBarName)) return false;
+      if (!object.Equals(ScaleBarItem, other.ScaleBarItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -161,6 +181,7 @@ namespace Briosa.Client.Transport {
     public override int GetHashCode() {
       int hash = 1;
       if (scaleBarName_ != null) hash ^= ScaleBarName.GetHashCode();
+      if (scaleBarItem_ != null) hash ^= ScaleBarItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -183,6 +204,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(ScaleBarName);
       }
+      if (scaleBarItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(ScaleBarItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -197,6 +222,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(ScaleBarName);
       }
+      if (scaleBarItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(ScaleBarItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -209,6 +238,9 @@ namespace Briosa.Client.Transport {
       int size = 0;
       if (scaleBarName_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(ScaleBarName);
+      }
+      if (scaleBarItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(ScaleBarItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -227,6 +259,12 @@ namespace Briosa.Client.Transport {
           ScaleBarName = new global::Briosa.Client.Transport.CollectionObjectName();
         }
         ScaleBarName.MergeFrom(other.ScaleBarName);
+      }
+      if (other.scaleBarItem_ != null) {
+        if (scaleBarItem_ == null) {
+          ScaleBarItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        ScaleBarItem.MergeFrom(other.ScaleBarItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -254,6 +292,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(ScaleBarName);
             break;
           }
+          case 18: {
+            if (scaleBarItem_ == null) {
+              ScaleBarItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(ScaleBarItem);
+            break;
+          }
         }
       }
     #endif
@@ -278,6 +323,13 @@ namespace Briosa.Client.Transport {
               ScaleBarName = new global::Briosa.Client.Transport.CollectionObjectName();
             }
             input.ReadMessage(ScaleBarName);
+            break;
+          }
+          case 18: {
+            if (scaleBarItem_ == null) {
+              ScaleBarItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(ScaleBarItem);
             break;
           }
         }
@@ -530,6 +582,7 @@ namespace Briosa.Client.Transport {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public GetScaleBarStatsRequest(GetScaleBarStatsRequest other) : this() {
       scaleBarName_ = other.scaleBarName_ != null ? other.scaleBarName_.Clone() : null;
+      scaleBarItem_ = other.scaleBarItem_ != null ? other.scaleBarItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -551,6 +604,21 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "scale_bar_item" field.</summary>
+    public const int ScaleBarItemFieldNumber = 2;
+    private global::Briosa.Client.Transport.CollectionItemName scaleBarItem_;
+    /// <summary>
+    /// Item alternative to scale_bar_name. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName ScaleBarItem {
+      get { return scaleBarItem_; }
+      set {
+        scaleBarItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -567,6 +635,7 @@ namespace Briosa.Client.Transport {
         return true;
       }
       if (!object.Equals(ScaleBarName, other.ScaleBarName)) return false;
+      if (!object.Equals(ScaleBarItem, other.ScaleBarItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -575,6 +644,7 @@ namespace Briosa.Client.Transport {
     public override int GetHashCode() {
       int hash = 1;
       if (scaleBarName_ != null) hash ^= ScaleBarName.GetHashCode();
+      if (scaleBarItem_ != null) hash ^= ScaleBarItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -597,6 +667,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(ScaleBarName);
       }
+      if (scaleBarItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(ScaleBarItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -611,6 +685,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(ScaleBarName);
       }
+      if (scaleBarItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(ScaleBarItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -623,6 +701,9 @@ namespace Briosa.Client.Transport {
       int size = 0;
       if (scaleBarName_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(ScaleBarName);
+      }
+      if (scaleBarItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(ScaleBarItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -641,6 +722,12 @@ namespace Briosa.Client.Transport {
           ScaleBarName = new global::Briosa.Client.Transport.CollectionObjectName();
         }
         ScaleBarName.MergeFrom(other.ScaleBarName);
+      }
+      if (other.scaleBarItem_ != null) {
+        if (scaleBarItem_ == null) {
+          ScaleBarItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        ScaleBarItem.MergeFrom(other.ScaleBarItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -668,6 +755,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(ScaleBarName);
             break;
           }
+          case 18: {
+            if (scaleBarItem_ == null) {
+              ScaleBarItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(ScaleBarItem);
+            break;
+          }
         }
       }
     #endif
@@ -692,6 +786,13 @@ namespace Briosa.Client.Transport {
               ScaleBarName = new global::Briosa.Client.Transport.CollectionObjectName();
             }
             input.ReadMessage(ScaleBarName);
+            break;
+          }
+          case 18: {
+            if (scaleBarItem_ == null) {
+              ScaleBarItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(ScaleBarItem);
             break;
           }
         }

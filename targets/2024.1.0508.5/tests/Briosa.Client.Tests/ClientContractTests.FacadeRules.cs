@@ -645,8 +645,9 @@ public sealed partial class ClientContractTests
     }
 
     // A response with every field set to a valid sample: one item per repeated
-    // field, the first field of each oneof, and a plain MP success.
-    private static IMessage PopulatedMessage(MessageDescriptor descriptor, int depth)
+    // field, the first field of each oneof, and a plain MP success. A constructed
+    // TCP fixture has only its item encoding.
+    internal static IMessage PopulatedMessage(MessageDescriptor descriptor, int depth)
     {
         var message = (IMessage)Activator.CreateInstance(descriptor.ClrType)!;
         if (descriptor.Name == "Transform")
@@ -691,7 +692,46 @@ public sealed partial class ClientContractTests
             }
         }
 
+        if (message is Transport.CollectionObjectName reference)
+        {
+            // A returned concrete reference cannot have the selector wildcard.
+            reference.ObjectType = Transport.ObjectType.Plane;
+        }
+
+        if (message is Transport.GetCurrentTrappingStatusResult trapping)
+        {
+            foreach (var path in new[] { "status.active", "status.focused_item", "status.instrument" })
+            {
+                trapping.Execution.OutputRetrievals.Add(Retrieved(path));
+            }
+        }
+        else if (message is not Transport.ConstructTcpFixtureResult &&
+            descriptor.FindFieldByName("execution")?.Accessor.GetValue(message) is Transport.MpExecutionDetails execution &&
+            descriptor.Fields.InFieldNumberOrder().Any(field => !field.IsRepeated && field.FieldType == FieldType.Message &&
+                (field.MessageType == Transport.CollectionObjectName.Descriptor ||
+                 field.MessageType == Transport.CollectionItemName.Descriptor)))
+        {
+            foreach (var field in descriptor.Fields.InFieldNumberOrder().Where(field => field.Name != "execution"))
+            {
+                execution.OutputRetrievals.Add(Retrieved(field.Name));
+            }
+        }
+
+        if (message is Transport.ConstructTcpFixtureResult fixture)
+        {
+            // A 4.1 server answers in one encoding, with that field's retrieval row.
+            fixture.ResultingTcpFixture = null;
+            fixture.Execution.OutputRetrievals.Add(new Transport.OutputRetrievalDetails
+            {
+                FieldName = "resulting_tcp_fixture_item",
+                State = Transport.OutputRetrievalState.Retrieved,
+            });
+        }
+
         return message;
+
+        static Transport.OutputRetrievalDetails Retrieved(string field) =>
+            new() { FieldName = field, State = Transport.OutputRetrievalState.Retrieved };
     }
 
     private static object SampleWireValue(FieldDescriptor field, int depth) => field.FieldType switch

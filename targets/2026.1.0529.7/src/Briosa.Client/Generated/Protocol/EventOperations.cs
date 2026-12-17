@@ -26,52 +26,57 @@ namespace Briosa.Client.Transport {
           string.Concat(
             "Ch1icmlvc2EvZXZlbnRfb3BlcmF0aW9ucy5wcm90bxIGYnJpb3NhGh9icmlv",
             "c2Evb3BlcmF0aW9uX291dGNvbWVzLnByb3RvGiRicmlvc2Evc3BhdGlhbF9h",
-            "bmFseXplcl92YWx1ZXMucHJvdG8iWgoSRGVsZXRlRXZlbnRSZXF1ZXN0EjUK",
-            "CmV2ZW50X25hbWUYASABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5h",
-            "bWVIAIgBAUINCgtfZXZlbnRfbmFtZSJDChFEZWxldGVFdmVudFJlc3VsdBIu",
+            "bmFseXplcl92YWx1ZXMucHJvdG8ingEKEkRlbGV0ZUV2ZW50UmVxdWVzdBI1",
+            "CgpldmVudF9uYW1lGAEgASgLMhwuYnJpb3NhLkNvbGxlY3Rpb25PYmplY3RO",
+            "YW1lSACIAQESMwoKZXZlbnRfaXRlbRgCIAEoCzIaLmJyaW9zYS5Db2xsZWN0",
+            "aW9uSXRlbU5hbWVIAYgBAUINCgtfZXZlbnRfbmFtZUINCgtfZXZlbnRfaXRl",
+            "bSJDChFEZWxldGVFdmVudFJlc3VsdBIuCglleGVjdXRpb24Y6AcgASgLMhou",
+            "YnJpb3NhLk1wRXhlY3V0aW9uRGV0YWlscyKAAgoZRXhwb3J0RXZlbnRSZWZM",
+            "aXN0UmVxdWVzdBIuCgpldmVudF9saXN0GAEgAygLMhouYnJpb3NhLkNvbGxl",
+            "Y3Rpb25JdGVtTmFtZRItCglmaWxlX3BhdGgYAiABKAsyFS5icmlvc2EuRmls",
+            "ZVJlZmVyZW5jZUgAiAEBEh4KEWRlY2ltYWxfcHJlY2lzaW9uGAMgASgFSAGI",
+            "AQESJAoXb3ZlcndyaXRlX2V4aXN0aW5nX2ZpbGUYBCABKAhIAogBAUIMCgpf",
+            "ZmlsZV9wYXRoQhQKEl9kZWNpbWFsX3ByZWNpc2lvbkIaChhfb3ZlcndyaXRl",
+            "X2V4aXN0aW5nX2ZpbGUiSgoYRXhwb3J0RXZlbnRSZWZMaXN0UmVzdWx0Ei4K",
+            "CWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxz",
+            "In4KIkdldEl0aEV2ZW50RnJvbUV2ZW50UmVmTGlzdFJlcXVlc3QSLgoKZXZl",
+            "bnRfbGlzdBgBIAMoCzIaLmJyaW9zYS5Db2xsZWN0aW9uSXRlbU5hbWUSGAoL",
+            "ZXZlbnRfaW5kZXgYAiABKAVIAIgBAUIOCgxfZXZlbnRfaW5kZXginwEKIUdl",
+            "dEl0aEV2ZW50RnJvbUV2ZW50UmVmTGlzdFJlc3VsdBI3Cg5yZXN1bHRhbnRf",
+            "aXRlbRgBIAEoCzIaLmJyaW9zYS5Db2xsZWN0aW9uSXRlbU5hbWVIAIgBARIu",
             "CglleGVjdXRpb24Y6AcgASgLMhouYnJpb3NhLk1wRXhlY3V0aW9uRGV0YWls",
-            "cyKAAgoZRXhwb3J0RXZlbnRSZWZMaXN0UmVxdWVzdBIuCgpldmVudF9saXN0",
-            "GAEgAygLMhouYnJpb3NhLkNvbGxlY3Rpb25JdGVtTmFtZRItCglmaWxlX3Bh",
-            "dGgYAiABKAsyFS5icmlvc2EuRmlsZVJlZmVyZW5jZUgAiAEBEh4KEWRlY2lt",
-            "YWxfcHJlY2lzaW9uGAMgASgFSAGIAQESJAoXb3ZlcndyaXRlX2V4aXN0aW5n",
-            "X2ZpbGUYBCABKAhIAogBAUIMCgpfZmlsZV9wYXRoQhQKEl9kZWNpbWFsX3By",
-            "ZWNpc2lvbkIaChhfb3ZlcndyaXRlX2V4aXN0aW5nX2ZpbGUiSgoYRXhwb3J0",
-            "RXZlbnRSZWZMaXN0UmVzdWx0Ei4KCWV4ZWN1dGlvbhjoByABKAsyGi5icmlv",
-            "c2EuTXBFeGVjdXRpb25EZXRhaWxzIn4KIkdldEl0aEV2ZW50RnJvbUV2ZW50",
-            "UmVmTGlzdFJlcXVlc3QSLgoKZXZlbnRfbGlzdBgBIAMoCzIaLmJyaW9zYS5D",
-            "b2xsZWN0aW9uSXRlbU5hbWUSGAoLZXZlbnRfaW5kZXgYAiABKAVIAIgBAUIO",
-            "CgxfZXZlbnRfaW5kZXginwEKIUdldEl0aEV2ZW50RnJvbUV2ZW50UmVmTGlz",
-            "dFJlc3VsdBI3Cg5yZXN1bHRhbnRfaXRlbRgBIAEoCzIaLmJyaW9zYS5Db2xs",
-            "ZWN0aW9uSXRlbU5hbWVIAIgBARIuCglleGVjdXRpb24Y6AcgASgLMhouYnJp",
-            "b3NhLk1wRXhlY3V0aW9uRGV0YWlsc0IRCg9fcmVzdWx0YW50X2l0ZW0iWAom",
-            "R2V0TnVtYmVyT2ZFdmVudHNJbkV2ZW50UmVmTGlzdFJlcXVlc3QSLgoKZXZl",
-            "bnRfbGlzdBgBIAMoCzIaLmJyaW9zYS5Db2xsZWN0aW9uSXRlbU5hbWUigQEK",
-            "JUdldE51bWJlck9mRXZlbnRzSW5FdmVudFJlZkxpc3RSZXN1bHQSGAoLdG90",
-            "YWxfY291bnQYASABKAVIAIgBARIuCglleGVjdXRpb24Y6AcgASgLMhouYnJp",
-            "b3NhLk1wRXhlY3V0aW9uRGV0YWlsc0IOCgxfdG90YWxfY291bnQi9AEKElJl",
-            "bmFtZUV2ZW50UmVxdWVzdBI+ChNvcmlnaW5hbF9ldmVudF9uYW1lGAEgASgL",
-            "MhwuYnJpb3NhLkNvbGxlY3Rpb25PYmplY3ROYW1lSACIAQESOQoObmV3X2V2",
-            "ZW50X25hbWUYAiABKAsyHC5icmlvc2EuQ29sbGVjdGlvbk9iamVjdE5hbWVI",
-            "AYgBARIgChNvdmVyd3JpdGVfaWZfZXhpc3RzGAMgASgISAKIAQFCFgoUX29y",
-            "aWdpbmFsX2V2ZW50X25hbWVCEQoPX25ld19ldmVudF9uYW1lQhYKFF9vdmVy",
-            "d3JpdGVfaWZfZXhpc3RzIkMKEVJlbmFtZUV2ZW50UmVzdWx0Ei4KCWV4ZWN1",
-            "dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxzMvEDCg9F",
-            "dmVudE9wZXJhdGlvbnMSRAoLRGVsZXRlRXZlbnQSGi5icmlvc2EuRGVsZXRl",
-            "RXZlbnRSZXF1ZXN0GhkuYnJpb3NhLkRlbGV0ZUV2ZW50UmVzdWx0ElkKEkV4",
-            "cG9ydEV2ZW50UmVmTGlzdBIhLmJyaW9zYS5FeHBvcnRFdmVudFJlZkxpc3RS",
-            "ZXF1ZXN0GiAuYnJpb3NhLkV4cG9ydEV2ZW50UmVmTGlzdFJlc3VsdBJ0ChtH",
-            "ZXRJdGhFdmVudEZyb21FdmVudFJlZkxpc3QSKi5icmlvc2EuR2V0SXRoRXZl",
-            "bnRGcm9tRXZlbnRSZWZMaXN0UmVxdWVzdBopLmJyaW9zYS5HZXRJdGhFdmVu",
-            "dEZyb21FdmVudFJlZkxpc3RSZXN1bHQSgAEKH0dldE51bWJlck9mRXZlbnRz",
-            "SW5FdmVudFJlZkxpc3QSLi5icmlvc2EuR2V0TnVtYmVyT2ZFdmVudHNJbkV2",
-            "ZW50UmVmTGlzdFJlcXVlc3QaLS5icmlvc2EuR2V0TnVtYmVyT2ZFdmVudHNJ",
-            "bkV2ZW50UmVmTGlzdFJlc3VsdBJECgtSZW5hbWVFdmVudBIaLmJyaW9zYS5S",
-            "ZW5hbWVFdmVudFJlcXVlc3QaGS5icmlvc2EuUmVuYW1lRXZlbnRSZXN1bHRC",
-            "CaoCBkJyaW9zYWIGcHJvdG8z"));
+            "c0IRCg9fcmVzdWx0YW50X2l0ZW0iWAomR2V0TnVtYmVyT2ZFdmVudHNJbkV2",
+            "ZW50UmVmTGlzdFJlcXVlc3QSLgoKZXZlbnRfbGlzdBgBIAMoCzIaLmJyaW9z",
+            "YS5Db2xsZWN0aW9uSXRlbU5hbWUigQEKJUdldE51bWJlck9mRXZlbnRzSW5F",
+            "dmVudFJlZkxpc3RSZXN1bHQSGAoLdG90YWxfY291bnQYASABKAVIAIgBARIu",
+            "CglleGVjdXRpb24Y6AcgASgLMhouYnJpb3NhLk1wRXhlY3V0aW9uRGV0YWls",
+            "c0IOCgxfdG90YWxfY291bnQilgMKElJlbmFtZUV2ZW50UmVxdWVzdBI+ChNv",
+            "cmlnaW5hbF9ldmVudF9uYW1lGAEgASgLMhwuYnJpb3NhLkNvbGxlY3Rpb25P",
+            "YmplY3ROYW1lSACIAQESOQoObmV3X2V2ZW50X25hbWUYAiABKAsyHC5icmlv",
+            "c2EuQ29sbGVjdGlvbk9iamVjdE5hbWVIAYgBARIgChNvdmVyd3JpdGVfaWZf",
+            "ZXhpc3RzGAMgASgISAKIAQESPAoTb3JpZ2luYWxfZXZlbnRfaXRlbRgEIAEo",
+            "CzIaLmJyaW9zYS5Db2xsZWN0aW9uSXRlbU5hbWVIA4gBARI3Cg5uZXdfZXZl",
+            "bnRfaXRlbRgFIAEoCzIaLmJyaW9zYS5Db2xsZWN0aW9uSXRlbU5hbWVIBIgB",
+            "AUIWChRfb3JpZ2luYWxfZXZlbnRfbmFtZUIRCg9fbmV3X2V2ZW50X25hbWVC",
+            "FgoUX292ZXJ3cml0ZV9pZl9leGlzdHNCFgoUX29yaWdpbmFsX2V2ZW50X2l0",
+            "ZW1CEQoPX25ld19ldmVudF9pdGVtIkMKEVJlbmFtZUV2ZW50UmVzdWx0Ei4K",
+            "CWV4ZWN1dGlvbhjoByABKAsyGi5icmlvc2EuTXBFeGVjdXRpb25EZXRhaWxz",
+            "MvEDCg9FdmVudE9wZXJhdGlvbnMSRAoLRGVsZXRlRXZlbnQSGi5icmlvc2Eu",
+            "RGVsZXRlRXZlbnRSZXF1ZXN0GhkuYnJpb3NhLkRlbGV0ZUV2ZW50UmVzdWx0",
+            "ElkKEkV4cG9ydEV2ZW50UmVmTGlzdBIhLmJyaW9zYS5FeHBvcnRFdmVudFJl",
+            "Zkxpc3RSZXF1ZXN0GiAuYnJpb3NhLkV4cG9ydEV2ZW50UmVmTGlzdFJlc3Vs",
+            "dBJ0ChtHZXRJdGhFdmVudEZyb21FdmVudFJlZkxpc3QSKi5icmlvc2EuR2V0",
+            "SXRoRXZlbnRGcm9tRXZlbnRSZWZMaXN0UmVxdWVzdBopLmJyaW9zYS5HZXRJ",
+            "dGhFdmVudEZyb21FdmVudFJlZkxpc3RSZXN1bHQSgAEKH0dldE51bWJlck9m",
+            "RXZlbnRzSW5FdmVudFJlZkxpc3QSLi5icmlvc2EuR2V0TnVtYmVyT2ZFdmVu",
+            "dHNJbkV2ZW50UmVmTGlzdFJlcXVlc3QaLS5icmlvc2EuR2V0TnVtYmVyT2ZF",
+            "dmVudHNJbkV2ZW50UmVmTGlzdFJlc3VsdBJECgtSZW5hbWVFdmVudBIaLmJy",
+            "aW9zYS5SZW5hbWVFdmVudFJlcXVlc3QaGS5icmlvc2EuUmVuYW1lRXZlbnRS",
+            "ZXN1bHRCCaoCBkJyaW9zYWIGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Briosa.Client.Transport.OperationOutcomesReflection.Descriptor, global::Briosa.Client.Transport.SpatialAnalyzerValuesReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.DeleteEventRequest), global::Briosa.Client.Transport.DeleteEventRequest.Parser, new[]{ "EventName" }, new[]{ "EventName" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.DeleteEventRequest), global::Briosa.Client.Transport.DeleteEventRequest.Parser, new[]{ "EventName", "EventItem" }, new[]{ "EventName", "EventItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.DeleteEventResult), global::Briosa.Client.Transport.DeleteEventResult.Parser, new[]{ "Execution" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.ExportEventRefListRequest), global::Briosa.Client.Transport.ExportEventRefListRequest.Parser, new[]{ "EventList", "FilePath", "DecimalPrecision", "OverwriteExistingFile" }, new[]{ "FilePath", "DecimalPrecision", "OverwriteExistingFile" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.ExportEventRefListResult), global::Briosa.Client.Transport.ExportEventRefListResult.Parser, new[]{ "Execution" }, null, null, null, null),
@@ -79,7 +84,7 @@ namespace Briosa.Client.Transport {
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetIthEventFromEventRefListResult), global::Briosa.Client.Transport.GetIthEventFromEventRefListResult.Parser, new[]{ "ResultantItem", "Execution" }, new[]{ "ResultantItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetNumberOfEventsInEventRefListRequest), global::Briosa.Client.Transport.GetNumberOfEventsInEventRefListRequest.Parser, new[]{ "EventList" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.GetNumberOfEventsInEventRefListResult), global::Briosa.Client.Transport.GetNumberOfEventsInEventRefListResult.Parser, new[]{ "TotalCount", "Execution" }, new[]{ "TotalCount" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.RenameEventRequest), global::Briosa.Client.Transport.RenameEventRequest.Parser, new[]{ "OriginalEventName", "NewEventName", "OverwriteIfExists" }, new[]{ "OriginalEventName", "NewEventName", "OverwriteIfExists" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.RenameEventRequest), global::Briosa.Client.Transport.RenameEventRequest.Parser, new[]{ "OriginalEventName", "NewEventName", "OverwriteIfExists", "OriginalEventItem", "NewEventItem" }, new[]{ "OriginalEventName", "NewEventName", "OverwriteIfExists", "OriginalEventItem", "NewEventItem" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Briosa.Client.Transport.RenameEventResult), global::Briosa.Client.Transport.RenameEventResult.Parser, new[]{ "Execution" }, null, null, null, null)
           }));
     }
@@ -123,6 +128,7 @@ namespace Briosa.Client.Transport {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public DeleteEventRequest(DeleteEventRequest other) : this() {
       eventName_ = other.eventName_ != null ? other.eventName_.Clone() : null;
+      eventItem_ = other.eventItem_ != null ? other.eventItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -144,6 +150,21 @@ namespace Briosa.Client.Transport {
       }
     }
 
+    /// <summary>Field number for the "event_item" field.</summary>
+    public const int EventItemFieldNumber = 2;
+    private global::Briosa.Client.Transport.CollectionItemName eventItem_;
+    /// <summary>
+    /// Item alternative to event_name. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName EventItem {
+      get { return eventItem_; }
+      set {
+        eventItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -160,6 +181,7 @@ namespace Briosa.Client.Transport {
         return true;
       }
       if (!object.Equals(EventName, other.EventName)) return false;
+      if (!object.Equals(EventItem, other.EventItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -168,6 +190,7 @@ namespace Briosa.Client.Transport {
     public override int GetHashCode() {
       int hash = 1;
       if (eventName_ != null) hash ^= EventName.GetHashCode();
+      if (eventItem_ != null) hash ^= EventItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -190,6 +213,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(EventName);
       }
+      if (eventItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(EventItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -204,6 +231,10 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(10);
         output.WriteMessage(EventName);
       }
+      if (eventItem_ != null) {
+        output.WriteRawTag(18);
+        output.WriteMessage(EventItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -216,6 +247,9 @@ namespace Briosa.Client.Transport {
       int size = 0;
       if (eventName_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(EventName);
+      }
+      if (eventItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(EventItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -234,6 +268,12 @@ namespace Briosa.Client.Transport {
           EventName = new global::Briosa.Client.Transport.CollectionObjectName();
         }
         EventName.MergeFrom(other.EventName);
+      }
+      if (other.eventItem_ != null) {
+        if (eventItem_ == null) {
+          EventItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        EventItem.MergeFrom(other.EventItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -261,6 +301,13 @@ namespace Briosa.Client.Transport {
             input.ReadMessage(EventName);
             break;
           }
+          case 18: {
+            if (eventItem_ == null) {
+              EventItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(EventItem);
+            break;
+          }
         }
       }
     #endif
@@ -285,6 +332,13 @@ namespace Briosa.Client.Transport {
               EventName = new global::Briosa.Client.Transport.CollectionObjectName();
             }
             input.ReadMessage(EventName);
+            break;
+          }
+          case 18: {
+            if (eventItem_ == null) {
+              EventItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(EventItem);
             break;
           }
         }
@@ -2029,6 +2083,8 @@ namespace Briosa.Client.Transport {
       originalEventName_ = other.originalEventName_ != null ? other.originalEventName_.Clone() : null;
       newEventName_ = other.newEventName_ != null ? other.newEventName_.Clone() : null;
       overwriteIfExists_ = other.overwriteIfExists_;
+      originalEventItem_ = other.originalEventItem_ != null ? other.originalEventItem_.Clone() : null;
+      newEventItem_ = other.newEventItem_ != null ? other.newEventItem_.Clone() : null;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -2089,6 +2145,36 @@ namespace Briosa.Client.Transport {
       _hasBits0 &= ~1;
     }
 
+    /// <summary>Field number for the "original_event_item" field.</summary>
+    public const int OriginalEventItemFieldNumber = 4;
+    private global::Briosa.Client.Transport.CollectionItemName originalEventItem_;
+    /// <summary>
+    /// Item alternative to original_event_name. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName OriginalEventItem {
+      get { return originalEventItem_; }
+      set {
+        originalEventItem_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "new_event_item" field.</summary>
+    public const int NewEventItemFieldNumber = 5;
+    private global::Briosa.Client.Transport.CollectionItemName newEventItem_;
+    /// <summary>
+    /// Item alternative to new_event_name. Supply exactly one of the two fields.
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Briosa.Client.Transport.CollectionItemName NewEventItem {
+      get { return newEventItem_; }
+      set {
+        newEventItem_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -2107,6 +2193,8 @@ namespace Briosa.Client.Transport {
       if (!object.Equals(OriginalEventName, other.OriginalEventName)) return false;
       if (!object.Equals(NewEventName, other.NewEventName)) return false;
       if (OverwriteIfExists != other.OverwriteIfExists) return false;
+      if (!object.Equals(OriginalEventItem, other.OriginalEventItem)) return false;
+      if (!object.Equals(NewEventItem, other.NewEventItem)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -2117,6 +2205,8 @@ namespace Briosa.Client.Transport {
       if (originalEventName_ != null) hash ^= OriginalEventName.GetHashCode();
       if (newEventName_ != null) hash ^= NewEventName.GetHashCode();
       if (HasOverwriteIfExists) hash ^= OverwriteIfExists.GetHashCode();
+      if (originalEventItem_ != null) hash ^= OriginalEventItem.GetHashCode();
+      if (newEventItem_ != null) hash ^= NewEventItem.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -2147,6 +2237,14 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(24);
         output.WriteBool(OverwriteIfExists);
       }
+      if (originalEventItem_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(OriginalEventItem);
+      }
+      if (newEventItem_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(NewEventItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -2169,6 +2267,14 @@ namespace Briosa.Client.Transport {
         output.WriteRawTag(24);
         output.WriteBool(OverwriteIfExists);
       }
+      if (originalEventItem_ != null) {
+        output.WriteRawTag(34);
+        output.WriteMessage(OriginalEventItem);
+      }
+      if (newEventItem_ != null) {
+        output.WriteRawTag(42);
+        output.WriteMessage(NewEventItem);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -2187,6 +2293,12 @@ namespace Briosa.Client.Transport {
       }
       if (HasOverwriteIfExists) {
         size += 1 + 1;
+      }
+      if (originalEventItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(OriginalEventItem);
+      }
+      if (newEventItem_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(NewEventItem);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -2214,6 +2326,18 @@ namespace Briosa.Client.Transport {
       }
       if (other.HasOverwriteIfExists) {
         OverwriteIfExists = other.OverwriteIfExists;
+      }
+      if (other.originalEventItem_ != null) {
+        if (originalEventItem_ == null) {
+          OriginalEventItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        OriginalEventItem.MergeFrom(other.OriginalEventItem);
+      }
+      if (other.newEventItem_ != null) {
+        if (newEventItem_ == null) {
+          NewEventItem = new global::Briosa.Client.Transport.CollectionItemName();
+        }
+        NewEventItem.MergeFrom(other.NewEventItem);
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -2252,6 +2376,20 @@ namespace Briosa.Client.Transport {
             OverwriteIfExists = input.ReadBool();
             break;
           }
+          case 34: {
+            if (originalEventItem_ == null) {
+              OriginalEventItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(OriginalEventItem);
+            break;
+          }
+          case 42: {
+            if (newEventItem_ == null) {
+              NewEventItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(NewEventItem);
+            break;
+          }
         }
       }
     #endif
@@ -2287,6 +2425,20 @@ namespace Briosa.Client.Transport {
           }
           case 24: {
             OverwriteIfExists = input.ReadBool();
+            break;
+          }
+          case 34: {
+            if (originalEventItem_ == null) {
+              OriginalEventItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(OriginalEventItem);
+            break;
+          }
+          case 42: {
+            if (newEventItem_ == null) {
+              NewEventItem = new global::Briosa.Client.Transport.CollectionItemName();
+            }
+            input.ReadMessage(NewEventItem);
             break;
           }
         }

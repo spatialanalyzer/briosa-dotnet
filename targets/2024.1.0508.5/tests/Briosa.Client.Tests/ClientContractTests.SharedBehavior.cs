@@ -93,19 +93,19 @@ public sealed partial class ClientContractTests
         var transport = new FakeTransport();
         await using var client = CreateClient(new FakeServerLauncher(), transport);
         await client.StartAsync();
-        var report = new CollectionObjectName { CollectionName = "C", ObjectName = "Report", ObjectType = ObjectType.Any };
-        var template = report with { ObjectName = "Template" };
+        var report = new CollectionItemName { CollectionName = "C", ItemName = "Report", ItemType = ItemType.SaReport };
+        var template = report with { ItemName = "Template", ItemType = ItemType.SaReportTemplate };
 
         Transport.MakeNewSaReportRequest Request() =>
             Transport.MakeNewSaReportRequest.Parser.ParseFrom(transport.LastOperationRequest!.ToByteArray());
 
         await client.MakeNewSaReportAsync(report);
-        Assert.Null(Request().SaReportTemplate);
+        Assert.Null(Request().SaReportTemplateItem);
         await client.MakeNewSaReportAsync(report, saReportTemplate: null);
-        Assert.Null(Request().SaReportTemplate);
+        Assert.Null(Request().SaReportTemplateItem);
         await client.MakeNewSaReportAsync(report, template);
-        Assert.Equal("Template", Request().SaReportTemplate.ObjectName);
-        Assert.Equal("Report", Request().NewSaReportName.ObjectName);
+        Assert.Equal("Template", Request().SaReportTemplateItem.ItemName);
+        Assert.Equal("Report", Request().NewSaReportItem.ItemName);
         Assert.Equal(3, transport.Calls.Count(call => call.StartsWith("operation:", StringComparison.Ordinal)));
     }
 }
