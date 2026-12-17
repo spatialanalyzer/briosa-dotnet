@@ -131,7 +131,7 @@ public sealed partial class ClientContractTests
                 ProtocolPackage = Transport.BriosaProtocolIdentity.ProtocolPackage,
                 SpatialAnalyzerTarget = Transport.BriosaProtocolIdentity.SpatialAnalyzerTarget,
             },
-            Compatibility = new Transport.CompatibilityContract { Major = 4 },
+            Compatibility = new Transport.CompatibilityContract { Major = 4, Revision = 1 },
             TargetIsolationMode = Transport.TargetIsolationMode.SingleTenant,
         },
         new Transport.ListCapabilitiesResponse

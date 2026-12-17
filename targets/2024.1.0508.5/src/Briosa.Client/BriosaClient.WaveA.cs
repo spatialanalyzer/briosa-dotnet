@@ -2367,7 +2367,7 @@ public sealed partial class BriosaClient
     }
 
     public Task DeleteDimensionAsync(
-        CollectionObjectName dimensionName,
+        CollectionItemName dimensionName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -2375,7 +2375,8 @@ public sealed partial class BriosaClient
             new Transport.DeleteDimensionRequest(),
             new Dictionary<string, object?>
             {
-                ["dimension_name"] = dimensionName,
+                ["dimension_name"] = null, // The 4.0 object encoding.
+                ["dimension_item"] = dimensionName,
             });
         return InvokeOperationAsync(
             "briosa.DimensionOperations",
@@ -2387,7 +2388,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<GetDimensionValueResult> GetDimensionValueAsync(
-        CollectionObjectName dimensionName,
+        CollectionItemName dimensionName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -2395,7 +2396,8 @@ public sealed partial class BriosaClient
             new Transport.GetDimensionValueRequest(),
             new Dictionary<string, object?>
             {
-                ["dimension_name"] = dimensionName,
+                ["dimension_name"] = null, // The 4.0 object encoding.
+                ["dimension_item"] = dimensionName,
             });
         return InvokeOperationAsync<GetDimensionValueResult>(
             "briosa.DimensionOperations",
@@ -2439,7 +2441,7 @@ public sealed partial class BriosaClient
     }
 
     public Task DeleteEventAsync(
-        CollectionObjectName eventName,
+        CollectionItemName eventName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -2447,7 +2449,8 @@ public sealed partial class BriosaClient
             new Transport.DeleteEventRequest(),
             new Dictionary<string, object?>
             {
-                ["event_name"] = eventName,
+                ["event_name"] = null, // The 4.0 object encoding.
+                ["event_item"] = eventName,
             });
         return InvokeOperationAsync(
             "briosa.EventOperations",
@@ -2527,8 +2530,8 @@ public sealed partial class BriosaClient
     }
 
     public Task RenameEventAsync(
-        CollectionObjectName originalEventName,
-        CollectionObjectName newEventName,
+        CollectionItemName originalEventName,
+        CollectionItemName newEventName,
         bool overwriteIfExists = false,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -2537,8 +2540,10 @@ public sealed partial class BriosaClient
             new Transport.RenameEventRequest(),
             new Dictionary<string, object?>
             {
-                ["original_event_name"] = originalEventName,
-                ["new_event_name"] = newEventName,
+                ["original_event_name"] = null, // The 4.0 object encoding.
+                ["original_event_item"] = originalEventName,
+                ["new_event_name"] = null, // The 4.0 object encoding.
+                ["new_event_item"] = newEventName,
                 ["overwrite_if_exists"] = overwriteIfExists,
             });
         return InvokeOperationAsync(
@@ -4954,7 +4959,7 @@ public sealed partial class BriosaClient
     }
 
     public Task GeomRelationshipReuseIgnoredInputPointsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -4962,7 +4967,8 @@ public sealed partial class BriosaClient
             new Transport.GeomRelationshipReuseIgnoredInputPointsRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync(
             "briosa.RelationshipOperations",
@@ -4974,7 +4980,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<GetGeomRelationshipAutoVectorsResult> GetGeomRelationshipAutoVectorsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -4982,7 +4988,8 @@ public sealed partial class BriosaClient
             new Transport.GetGeomRelationshipAutoVectorsRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<GetGeomRelationshipAutoVectorsResult>(
             "briosa.RelationshipOperations",
@@ -4994,7 +5001,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<PointName[]> GetGeomRelationshipCardinalPointsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5002,7 +5009,8 @@ public sealed partial class BriosaClient
             new Transport.GetGeomRelationshipCardinalPointsRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<PointName[]>(
             "briosa.RelationshipOperations",
@@ -5014,7 +5022,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<GetGeomRelationshipCriteriaResult> GetGeomRelationshipCriteriaAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         string criteria = "",
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -5023,7 +5031,8 @@ public sealed partial class BriosaClient
             new Transport.GetGeomRelationshipCriteriaRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["criteria"] = criteria,
             });
         return InvokeOperationAsync<GetGeomRelationshipCriteriaResult>(
@@ -5036,7 +5045,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<PointName> GetGeomRelationshipMeasuredAvgPointAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5044,7 +5053,8 @@ public sealed partial class BriosaClient
             new Transport.GetGeomRelationshipMeasuredAvgPointRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<PointName>(
             "briosa.RelationshipOperations",
@@ -5056,7 +5066,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<CollectionObjectName> GetGeomRelationshipMeasuredGeometryAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5064,7 +5074,8 @@ public sealed partial class BriosaClient
             new Transport.GetGeomRelationshipMeasuredGeometryRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<CollectionObjectName>(
             "briosa.RelationshipOperations",
@@ -5076,7 +5087,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<PointName> GetGeomRelationshipNominalAvgPointAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5084,7 +5095,8 @@ public sealed partial class BriosaClient
             new Transport.GetGeomRelationshipNominalAvgPointRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<PointName>(
             "briosa.RelationshipOperations",
@@ -5096,7 +5108,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<CollectionObjectName> GetGeomRelationshipNominalGeometryAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5104,7 +5116,8 @@ public sealed partial class BriosaClient
             new Transport.GetGeomRelationshipNominalGeometryRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<CollectionObjectName>(
             "briosa.RelationshipOperations",
@@ -5116,7 +5129,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<GetGeomRelationshipPointListResult> GetGeomRelationshipPointListAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5124,7 +5137,8 @@ public sealed partial class BriosaClient
             new Transport.GetGeomRelationshipPointListRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<GetGeomRelationshipPointListResult>(
             "briosa.RelationshipOperations",
@@ -5136,7 +5150,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<CollectionObjectName> GetGeomRelationshipProjectionPlaneAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5144,7 +5158,8 @@ public sealed partial class BriosaClient
             new Transport.GetGeomRelationshipProjectionPlaneRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<CollectionObjectName>(
             "briosa.RelationshipOperations",
@@ -5156,7 +5171,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<GetPipeRelationshipCutStatusResult> GetPipeRelationshipCutStatusAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5164,7 +5179,8 @@ public sealed partial class BriosaClient
             new Transport.GetPipeRelationshipCutStatusRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<GetPipeRelationshipCutStatusResult>(
             "briosa.RelationshipOperations",
@@ -5176,7 +5192,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<GetPipeRelationshipPropertiesResult> GetPipeRelationshipPropertiesAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5184,7 +5200,8 @@ public sealed partial class BriosaClient
             new Transport.GetPipeRelationshipPropertiesRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<GetPipeRelationshipPropertiesResult>(
             "briosa.RelationshipOperations",
@@ -5196,7 +5213,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<GetPipeRelationshipWeightsResult> GetPipeRelationshipWeightsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5204,7 +5221,8 @@ public sealed partial class BriosaClient
             new Transport.GetPipeRelationshipWeightsRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<GetPipeRelationshipWeightsResult>(
             "briosa.RelationshipOperations",
@@ -5256,7 +5274,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<GetRelationshipProjectionOptionsResult> GetRelationshipProjectionOptionsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5264,7 +5282,8 @@ public sealed partial class BriosaClient
             new Transport.GetRelationshipProjectionOptionsRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<GetRelationshipProjectionOptionsResult>(
             "briosa.RelationshipOperations",
@@ -5276,7 +5295,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<CollectionObjectName> GetRelationshipReportingFrameAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5284,7 +5303,8 @@ public sealed partial class BriosaClient
             new Transport.GetRelationshipReportingFrameRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<CollectionObjectName>(
             "briosa.RelationshipOperations",
@@ -5296,7 +5316,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<GetRelationshipSubSamplingOptionsResult> GetRelationshipSubSamplingOptionsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5304,7 +5324,8 @@ public sealed partial class BriosaClient
             new Transport.GetRelationshipSubSamplingOptionsRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<GetRelationshipSubSamplingOptionsResult>(
             "briosa.RelationshipOperations",
@@ -5316,7 +5337,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<GetRelationshipToleranceScalarTypeResult> GetRelationshipToleranceScalarTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5324,7 +5345,8 @@ public sealed partial class BriosaClient
             new Transport.GetRelationshipToleranceScalarTypeRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<GetRelationshipToleranceScalarTypeResult>(
             "briosa.RelationshipOperations",
@@ -5336,7 +5358,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<GetRelationshipToleranceVectorTypeResult> GetRelationshipToleranceVectorTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5344,7 +5366,8 @@ public sealed partial class BriosaClient
             new Transport.GetRelationshipToleranceVectorTypeRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<GetRelationshipToleranceVectorTypeResult>(
             "briosa.RelationshipOperations",
@@ -5356,7 +5379,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<string> GetRelationshipTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5364,7 +5387,8 @@ public sealed partial class BriosaClient
             new Transport.GetRelationshipTypeRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<string>(
             "briosa.RelationshipOperations",
@@ -5376,7 +5400,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<double> GetRelationshipWeightingAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -5384,7 +5408,8 @@ public sealed partial class BriosaClient
             new Transport.GetRelationshipWeightingRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
             });
         return InvokeOperationAsync<double>(
             "briosa.RelationshipOperations",
@@ -5396,7 +5421,7 @@ public sealed partial class BriosaClient
     }
 
     public Task MakePipeFittingRelationshipAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         CollectionObjectName pipe1ObjectName,
         CollectionObjectName pipe2ObjectName,
         Action<MpCompletion>? onMpCompletion = null,
@@ -5406,7 +5431,8 @@ public sealed partial class BriosaClient
             new Transport.MakePipeFittingRelationshipRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["pipe_1_object_name"] = pipe1ObjectName,
                 ["pipe_2_object_name"] = pipe2ObjectName,
             });
@@ -5420,7 +5446,7 @@ public sealed partial class BriosaClient
     }
 
     public Task MakePipeRelationshipCutAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool pipe1MakeCut,
         bool pipe1CreateFrame,
         CollectionObjectName pipe1FrameName,
@@ -5434,7 +5460,8 @@ public sealed partial class BriosaClient
             new Transport.MakePipeRelationshipCutRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["pipe_1_make_cut"] = pipe1MakeCut,
                 ["pipe_1_create_frame"] = pipe1CreateFrame,
                 ["pipe_1_frame_name"] = pipe1FrameName,
@@ -5452,7 +5479,7 @@ public sealed partial class BriosaClient
     }
 
     public Task PipeRelationshipForceCutToFrameAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool pipe1ForceCutToFrame,
         CollectionObjectName pipe1FrameName,
         bool pipe2ForceCutToFrame,
@@ -5464,7 +5491,8 @@ public sealed partial class BriosaClient
             new Transport.PipeRelationshipForceCutToFrameRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["pipe_1_force_cut_to_frame"] = pipe1ForceCutToFrame,
                 ["pipe_1_frame_name"] = pipe1FrameName,
                 ["pipe_2_force_cut_to_frame"] = pipe2ForceCutToFrame,
@@ -5481,7 +5509,7 @@ public sealed partial class BriosaClient
 
 
     public Task SetGeomRelationshipAutoVectorsNominalAvnAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool createAutoVectorsAvn,
         PointFilterInputType pointsType,
         Action<MpCompletion>? onMpCompletion = null,
@@ -5491,7 +5519,8 @@ public sealed partial class BriosaClient
             new Transport.SetGeomRelationshipAutoVectorsNominalAvnRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["create_auto_vectors_avn"] = createAutoVectorsAvn,
                 ["points_type"] = pointsType,
             });
@@ -5505,7 +5534,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetGeomRelationshipCardinalPointsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool createCardinalPtsWhenFitting = true,
         bool prefixCardinalPtsNameWithRelName = true,
         string cardinalPtsGroupName = "GR-Cardinal Pts",
@@ -5516,7 +5545,8 @@ public sealed partial class BriosaClient
             new Transport.SetGeomRelationshipCardinalPointsRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["create_cardinal_pts_when_fitting"] = createCardinalPtsWhenFitting,
                 ["prefix_cardinal_pts_name_with_rel_name"] = prefixCardinalPtsNameWithRelName,
                 ["cardinal_pts_group_name"] = cardinalPtsGroupName,
@@ -5531,7 +5561,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetGeomRelationshipCriteriaAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         string criteria = "",
         bool showInReport = true,
         ToleranceScalarOptions toleranceOptions = default,
@@ -5544,7 +5574,8 @@ public sealed partial class BriosaClient
             new Transport.SetGeomRelationshipCriteriaRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["criteria"] = criteria,
                 ["show_in_report"] = showInReport,
                 ["tolerance_options"] = toleranceOptions,
@@ -5561,7 +5592,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetGeomRelationshipMeasuredGeometryAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         CollectionObjectName measuredGeometry,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -5570,7 +5601,8 @@ public sealed partial class BriosaClient
             new Transport.SetGeomRelationshipMeasuredGeometryRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["measured_geometry"] = measuredGeometry,
             });
         return InvokeOperationAsync(
@@ -5607,7 +5639,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetGeomRelationshipNominalGeometryAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool compareToNominal,
         CollectionObjectName nominalGeometry,
         Action<MpCompletion>? onMpCompletion = null,
@@ -5617,7 +5649,8 @@ public sealed partial class BriosaClient
             new Transport.SetGeomRelationshipNominalGeometryRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["compare_to_nominal"] = compareToNominal,
                 ["nominal_geometry"] = nominalGeometry,
             });
@@ -5631,7 +5664,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetGeomRelationshipProjectionPlaneAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool projectToPlane,
         CollectionObjectName projectionPlaneName,
         Action<MpCompletion>? onMpCompletion = null,
@@ -5641,7 +5674,8 @@ public sealed partial class BriosaClient
             new Transport.SetGeomRelationshipProjectionPlaneRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["project_to_plane"] = projectToPlane,
                 ["projection_plane_name"] = projectionPlaneName,
             });
@@ -5655,7 +5689,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetObjectToObjectDirectionRelationshipFitConstraintsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         FitConstraintScalarOptions angleBetweenVectorsFitConstraints = default,
         FitConstraintScalarOptions mutualPerpendicularLengthFitConstraints = default,
         Action<MpCompletion>? onMpCompletion = null,
@@ -5665,7 +5699,8 @@ public sealed partial class BriosaClient
             new Transport.SetObjectToObjectDirectionRelationshipFitConstraintsRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["angle_between_vectors_fit_constraints"] = angleBetweenVectorsFitConstraints,
                 ["mutual_perpendicular_length_fit_constraints"] = mutualPerpendicularLengthFitConstraints,
             });
@@ -5679,7 +5714,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetPipeRelationshipSegmentPropertiesAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         double pipe1InnerDiameter = 0.000000,
         double pipe1OuterDiameter = 0.000000,
         double pipe1CutBegin = 0.000000,
@@ -5695,7 +5730,8 @@ public sealed partial class BriosaClient
             new Transport.SetPipeRelationshipSegmentPropertiesRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["pipe_1_inner_diameter"] = pipe1InnerDiameter,
                 ["pipe_1_outer_diameter"] = pipe1OuterDiameter,
                 ["pipe_1_cut_begin"] = pipe1CutBegin,
@@ -5751,7 +5787,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetRelationshipAutoVectorsFitAvfAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool createAutoVectorsAvf = false,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -5760,7 +5796,8 @@ public sealed partial class BriosaClient
             new Transport.SetRelationshipAutoVectorsFitAvfRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["create_auto_vectors_avf"] = createAutoVectorsAvf,
             });
         return InvokeOperationAsync(
@@ -5774,7 +5811,7 @@ public sealed partial class BriosaClient
 
 
     public Task SetRelationshipDesiredMeasCountAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         int desiredMeasurementCount = 0,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -5783,7 +5820,8 @@ public sealed partial class BriosaClient
             new Transport.SetRelationshipDesiredMeasCountRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["desired_measurement_count"] = desiredMeasurementCount,
             });
         return InvokeOperationAsync(
@@ -5818,7 +5856,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetRelationshipFitConstraintsScalarTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         FitConstraintScalarOptions fitConstraintOptions = default,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -5827,7 +5865,8 @@ public sealed partial class BriosaClient
             new Transport.SetRelationshipFitConstraintsScalarTypeRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["fit_constraint_options"] = fitConstraintOptions,
             });
         return InvokeOperationAsync(
@@ -5840,7 +5879,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetRelationshipOrientationFitConstraintsVectorTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         ToleranceVectorOptions orientationVectorConstraint,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -5849,7 +5888,8 @@ public sealed partial class BriosaClient
             new Transport.SetRelationshipOrientationFitConstraintsVectorTypeRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["orientation_vector_constraint"] = orientationVectorConstraint,
             });
         return InvokeOperationAsync(
@@ -5882,7 +5922,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetRelationshipPositionFitConstraintsVectorTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         ToleranceVectorOptions positionVectorConstraint,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -5891,7 +5931,8 @@ public sealed partial class BriosaClient
             new Transport.SetRelationshipPositionFitConstraintsVectorTypeRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["position_vector_constraint"] = positionVectorConstraint,
             });
         return InvokeOperationAsync(
@@ -5904,7 +5945,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetRelationshipProjectionOptionsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         ProjectionOptions projectionOptions,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -5913,7 +5954,8 @@ public sealed partial class BriosaClient
             new Transport.SetRelationshipProjectionOptionsRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["projection_options"] = projectionOptions,
             });
         return InvokeOperationAsync(
@@ -5926,7 +5968,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetRelationshipReportingFrameAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         CollectionObjectName reportingFrame,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -5935,7 +5977,8 @@ public sealed partial class BriosaClient
             new Transport.SetRelationshipReportingFrameRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["reporting_frame"] = reportingFrame,
             });
         return InvokeOperationAsync(
@@ -5949,7 +5992,7 @@ public sealed partial class BriosaClient
 
 
     public Task SetRelationshipSubSamplingOptionsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool useEveryIthPoint = false,
         int iValue = 20,
         bool useNoMoreThanNPoints = true,
@@ -5961,7 +6004,8 @@ public sealed partial class BriosaClient
             new Transport.SetRelationshipSubSamplingOptionsRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["use_every_ith_point"] = useEveryIthPoint,
                 ["i_value"] = iValue,
                 ["use_no_more_than_n_points"] = useNoMoreThanNPoints,
@@ -5977,7 +6021,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetRelationshipToleranceScalarTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         ToleranceScalarOptions toleranceOptions = default,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -5986,7 +6030,8 @@ public sealed partial class BriosaClient
             new Transport.SetRelationshipToleranceScalarTypeRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["tolerance_options"] = toleranceOptions,
             });
         return InvokeOperationAsync(
@@ -5999,7 +6044,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetRelationshipToleranceVectorTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         ToleranceVectorOptions vectorTolerance,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -6008,7 +6053,8 @@ public sealed partial class BriosaClient
             new Transport.SetRelationshipToleranceVectorTypeRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["vector_tolerance"] = vectorTolerance,
             });
         return InvokeOperationAsync(
@@ -6025,7 +6071,7 @@ public sealed partial class BriosaClient
     /// <c>voxelRenderingDiameter</c>: -1.0 selects fast rendering.<br/>
     /// </remarks>
     public Task SetRelationshipVoxelCloudDisplayAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool enableVoxelCloudDisplay,
         double voxelSize,
         int minPtsCountPerVoxel,
@@ -6040,7 +6086,8 @@ public sealed partial class BriosaClient
             new Transport.SetRelationshipVoxelCloudDisplayRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["enable_voxel_cloud_display"] = enableVoxelCloudDisplay,
                 ["voxel_size"] = voxelSize,
                 ["min_pts_count_per_voxel"] = minPtsCountPerVoxel,
@@ -6059,7 +6106,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetRelationshipWeightingAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         double weight = 0.000000,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -6068,7 +6115,8 @@ public sealed partial class BriosaClient
             new Transport.SetRelationshipWeightingRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["weight"] = weight,
             });
         return InvokeOperationAsync(
@@ -6237,8 +6285,8 @@ public sealed partial class BriosaClient
     }
 
     public Task AddItemToSaReportAtLocationAsync(
-        CollectionObjectName reportName,
-        CollectionObjectName itemName,
+        CollectionItemName reportName,
+        CollectionItemName itemName,
         int pageNumber = 0,
         double horizontalLocation = 1.000000,
         double verticalLocation = 1.000000,
@@ -6250,8 +6298,10 @@ public sealed partial class BriosaClient
             new Transport.AddItemToSaReportAtLocationRequest(),
             new Dictionary<string, object?>
             {
-                ["report_name"] = reportName,
-                ["item_name"] = itemName,
+                ["report_name"] = null, // The 4.0 object encoding.
+                ["report_item"] = reportName,
+                ["item_name"] = null, // The 4.0 object encoding.
+                ["item"] = itemName,
                 ["page_number"] = pageNumber,
                 ["horizontal_location"] = horizontalLocation,
                 ["vertical_location"] = verticalLocation,
@@ -6333,8 +6383,8 @@ public sealed partial class BriosaClient
     }
 
     public Task AppendItemsToSaReportAsync(
-        CollectionObjectName reportName,
-        IEnumerable<CollectionObjectName> itemsToReport,
+        CollectionItemName reportName,
+        IEnumerable<CollectionItemName> itemsToReport,
         bool showReport = false,
         bool beginOnNewPage = false,
         Action<MpCompletion>? onMpCompletion = null,
@@ -6344,8 +6394,10 @@ public sealed partial class BriosaClient
             new Transport.AppendItemsToSaReportRequest(),
             new Dictionary<string, object?>
             {
-                ["report_name"] = reportName,
-                ["items_to_report"] = itemsToReport,
+                ["report_name"] = null, // The 4.0 object encoding.
+                ["report_item"] = reportName,
+                ["items_to_report"] = Array.Empty<CollectionObjectName>(), // The 4.0 object encoding.
+                ["report_items"] = itemsToReport,
                 ["show_report"] = showReport,
                 ["begin_on_new_page"] = beginOnNewPage,
             });
@@ -6454,7 +6506,7 @@ public sealed partial class BriosaClient
 
     public Task CombineSaReportsAsync(
         IEnumerable<CollectionItemName> saReportsToCombine,
-        CollectionObjectName outputSaReportName,
+        CollectionItemName outputSaReportName,
         bool showReport = false,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -6464,7 +6516,8 @@ public sealed partial class BriosaClient
             new Dictionary<string, object?>
             {
                 ["sa_reports_to_combine"] = saReportsToCombine,
-                ["output_sa_report_name"] = outputSaReportName,
+                ["output_sa_report_name"] = null, // The 4.0 object encoding.
+                ["output_sa_report_item"] = outputSaReportName,
                 ["show_report"] = showReport,
             });
         return InvokeOperationAsync(
@@ -6553,7 +6606,7 @@ public sealed partial class BriosaClient
     }
 
     public Task DeleteChartAsync(
-        CollectionObjectName chartName,
+        CollectionItemName chartName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -6561,7 +6614,8 @@ public sealed partial class BriosaClient
             new Transport.DeleteChartRequest(),
             new Dictionary<string, object?>
             {
-                ["chart_name"] = chartName,
+                ["chart_name"] = null, // The 4.0 object encoding.
+                ["chart_item"] = chartName,
             });
         return InvokeOperationAsync(
             "briosa.ReportingOperations",
@@ -6633,7 +6687,7 @@ public sealed partial class BriosaClient
     }
 
     public Task DeleteSaReportAsync(
-        CollectionObjectName reportName,
+        CollectionItemName reportName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -6641,7 +6695,8 @@ public sealed partial class BriosaClient
             new Transport.DeleteSaReportRequest(),
             new Dictionary<string, object?>
             {
-                ["report_name"] = reportName,
+                ["report_name"] = null, // The 4.0 object encoding.
+                ["report_item"] = reportName,
             });
         return InvokeOperationAsync(
             "briosa.ReportingOperations",
@@ -6653,7 +6708,7 @@ public sealed partial class BriosaClient
     }
 
     public Task DeleteSaReportTemplateAsync(
-        CollectionObjectName reportTemplateName,
+        CollectionItemName reportTemplateName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -6661,7 +6716,8 @@ public sealed partial class BriosaClient
             new Transport.DeleteSaReportTemplateRequest(),
             new Dictionary<string, object?>
             {
-                ["report_template_name"] = reportTemplateName,
+                ["report_template_name"] = null, // The 4.0 object encoding.
+                ["report_template_item"] = reportTemplateName,
             });
         return InvokeOperationAsync(
             "briosa.ReportingOperations",
@@ -6717,7 +6773,7 @@ public sealed partial class BriosaClient
     }
 
     public Task GenerateUpdateTemplatedReportAsync(
-        CollectionObjectName reportTemplate,
+        CollectionItemName reportTemplate,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -6725,7 +6781,8 @@ public sealed partial class BriosaClient
             new Transport.GenerateUpdateTemplatedReportRequest(),
             new Dictionary<string, object?>
             {
-                ["report_template"] = reportTemplate,
+                ["report_template"] = null, // The 4.0 object encoding.
+                ["report_template_item"] = reportTemplate,
             });
         return InvokeOperationAsync(
             "briosa.ReportingOperations",
@@ -6869,8 +6926,8 @@ public sealed partial class BriosaClient
     /// Omit <paramref name="saReportTemplate"/> or pass <see langword="null"/> to leave the report template unset.
     /// </remarks>
     public Task MakeNewSaReportAsync(
-        CollectionObjectName newSaReportName,
-        CollectionObjectName? saReportTemplate = null,
+        CollectionItemName newSaReportName,
+        CollectionItemName? saReportTemplate = null,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -6878,8 +6935,10 @@ public sealed partial class BriosaClient
             new Transport.MakeNewSaReportRequest(),
             new Dictionary<string, object?>
             {
-                ["new_sa_report_name"] = newSaReportName,
-                ["sa_report_template"] = saReportTemplate,
+                ["new_sa_report_name"] = null, // The 4.0 object encoding.
+                ["new_sa_report_item"] = newSaReportName,
+                ["sa_report_template"] = null, // The 4.0 object encoding.
+                ["sa_report_template_item"] = saReportTemplate,
             });
         return InvokeOperationAsync(
             "briosa.ReportingOperations",
@@ -7023,7 +7082,7 @@ public sealed partial class BriosaClient
     }
 
     public Task OutputSaReportToExcelAsync(
-        CollectionObjectName reportName,
+        CollectionItemName reportName,
         FileReference fileName,
         bool showFile = false,
         Action<MpCompletion>? onMpCompletion = null,
@@ -7033,7 +7092,8 @@ public sealed partial class BriosaClient
             new Transport.OutputSaReportToExcelRequest(),
             new Dictionary<string, object?>
             {
-                ["report_name"] = reportName,
+                ["report_name"] = null, // The 4.0 object encoding.
+                ["report_item"] = reportName,
                 ["file_name"] = fileName,
                 ["show_file"] = showFile,
             });
@@ -7047,7 +7107,7 @@ public sealed partial class BriosaClient
     }
 
     public Task OutputSaReportToPdfAsync(
-        CollectionObjectName reportName,
+        CollectionItemName reportName,
         FileReference fileName,
         bool showPdf = false,
         Action<MpCompletion>? onMpCompletion = null,
@@ -7057,7 +7117,8 @@ public sealed partial class BriosaClient
             new Transport.OutputSaReportToPdfRequest(),
             new Dictionary<string, object?>
             {
-                ["report_name"] = reportName,
+                ["report_name"] = null, // The 4.0 object encoding.
+                ["report_item"] = reportName,
                 ["file_name"] = fileName,
                 ["show_pdf"] = showPdf,
             });
@@ -7074,7 +7135,7 @@ public sealed partial class BriosaClient
     /// <c>reportName</c>: Optional in the MP editor; the existing API presence and omission behavior is unchanged.<br/>
     /// </remarks>
     public Task QuickReportAsync(
-        CollectionObjectName itemName,
+        CollectionItemName itemName,
         string reportName = "",
         bool openReport = false,
         Action<MpCompletion>? onMpCompletion = null,
@@ -7084,7 +7145,8 @@ public sealed partial class BriosaClient
             new Transport.QuickReportRequest(),
             new Dictionary<string, object?>
             {
-                ["item_name"] = itemName,
+                ["item_name"] = null, // The 4.0 object encoding.
+                ["item"] = itemName,
                 ["report_name"] = reportName,
                 ["open_report"] = openReport,
             });
@@ -7460,7 +7522,7 @@ public sealed partial class BriosaClient
     }
 
     public Task SetRelationshipReportOptionsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         PointDeltaReportOptions reportOptions,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -7469,7 +7531,8 @@ public sealed partial class BriosaClient
             new Transport.SetRelationshipReportOptionsRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["report_options"] = reportOptions,
             });
         return InvokeOperationAsync(
@@ -7632,7 +7695,7 @@ public sealed partial class BriosaClient
     }
 
     public Task DeleteScaleBarAsync(
-        CollectionObjectName scaleBarName,
+        CollectionItemName scaleBarName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -7640,7 +7703,8 @@ public sealed partial class BriosaClient
             new Transport.DeleteScaleBarRequest(),
             new Dictionary<string, object?>
             {
-                ["scale_bar_name"] = scaleBarName,
+                ["scale_bar_name"] = null, // The 4.0 object encoding.
+                ["scale_bar_item"] = scaleBarName,
             });
         return InvokeOperationAsync(
             "briosa.ScaleBarOperations",
@@ -7652,7 +7716,7 @@ public sealed partial class BriosaClient
     }
 
     public Task<GetScaleBarStatsResult> GetScaleBarStatsAsync(
-        CollectionObjectName scaleBarName,
+        CollectionItemName scaleBarName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -7660,7 +7724,8 @@ public sealed partial class BriosaClient
             new Transport.GetScaleBarStatsRequest(),
             new Dictionary<string, object?>
             {
-                ["scale_bar_name"] = scaleBarName,
+                ["scale_bar_name"] = null, // The 4.0 object encoding.
+                ["scale_bar_item"] = scaleBarName,
             });
         return InvokeOperationAsync<GetScaleBarStatsResult>(
             "briosa.ScaleBarOperations",
@@ -10975,9 +11040,9 @@ public sealed partial class BriosaClient
     }
 
     public Task ShowHideRelationshipWatchAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool showRelationshipWatch,
-        CollectionObjectName relationshipWatchWindowProperties,
+        CollectionItemName relationshipWatchWindowProperties,
         int windowTopLeftXPosition = 0,
         int windowTopLeftYPosition = 0,
         int windowWidth = 0,
@@ -10989,9 +11054,11 @@ public sealed partial class BriosaClient
             new Transport.ShowHideRelationshipWatchRequest(),
             new Dictionary<string, object?>
             {
-                ["relationship_name"] = relationshipName,
+                ["relationship_name"] = null, // The 4.0 object encoding.
+                ["relationship_item"] = relationshipName,
                 ["show_relationship_watch"] = showRelationshipWatch,
-                ["relationship_watch_window_properties"] = relationshipWatchWindowProperties,
+                ["relationship_watch_window_properties"] = null, // The 4.0 object encoding.
+                ["relationship_watch_window_properties_item"] = relationshipWatchWindowProperties,
                 ["window_top_left_x_position"] = windowTopLeftXPosition,
                 ["window_top_left_y_position"] = windowTopLeftYPosition,
                 ["window_width"] = windowWidth,

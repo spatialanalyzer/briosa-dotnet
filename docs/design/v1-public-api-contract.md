@@ -167,12 +167,27 @@ single-precision representation may lose MP data.
 three-argument constructor supplies all three. An object initializer must
 name every coordinate.
 
+`CollectionObjectName` and `CollectionItemName` have separate type enums whose
+numbers differ. Select a type by name and never cast between them. An input
+confirmed as an item takes `CollectionItemName`, and the client sends only the
+item field. It never fills in the older object field or converts one type to
+the other. Geometry inputs, and inputs not confirmed as items, keep
+`CollectionObjectName`.
+
 For `optionalGroupNameSuffix`, `pointSuffix`, `scaleImagePercent`,
 `calibrationName` and `calibrationId`, omission and `null` leave the wire
 field absent. An explicit value, including the empty string or zero, sets
 the field. Each calibration selector has its own presence.
 
 ### Results and nullability
+
+After Client 0.7.0, a single returned object or item must include
+a nonblank collection and name, a type defined for that target and
+consistent retrieval details. This includes `FocusedItem` in a successful
+trapping status read. A stored variable can contain an explicit `Any`.
+A concrete reporting frame cannot. An invalid result raises
+`BriosaProtocolException` after `onMpCompletion` runs. The client does
+not retry. Request selectors and members of lists retain their own rules.
 
 Top-level MP output cardinality maps to C# as follows:
 

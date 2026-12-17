@@ -16,8 +16,9 @@ internal static class ServerSelectionPolicy
     internal const string LegacyRevision = "32a3b56ba4ae31ea5ec6ec3b2aa051eb61c866aa";
 
     // The imported major and this floor apply to both selection and discovery.
-    // Server 0.14.0 starts at 4.0. Discovery must also match the selected manifest.
-    internal const uint MinimumCompatibilityRevision = 0;
+    // Revision 1 added the item reference fields, which a 4.0 server cannot read.
+    // Discovery must also match the selected manifest.
+    internal const uint MinimumCompatibilityRevision = 1;
 
     internal static bool Compatible(uint major, uint revision, string version, string source,
         uint requiredMajor = Identity.CompatibilityMajor, uint minimumRevision = MinimumCompatibilityRevision) =>

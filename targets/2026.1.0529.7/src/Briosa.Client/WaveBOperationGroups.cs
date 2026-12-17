@@ -3,6 +3,7 @@
 #pragma warning disable CA1720
 #pragma warning disable CA1805 // Explicit initializers preserve reviewed MP defaults.
 #pragma warning disable CS1591
+using Google.Protobuf;
 using Transport = Briosa.Client.Transport;
 
 namespace Briosa;
@@ -5848,7 +5849,7 @@ public sealed class BriosaInstrumentOperations
     }
 
     public Task AddNominalPointToTcpFixtureAsync(
-        CollectionObjectName tcpFixture,
+        CollectionItemName tcpFixture,
         string nominalPointName,
         Vector nominalPointLocation,
         double varXx = 0.0,
@@ -5864,7 +5865,9 @@ public sealed class BriosaInstrumentOperations
             new Transport.AddNominalPointToTcpFixtureRequest(),
             new Dictionary<string, object?>
             {
-                ["tcp_fixture"] = tcpFixture,
+                // The 4.0 object encoding. It cannot name a TCP fixture.
+                ["tcp_fixture"] = null,
+                ["tcp_fixture_item"] = tcpFixture,
                 ["nominal_point_name"] = nominalPointName,
                 ["nominal_point_location"] = nominalPointLocation,
                 ["var_xx"] = varXx,
@@ -6218,7 +6221,7 @@ public sealed class BriosaInstrumentOperations
     }
 
     public Task<TcpFixtureUncertainties> CalculateTcpFixtureUncertaintiesAsync(
-        CollectionObjectName tcpFixture,
+        CollectionItemName tcpFixture,
         IEnumerable<PointName> tcpMeasurements,
         Transform tcpInWorking,
         Action<MpCompletion>? onMpCompletion = null,
@@ -6228,7 +6231,9 @@ public sealed class BriosaInstrumentOperations
             new Transport.CalculateTcpFixtureUncertaintiesRequest(),
             new Dictionary<string, object?>
             {
-                ["tcp_fixture"] = tcpFixture,
+                // The 4.0 object encoding. It cannot name a TCP fixture.
+                ["tcp_fixture"] = null,
+                ["tcp_fixture_item"] = tcpFixture,
                 ["tcp_in_working"] = tcpInWorking,
                 ["tcp_measurements"] = tcpMeasurements,
             });
@@ -6497,8 +6502,15 @@ public sealed class BriosaInstrumentOperations
             cancellationToken);
     }
 
-    public Task<CollectionObjectName> ConstructTcpFixtureAsync(
-        CollectionObjectName requestedTcpFixture,
+    /// <summary>Constructs a TCP fixture and returns the item SpatialAnalyzer created.</summary>
+    /// <remarks>
+    /// Use <see cref="ItemType.TcpFixture"/>, and pass the returned reference to the
+    /// other TCP fixture methods, because its name can differ from the requested one.
+    /// An invalid result throws <see cref="BriosaProtocolException"/> after the command
+    /// completed. Inspect the job then, and do not repeat the call to get the result.
+    /// </remarks>
+    public Task<CollectionItemName> ConstructTcpFixtureAsync(
+        CollectionItemName requestedTcpFixture,
         double pointMatchThreshold = 0.0,
         bool replaceExistingTcpFixture = false,
         Action<MpCompletion>? onMpCompletion = null,
@@ -6508,17 +6520,48 @@ public sealed class BriosaInstrumentOperations
             new Transport.ConstructTcpFixtureRequest(),
             new Dictionary<string, object?>
             {
-                ["requested_tcp_fixture"] = requestedTcpFixture,
+                // The 4.0 object encoding. It cannot name a TCP fixture.
+                ["requested_tcp_fixture"] = null,
+                ["requested_tcp_fixture_item"] = requestedTcpFixture,
                 ["point_match_threshold"] = pointMatchThreshold,
                 ["replace_existing_tcp_fixture"] = replaceExistingTcpFixture,
             });
-        return _client.InvokeOperationAsync<CollectionObjectName>(
+        return _client.InvokeOperationAsync(
             "briosa.InstrumentOperations",
             "ConstructTcpFixture",
             request,
             Transport.ConstructTcpFixtureResult.Parser,
+            MapConstructedTcpFixture,
             onMpCompletion,
             cancellationToken);
+    }
+
+    // Accepts only the item encoding this client requested. The server sends one
+    // retrieval row for it and never a blank name, so anything else is malformed.
+    private static CollectionItemName MapConstructedTcpFixture(IMessage response)
+    {
+        if (response is not Transport.ConstructTcpFixtureResult { ResultingTcpFixture: null } result)
+        {
+            throw new BriosaProtocolException("tcp-fixture-object-result-unexpected");
+        }
+
+        if (result.ResultingTcpFixtureItem is not { } item)
+        {
+            throw new BriosaProtocolException("required-output-missing:resulting_tcp_fixture_item");
+        }
+
+        var fixture = OperationProtocolMapper.MapMessage<CollectionItemName>(item);
+        if (fixture.ItemType is null ||
+            string.IsNullOrWhiteSpace(fixture.CollectionName) ||
+            string.IsNullOrWhiteSpace(fixture.ItemName))
+        {
+            throw new BriosaProtocolException("tcp-fixture-item-incomplete");
+        }
+
+        return ProtocolMapping.MapMpExecution(result.Execution).OutputRetrievals is
+            [{ FieldName: "resulting_tcp_fixture_item", State: OutputRetrievalState.Retrieved, DiagnosticCode: null }]
+            ? fixture
+            : throw new BriosaProtocolException("tcp-fixture-outputs-invalid");
     }
 
     public Task CreateNewDynamicReferenceAsync(
@@ -7325,7 +7368,7 @@ public sealed class BriosaInstrumentOperations
     }
 
     public Task<UncertaintyCovarianceMatrix> GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixAsync(
-        CollectionObjectName tcpFixture,
+        CollectionItemName tcpFixture,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -7333,7 +7376,9 @@ public sealed class BriosaInstrumentOperations
             new Transport.GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixRequest(),
             new Dictionary<string, object?>
             {
-                ["tcp_fixture"] = tcpFixture,
+                // The 4.0 object encoding. It cannot name a TCP fixture.
+                ["tcp_fixture"] = null,
+                ["tcp_fixture_item"] = tcpFixture,
             });
         return _client.InvokeOperationAsync<UncertaintyCovarianceMatrix>(
             "briosa.InstrumentOperations",
@@ -7730,7 +7775,7 @@ public sealed class BriosaInstrumentOperations
 
     public Task<InstrumentBestFitResult> LocateInstrumentBestFitNominalGeometryAsync(
         CollectionInstrumentId instrument,
-        IEnumerable<CollectionObjectName> geometryRelationships,
+        IEnumerable<CollectionItemName> geometryRelationships,
         bool showInterface = false,
         double rmsTolerance = 0.0,
         double maximumAbsoluteTolerance = 0.0,
@@ -7752,7 +7797,8 @@ public sealed class BriosaInstrumentOperations
             new Dictionary<string, object?>
             {
                 ["instrument"] = instrument,
-                ["geometry_relationships"] = geometryRelationships,
+                ["geometry_relationships"] = Array.Empty<CollectionObjectName>(), // The 4.0 object encoding.
+                ["geometry_relationship_items"] = geometryRelationships,
                 ["show_interface"] = showInterface,
                 ["rms_tolerance"] = rmsTolerance,
                 ["maximum_absolute_tolerance"] = maximumAbsoluteTolerance,
@@ -10013,7 +10059,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     internal BriosaRobotCalibrationApplianceNodeOperations(BriosaClient client) => _client = client;
 
     public Task AddCalibrationApplianceNodeAsync(
-        CollectionObjectName calibrationApplianceNodeToAdd,
+        CollectionItemName calibrationApplianceNodeToAdd,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -10021,7 +10067,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.AddCalibrationApplianceNodeRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node_to_add"] = calibrationApplianceNodeToAdd,
+                ["calibration_appliance_node_to_add"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_to_add_item"] = calibrationApplianceNodeToAdd,
             });
         return _client.InvokeOperationAsync(
             "briosa.RobotCalibrationApplianceNodeOperations",
@@ -10033,7 +10080,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task ClearCalibrationApplianceNodeTrapManagerRequestsAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -10041,7 +10088,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.ClearCalibrationApplianceNodeTrapManagerRequestsRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
             });
         return _client.InvokeOperationAsync(
             "briosa.RobotCalibrationApplianceNodeOperations",
@@ -10053,7 +10101,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task ConnectDisconnectCalibrationApplianceNodeAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         bool connect = true,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10062,7 +10110,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.ConnectDisconnectCalibrationApplianceNodeRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["connect"] = connect,
             });
         return _client.InvokeOperationAsync(
@@ -10075,7 +10124,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task DeleteCalibrationApplianceNodeAsync(
-        CollectionObjectName calibrationApplianceNodeToDelete,
+        CollectionItemName calibrationApplianceNodeToDelete,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -10083,7 +10132,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.DeleteCalibrationApplianceNodeRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node_to_delete"] = calibrationApplianceNodeToDelete,
+                ["calibration_appliance_node_to_delete"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_to_delete_item"] = calibrationApplianceNodeToDelete,
             });
         return _client.InvokeOperationAsync(
             "briosa.RobotCalibrationApplianceNodeOperations",
@@ -10095,7 +10145,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task EnableDisableCalibrationApplianceNodeInstrumentAutoPointAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         bool enableInstrumentAutoPoint = true,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10104,7 +10154,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.EnableDisableCalibrationApplianceNodeInstrumentAutoPointRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["enable_instrument_auto_point"] = enableInstrumentAutoPoint,
             });
         return _client.InvokeOperationAsync(
@@ -10117,7 +10168,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task EnableDisableCalibrationApplianceNodeTrapManagerAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         bool enable = true,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10126,7 +10177,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.EnableDisableCalibrationApplianceNodeTrapManagerRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["enable"] = enable,
             });
         return _client.InvokeOperationAsync(
@@ -10161,7 +10213,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task<int> GetCalibrationApplianceNodeIntegerValueAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         int indexOffset = 0,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10170,7 +10222,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.GetCalibrationApplianceNodeIntegerValueRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["index_offset"] = indexOffset,
             });
         return _client.InvokeOperationAsync<int>(
@@ -10183,7 +10236,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task<double> GetCalibrationApplianceNodeRealValueAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         int indexOffset = 0,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10192,7 +10245,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.GetCalibrationApplianceNodeRealValueRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["index_offset"] = indexOffset,
             });
         return _client.InvokeOperationAsync<double>(
@@ -10205,7 +10259,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task<CalibrationApplianceNodeStatus> GetCalibrationApplianceNodeStatusAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -10213,7 +10267,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.GetCalibrationApplianceNodeStatusRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
             });
         return _client.InvokeOperationAsync<CalibrationApplianceNodeStatus>(
             "briosa.RobotCalibrationApplianceNodeOperations",
@@ -10225,7 +10280,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task SetCalibrationApplianceNodeCalibrationApplianceIpAddressAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         string calibrationApplianceIpAddress = "0.0.0.0",
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10234,7 +10289,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.SetCalibrationApplianceNodeCalibrationApplianceIpAddressRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["calibration_appliance_ip_address"] = calibrationApplianceIpAddress,
             });
         return _client.InvokeOperationAsync(
@@ -10247,7 +10303,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task SetCalibrationApplianceNodeDisplayRobotAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         CollectionMachineId machineId,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10256,7 +10312,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.SetCalibrationApplianceNodeDisplayRobotRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["machine_id"] = machineId,
             });
         return _client.InvokeOperationAsync(
@@ -10269,7 +10326,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task SetCalibrationApplianceNodeInstrumentAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         CollectionInstrumentId instrument,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10278,7 +10335,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.SetCalibrationApplianceNodeInstrumentRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["instrument"] = instrument,
             });
         return _client.InvokeOperationAsync(
@@ -10294,7 +10352,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     /// <c>measurementDwellTime</c>: Time in seconds.<br/>
     /// </remarks>
     public Task SetCalibrationApplianceNodeInstrumentDwellTimeAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         double measurementDwellTime = 0.0,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10303,7 +10361,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.SetCalibrationApplianceNodeInstrumentDwellTimeRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["measurement_dwell_time"] = measurementDwellTime,
             });
         return _client.InvokeOperationAsync(
@@ -10316,7 +10375,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task SetCalibrationApplianceNodeIntegerValueAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         int indexOffset = 0,
         int integerValue = 0,
         Action<MpCompletion>? onMpCompletion = null,
@@ -10326,7 +10385,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.SetCalibrationApplianceNodeIntegerValueRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["index_offset"] = indexOffset,
                 ["integer_value"] = integerValue,
             });
@@ -10340,7 +10400,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task SetCalibrationApplianceNodeMeasurementFrameAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         CollectionObjectName measurementReferenceFrame,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10349,7 +10409,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.SetCalibrationApplianceNodeMeasurementFrameRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["measurement_reference_frame"] = measurementReferenceFrame,
             });
         return _client.InvokeOperationAsync(
@@ -10362,7 +10423,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task SetCalibrationApplianceNodeMeasurementOffsetTransformAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         Transform measurementOffsetTransform,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10371,7 +10432,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.SetCalibrationApplianceNodeMeasurementOffsetTransformRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["measurement_offset_transform"] = measurementOffsetTransform,
             });
         return _client.InvokeOperationAsync(
@@ -10384,7 +10446,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task SetCalibrationApplianceNodeMeasurementPointGroupAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         CollectionObjectName pointGroupName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10393,7 +10455,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.SetCalibrationApplianceNodeMeasurementPointGroupRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["point_group_name"] = pointGroupName,
             });
         return _client.InvokeOperationAsync(
@@ -10406,7 +10469,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task SetCalibrationApplianceNodeMeasurementProfileAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         string measurementProfile = "",
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10415,7 +10478,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.SetCalibrationApplianceNodeMeasurementProfileRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["measurement_profile"] = measurementProfile,
             });
         return _client.InvokeOperationAsync(
@@ -10428,7 +10492,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task SetCalibrationApplianceNodeMeasurementTargetAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         string measurementTarget = "",
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10437,7 +10501,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.SetCalibrationApplianceNodeMeasurementTargetRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["measurement_target"] = measurementTarget,
             });
         return _client.InvokeOperationAsync(
@@ -10450,7 +10515,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task SetCalibrationApplianceNodeRealValueAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         int indexOffset = 0,
         double realValue = 0.0,
         Action<MpCompletion>? onMpCompletion = null,
@@ -10460,7 +10525,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.SetCalibrationApplianceNodeRealValueRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["index_offset"] = indexOffset,
                 ["real_value"] = realValue,
             });
@@ -10474,7 +10540,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task SetCalibrationApplianceNodeTrappingNodeIdAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         int trappingNodeId = 0,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10483,7 +10549,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.SetCalibrationApplianceNodeTrappingNodeIdRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["trapping_node_id"] = trappingNodeId,
             });
         return _client.InvokeOperationAsync(
@@ -10496,7 +10563,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task SkipCalibrationApplianceNodeMeasurementAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
     {
@@ -10504,7 +10571,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.SkipCalibrationApplianceNodeMeasurementRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
             });
         return _client.InvokeOperationAsync(
             "briosa.RobotCalibrationApplianceNodeOperations",
@@ -10516,7 +10584,7 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
     }
 
     public Task UpdateCalibrationApplianceNodeDisplayRobotJointsAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         bool enableDisplayRobotJointUpdates = true,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default)
@@ -10525,7 +10593,8 @@ public sealed class BriosaRobotCalibrationApplianceNodeOperations
             new Transport.UpdateCalibrationApplianceNodeDisplayRobotJointsRequest(),
             new Dictionary<string, object?>
             {
-                ["calibration_appliance_node"] = calibrationApplianceNode,
+                ["calibration_appliance_node"] = null, // The 4.0 object encoding.
+                ["calibration_appliance_node_item"] = calibrationApplianceNode,
                 ["enable_display_robot_joint_updates"] = enableDisplayRobotJointUpdates,
             });
         return _client.InvokeOperationAsync(

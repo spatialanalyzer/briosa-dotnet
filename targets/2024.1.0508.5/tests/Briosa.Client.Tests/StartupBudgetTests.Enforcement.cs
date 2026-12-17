@@ -561,7 +561,7 @@ public sealed partial class StartupBudgetTests
         () => client.InstrumentOperations.ActivateDeactivateInstrumentToolbarAsync(
             new CollectionInstrumentId { CollectionName = "A", InstrumentId = 1 }),
         () => client.RobotCalibrationApplianceNodeOperations.AddCalibrationApplianceNodeAsync(
-            new CollectionObjectName { CollectionName = "A", ObjectName = "Node", ObjectType = ObjectType.Any }),
+            new CollectionItemName { CollectionName = "A", ItemName = "Node" }),
         () => client.RobotOperations.AddRobotMachineManipKinAsync(new FileReference { Path = "kinematics.txt" }),
     ];
 

@@ -5,21 +5,21 @@ namespace Briosa.Client.Transport;
 internal static class BriosaProtocolIdentity
 {
     /// <summary>Gets the protocol artifact's stable name.</summary>
-    public const string ArtifactName = "briosa-protocol-0.14.0-dev.2-sa-2024.1.0508.5";
+    public const string ArtifactName = "briosa-protocol-0.14.0-dev.4-sa-2024.1.0508.5";
     /// <summary>Gets the SHA-256 of the complete protocol ZIP.</summary>
-    public const string ArtifactSha256 = "73cfad9a835f9439eca9c9391743502e903007dfc76fc6733e9b10c1364ed2fa";
+    public const string ArtifactSha256 = "e73118f6071df5a8cc063e2dcb0f69039472075f8bd9de66718b369e5f66a263";
     /// <summary>Gets the Briosa version coordinate used to build the artifact.</summary>
-    public const string BriosaVersion = "0.14.0-dev.2";
+    public const string BriosaVersion = "0.14.0-dev.4";
     /// <summary>Gets the immutable Briosa source revision used to build the artifact.</summary>
-    public const string SourceRevision = "52fa80ae90d438445c5a9d9b1d7e988d4055ec97";
+    public const string SourceRevision = "5f4016bb5dd92feaa25e6e9592989b8930768702";
     /// <summary>Gets the behavioral contract major that the protocol artifact declares and the client requires.</summary>
     public const uint CompatibilityMajor = 4;
     /// <summary>Gets the behavioral contract revision that the protocol artifact declares. The client's minimum is ServerSelectionPolicy.MinimumCompatibilityRevision.</summary>
-    public const uint CompatibilityRevision = 0;
+    public const uint CompatibilityRevision = 1;
     /// <summary>Gets the aggregate canonical protobuf-source fingerprint.</summary>
-    public const string ProtocolSchemaSha256 = "88d152947692064b1b544a865ade5efe39160ddf8f962a2632453c8bce03ab61";
+    public const string ProtocolSchemaSha256 = "2f4cd010c99a861aa9697c7f9930b1236382e3105c24aa898e6f001d25629628";
     /// <summary>Gets the pure protobuf descriptor-set fingerprint.</summary>
-    public const string DescriptorSetSha256 = "b70305285ad7fdd986877cf1fb61337014a30041dc6f67879a397e4040dad79d";
+    public const string DescriptorSetSha256 = "0a07a916d52540e6fd427aa5ab46f7d1508e0d412a5f6d5ee17816b5da997ab1";
     /// <summary>Gets the stable public protobuf package.</summary>
     public const string ProtocolPackage = "briosa";
     /// <summary>Gets the standard client-generation contract.</summary>

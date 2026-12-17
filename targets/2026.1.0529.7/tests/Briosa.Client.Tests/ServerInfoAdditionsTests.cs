@@ -46,7 +46,7 @@ public sealed class ServerInfoAdditionsTests
     [Fact]
     public void WithoutPublishedBoundsTheSnapshotSaysSo()
     {
-        var snapshot = ProtocolMapping.MapSnapshot(ServerInfo(revision: 0), Capabilities());
+        var snapshot = ProtocolMapping.MapSnapshot(ServerInfo(revision: 1), Capabilities());
 
         Assert.Null(snapshot.LifecycleBounds);
         Assert.Equal(ConfiguredSpatialAnalyzerInteractionMode.Unknown, snapshot.ConfiguredInteractionMode);
@@ -149,18 +149,17 @@ public sealed class ServerInfoAdditionsTests
     }
 
     [Fact]
-    public void NewCompatibilityMajorStartsAtRevisionZero()
+    public void ClientRequiresTheRevisionWithTcpFixtureItems()
     {
         Assert.Equal(4U, Transport.BriosaProtocolIdentity.CompatibilityMajor);
-        Assert.Equal(0U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
-        Assert.Equal(0U, ServerSelectionPolicy.MinimumCompatibilityRevision);
+        Assert.Equal(1U, Transport.BriosaProtocolIdentity.CompatibilityRevision);
+        Assert.Equal(1U, ServerSelectionPolicy.MinimumCompatibilityRevision);
     }
 
     [Theory]
-    [InlineData(0U)]
     [InlineData(1U)]
     [InlineData(2U)]
-    public void LiveDiscoveryAcceptsRevisionsOfMajorFour(uint revision)
+    public void LiveDiscoveryAcceptsRevisionOneAndLaterOfMajorFour(uint revision)
     {
         var snapshot = ProtocolMapping.MapSnapshot(ServerInfo(revision), Capabilities());
 
@@ -168,10 +167,10 @@ public sealed class ServerInfoAdditionsTests
     }
 
     [Fact]
-    public void SelectionAcceptsInstallationsDeclaringRevisionZeroOrOne()
+    public void SelectionAcceptsInstallationsDeclaringRevisionOneOrLater()
     {
-        var released = Installation("released", "0.14.0", revision: 0);
-        var patch = Installation("patch", "0.14.1", revision: 1);
+        var released = Installation("released", "0.14.0", revision: 1);
+        var patch = Installation("patch", "0.14.1", revision: 2);
 
         Assert.Equal("released", ServerSelectionPolicy.Select([released], new BriosaServerSelection()).Selected?.InstallationId);
         Assert.Equal("patch", ServerSelectionPolicy.Select([patch], new BriosaServerSelection()).Selected?.InstallationId);
@@ -181,8 +180,35 @@ public sealed class ServerInfoAdditionsTests
             ServerSelectionPolicy.Select(
                 [released, patch],
                 new BriosaServerSelection { MaximumVersionExclusive = "0.14.1" }).Selected?.InstallationId);
-        Assert.True(ServerSelectionPolicy.Compatible(4, 0, "0.14.0", new string('a', 40)));
-        Assert.True(ServerSelectionPolicy.Compatible(4, 1, "0.14.1", new string('a', 40)));
+        Assert.True(ServerSelectionPolicy.Compatible(4, 1, "0.14.0", new string('a', 40)));
+        Assert.True(ServerSelectionPolicy.Compatible(4, 2, "0.14.1", new string('a', 40)));
+    }
+
+    // A 4.0 server ignores the TCP fixture item fields, so neither check admits it.
+    [Fact]
+    public void RevisionZeroIsIncompatibleDuringSelectionAndLiveDiscovery()
+    {
+        var old = Installation("preview", "0.14.0-dev.2", revision: 0);
+        var newer = Installation("later", "0.14.9", revision: 0);
+        var current = Installation("current", "0.14.0", revision: 1);
+
+        Assert.False(ServerSelectionPolicy.Compatible(4, 0, old.Version, old.SourceRevision));
+        Assert.Same(current, ServerSelectionPolicy.Select([old, newer, current], new BriosaServerSelection()).Selected);
+        foreach (var pin in new[]
+        {
+            new BriosaServerSelection { Version = old.Version, AllowPrerelease = true },
+            new BriosaServerSelection { Version = newer.Version },
+            new BriosaServerSelection { InstallationId = newer.InstallationId },
+        })
+        {
+            var (selected, code) = ServerSelectionPolicy.Select([old, newer, current], pin);
+            Assert.Null(selected);
+            Assert.Equal("server-installation-incompatible", code);
+        }
+
+        var failure = Assert.Throws<BriosaCompatibilityException>(
+            () => BriosaProtocolCompatibility.Validate(ServerInfo(revision: 0), Capabilities()));
+        Assert.Equal("server-contract-incompatible", failure.DiagnosticCode);
     }
 
     [Theory]
@@ -192,7 +218,7 @@ public sealed class ServerInfoAdditionsTests
     public void OlderMajorIsIncompatibleDuringSelectionAndLiveDiscovery(string version, uint revision)
     {
         var old = Installation("previous", version, revision) with { ContractMajor = 3 };
-        var current = Installation("current", "0.14.0", 0);
+        var current = Installation("current", "0.14.0", 1);
 
         Assert.False(ServerSelectionPolicy.Compatible(3, revision, version, old.SourceRevision));
         Assert.Same(current, ServerSelectionPolicy.Select([old, current], new BriosaServerSelection()).Selected);
