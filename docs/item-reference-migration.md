@@ -37,7 +37,12 @@ against 0.7.0 cannot call these methods without a rebuild.
 | `reportTemplate` | `SaReportTemplate` | `GenerateUpdateTemplatedReportAsync` |
 | `itemName` | The type of the item | `AddItemToSaReportAtLocationAsync`, `QuickReportAsync` |
 | `itemsToReport` (list) | The type of each item | `AppendItemsToSaReportAsync` |
-| `relationshipWatchWindowProperties` | The type of the item | `ShowHideRelationshipWatchAsync` |
+| `relationshipWatchWindowProperties` | `Any` | `ShowHideRelationshipWatchAsync` |
+
+For `ShowHideRelationshipWatchAsync`, use `ItemType.Relationship` for
+`relationshipName`. Neither target defines an item type for the watch
+window. For `relationshipWatchWindowProperties`, use `ItemType.Any` or
+omit the type. The server sends `Any` in both cases.
 
 ## Update the calls
 
