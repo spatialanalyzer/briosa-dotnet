@@ -96,7 +96,7 @@ The NuGet package and assembly are both named `Briosa.2026.1.0529.7`.
 
 ### Install Client 0.8.0
 
-Once 0.8.0 is published, install it from NuGet.org in your application project.
+To install Client 0.8.0 from NuGet.org, run this in your application project.
 
 ```powershell
 dotnet add package Briosa.2026.1.0529.7 --version 0.8.0
@@ -120,7 +120,9 @@ with a server that declares 4.0, such as Server 0.14.0-dev.2. For Server
 
 ### Test a local build
 
-Pack Client 0.8.0 from `targets/2026.1.0529.7/` with a unique suffix.
+Record your project's current package reference and server selection so you
+can restore them after the trial. Pack Client 0.8.0 from
+`targets/2026.1.0529.7/` with a unique suffix.
 
 ```powershell
 dotnet pack src/Briosa.Client/Briosa.Client.csproj -c Release -o artifacts/local-package --version-suffix local.1
@@ -151,13 +153,22 @@ dotnet add package Briosa.2026.1.0529.7 --version 0.8.0-local.1
 
 Use a new suffix, such as `local.2`, for each rebuild.
 
-After testing, switch back to Client 0.8.0.
+After testing, restore the package reference and server selection you
+recorded. For example, if you started with Client 0.7.0 and a server on
+contract 4.0, restore the 0.7.0 reference.
+
+```powershell
+dotnet add package Briosa.2026.1.0529.7 --version 0.7.0
+```
+
+If your project originally used the published Client 0.8.0 with a server
+on contract 4.1, restore that version instead.
 
 ```powershell
 dotnet add package Briosa.2026.1.0529.7 --version 0.8.0
 ```
 
-If you added the package only for the trial, remove it instead:
+If you added the package only for the trial, remove the reference.
 
 ```powershell
 dotnet remove package Briosa.2026.1.0529.7
