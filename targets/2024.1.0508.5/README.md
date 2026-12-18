@@ -37,7 +37,7 @@ collection and name, a type defined for this target and consistent
 retrieval details. Otherwise the method throws `BriosaProtocolException`
 after `onMpCompletion` runs. The command has completed, and the client does
 not repeat it. See
-[results and nullability](docs/design/v1-public-api-contract.md#results-and-nullability).
+[results and nullability](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/targets/2024.1.0508.5/docs/design/v1-public-api-contract.md#results-and-nullability).
 
 Client 0.8.0 requires a server for the same exact SpatialAnalyzer release
 that declares compatibility 4.1 or a later revision of 4. It checks during
