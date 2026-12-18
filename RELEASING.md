@@ -1,16 +1,18 @@
 # Releasing NuGet clients
 
-Client `0.7.0` targets Server `0.14.0`. Use Client `0.6.0` with
-Server `0.13.1`. Publish both exact-SA packages together.
-The published 0.7.0 packages pin the checkpoint `0.14.0-dev.2`. The current
-checkpoint `0.14.0-dev.4` comes from the
-exact server revision in each `protocol.lock.json`. Keep the server and
-client versions distinct. Before publishing, verify the current checkpoint,
-the migration guides and the published install examples on both targets.
+Client `0.8.0` requires a server that declares compatibility major 4,
+revision 1 or later, for the same exact SpatialAnalyzer release. Client
+`0.7.0` targets Server `0.14.0` and accepts revision 0. Use Client `0.6.0`
+with Server `0.13.1`. Publish both exact-SA packages together.
+Client 0.8.0 pins the checkpoint `0.14.0-dev.4` from the exact server
+revision in each `protocol.lock.json`. The published 0.7.0 packages pin
+`0.14.0-dev.2`. Keep the server and client versions distinct.
 
-The [item reference migration](docs/item-reference-migration.md) requires
-compatibility major 4, revision 1 or later. Assign a new client version
-before publishing.
+Before publishing 0.8.0, verify the pinned checkpoint, the
+[item reference](docs/item-reference-migration.md) and
+[TCP fixture](docs/tcp-fixture-item-migration.md) migration guides and
+the install examples on both targets. Check that each package rejects a
+server that declares revision 0, such as Server `0.14.0-dev.2`.
 
 This procedure does not establish licensed runtime or enterprise Artifactory
 validation, which remain outstanding before v1.0 promotion.

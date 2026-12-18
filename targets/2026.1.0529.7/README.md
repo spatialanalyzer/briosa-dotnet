@@ -10,10 +10,11 @@ current package targets SpatialAnalyzer `2026.1.0529.7` exactly and .NET 10 on
 Windows x64. Its full protocol identity is pinned in
 [`protocol.lock.json`](protocol.lock.json).
 
-## Unreleased changes after Client 0.7.0
+## Moving to Client 0.8.0
 
-The source in this repository changes 90 methods and needs a newer server
-than the published 0.7.0 packages. Rebuild every caller.
+Client 0.8.0 changes the signatures of 90 methods. Their names stay the
+same. Rebuild every caller: an application compiled against Client 0.7.0
+cannot call these methods without a rebuild.
 
 On 86 methods, 91 inputs that name a relationship, event, dimension, scale
 bar, chart, SA report, report template, watch window or calibration
@@ -23,17 +24,28 @@ defaults and all other inputs are unchanged. Choose the `ItemType` by name
 and never cast an `ObjectType`, because the numbers differ. See
 [Item references](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/docs/item-reference-migration.md) for every method and the code change.
 
-Four TCP fixture methods change too. `ConstructTcpFixtureAsync`
-takes and returns a `CollectionItemName`. `AddNominalPointToTcpFixtureAsync`,
-`CalculateTcpFixtureUncertaintiesAsync` and
-`GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixAsync` take one. Use
+Four TCP fixture methods change too, for 95 changed inputs in all.
+`ConstructTcpFixtureAsync` takes and returns a `CollectionItemName`.
+`AddNominalPointToTcpFixtureAsync`, `CalculateTcpFixtureUncertaintiesAsync`
+and `GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixAsync` take one. Use
 `ItemType.TcpFixture`. See
 [TCP fixture references](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/docs/tcp-fixture-item-migration.md) for the code change
 and for what to do if a result is invalid.
 
-This source requires compatibility 4.1 or a later revision of 4, so it
-rejects Server 0.14.0-dev.2. Portable tests cover every changed input. No
-licensed check of these changes has run from this client on either target.
+A single object or item that a method returns must include a nonblank
+collection and name, a type defined for this target and consistent
+retrieval details. Otherwise the method throws `BriosaProtocolException`
+after `onMpCompletion` runs. The command has completed, and the client does
+not repeat it. See
+[results and nullability](docs/design/v1-public-api-contract.md#results-and-nullability).
+
+Client 0.8.0 requires a server for the same exact SpatialAnalyzer release
+that declares compatibility 4.1 or a later revision of 4. It checks during
+installation selection and again at live discovery. It rejects a server
+that declares 4.0, such as Server 0.14.0-dev.2, and Server 0.13.1 and
+earlier. Keep Client 0.7.0 for a server that declares 4.0. Portable tests
+cover every changed input. No licensed check of these changes has run from
+this client on either target.
 
 ## Moving to Client 0.7.0
 
@@ -82,26 +94,31 @@ recovery and respect an operator hold. The client never repeats either call.
 
 The NuGet package and assembly are both named `Briosa.2026.1.0529.7`.
 
-### Server 0.14.0
+### Install Client 0.8.0
 
-Install the matching package from NuGet.org in your application project.
+Install the package from NuGet.org in your application project.
 
 ```powershell
-dotnet add package Briosa.2026.1.0529.7 --version 0.7.0
+dotnet add package Briosa.2026.1.0529.7 --version 0.8.0
 ```
+
+Client 0.8.0 requires a server for SpatialAnalyzer `2026.1.0529.7` that
+declares compatibility 4.1 or a later revision of 4.
 
 If you tested a local build, check which package your project resolved.
 NuGet can reuse a cached package with the same name and version. Give
 local builds a unique suffix as shown below. If you pin a prerelease
-server such as `0.14.0-dev.2`, set `AllowPrerelease = true` in
+server such as `0.14.0-dev.4`, set `AllowPrerelease = true` in
 `BriosaServerSelection`.
 
-For Server 0.13.1, use Client 0.6.0. See the
+Client 0.7.0 targets Server 0.14.0 and accepts compatibility 4.0. Use it
+with a server that declares 4.0, such as Server 0.14.0-dev.2. For Server
+0.13.1, use Client 0.6.0. See the
 [0.6.0 migration notes](#breaking-changes-in-060) when moving from 0.5.2.
 
 ### Test a local build
 
-Pack Client 0.7.0 from `targets/2026.1.0529.7/` with a unique suffix.
+Pack Client 0.8.0 from `targets/2026.1.0529.7/` with a unique suffix.
 
 ```powershell
 dotnet pack src/Briosa.Client/Briosa.Client.csproj -c Release -o artifacts/local-package --version-suffix local.1
@@ -127,15 +144,15 @@ Finally, add that version from your project. Don't pass the folder with
 that isn't already cached fails with `NU1101`.
 
 ```powershell
-dotnet add package Briosa.2026.1.0529.7 --version 0.7.0-local.1
+dotnet add package Briosa.2026.1.0529.7 --version 0.8.0-local.1
 ```
 
 Use a new suffix, such as `local.2`, for each rebuild.
 
-After testing, switch back to Client 0.7.0 for Server 0.14.0.
+After testing, switch back to Client 0.8.0.
 
 ```powershell
-dotnet add package Briosa.2026.1.0529.7 --version 0.7.0
+dotnet add package Briosa.2026.1.0529.7 --version 0.8.0
 ```
 
 If you added the package only for the trial, remove it instead:
@@ -147,7 +164,7 @@ dotnet remove package Briosa.2026.1.0529.7
 Then remove the `briosa-local` entry, or the file if you created it, and run
 `dotnet restore`. A local package reference can keep working from the cache
 even after you remove the feed. On another machine it can fail to restore or
-cause `NU1603` if NuGet substitutes 0.7.0 for the missing local build.
+cause `NU1603` if NuGet substitutes 0.8.0 for the missing local build.
 
 Exact SpatialAnalyzer targets use separate package and assembly identities,
 while application code continues to use the stable `Briosa` namespace. An
@@ -478,8 +495,9 @@ blank, which SpatialAnalyzer documents as no nominals group.
 
 ### Relationship lists in 0.5.2
 
-Client 0.7.0 can omit these lists with Server 0.14.0. Clients 0.5.2 and
-0.6.0 can do so with Server 0.13.1. Earlier servers require every list.
+Client 0.7.0 can omit these lists with Server 0.14.0, and Client 0.8.0 with
+any server it accepts. Clients 0.5.2 and 0.6.0 can do so with Server
+0.13.1. Earlier servers require every list.
 
 To update only the point groups on a relationship, call
 `await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);`.
@@ -503,8 +521,8 @@ operations with no recorded gap omits the strict read too. The status does
 not change admission.
 
 `GetRelationshipAssociatedDataAsync(relationship)` remains strict. To inspect
-all five output rows, use Client 0.7.0's
-`GetRelationshipAssociatedDataWithRetrievalsAsync`. Pass `allowPartialResults: false`
+all five output rows, use `GetRelationshipAssociatedDataWithRetrievalsAsync`,
+added in Client 0.7.0. Pass `allowPartialResults: false`
 to require every output or opt in for one call as shown here.
 
 ```csharp
@@ -588,11 +606,11 @@ receipts and manifests, filters for the exact SA target and a compatible server
 release, and selects the highest compatible stable release. No internet access is
 needed.
 
-Client 0.7.0 targets Server 0.14.0 and pins `0.14.0-dev.2`. It requires
-compatibility 4.0 or a higher revision of 4, including live discovery.
-The source after 0.7.0 pins `0.14.0-dev.4` and requires 4.1 or a later
-revision of 4. The exact target and the running server must agree with the selected
-installation. Older servers fail before launch, even with an explicit pin.
+Client 0.8.0 pins `0.14.0-dev.4`. It requires compatibility 4.1 or a later
+revision of 4, including live discovery. Client 0.7.0 targets Server 0.14.0,
+pins `0.14.0-dev.2` and requires 4.0 or a higher revision of 4. The exact
+target and the running server must agree with the selected installation.
+Older servers fail before launch, even with an explicit pin.
 
 The published 0.5.x and 0.6.0 packages work with Servers 0.10.0 through
 0.13.1 on this target. They cannot select Server 0.14.0. Client 0.6.0
@@ -788,8 +806,10 @@ and [server observability guide](https://github.com/spatialanalyzer/briosa/blob/
 
 ## Compatibility and validation
 
-For Client 0.7.0, Server 0.9.2, 0.10.0 and 0.13.1 are rejection checks.
-Use the server built from the pinned source for the positive checks.
+Client 0.8.0 requires compatibility 4.1 or a later revision of 4. It
+rejects Server 0.9.2, 0.10.0, 0.13.1 and 0.14.0-dev.2 before launch. The
+first three are its conformance rejection checks. Use the server built from
+the pinned source for the positive checks.
 Exact SA target, runtime identity, capabilities, and readiness still gate MP calls.
 
 Portable conformance covers lifecycle, identity mismatch, denied capabilities
