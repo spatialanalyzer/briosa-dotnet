@@ -4,20 +4,21 @@
 
 Independent exact-target clients for the [Briosa SpatialAnalyzer bridge](https://github.com/spatialanalyzer/briosa).
 
-| SpatialAnalyzer target | Product and development guide | Client for Server 0.13.1 | Client for Server 0.14.0 | Client for compatibility 4.1 |
+| SpatialAnalyzer target | Product and development guide | Server 0.13.1 | Server 0.14.0 with object inputs | Server 0.14.0 with typed item inputs |
 | --- | --- | --- | --- | --- |
 | 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.6.0 | 0.7.0 | 0.8.0 |
 | 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.6.0 | 0.7.0 | 0.8.0 |
 
-Client 0.8.0 requires a server for the same exact SpatialAnalyzer release
-that declares compatibility 4.1 or a later revision of 4. Client 0.7.0
-accepts 4.0 or a later revision of 4.
+Client 0.8.0 targets the corrected Server 0.14.0 build for the same exact
+SpatialAnalyzer release. It requires compatibility 4.1 or a later revision
+of 4. Client 0.7.0 accepts 4.0 or a later revision of 4. Its object
+parameters cannot express item-only types such as TCP Fixture.
 
 ## Moving to Client 0.8.0
 
 Client 0.8.0 changes the signatures of 90 methods. Their names stay the
-same. Rebuild every caller: an application compiled against Client 0.7.0
-cannot call these methods without a rebuild.
+same. Rebuild every application that calls these methods after updating
+its arguments and the type of the TCP fixture result.
 
 On 86 methods, 91 inputs that name a relationship, event, dimension, scale
 bar, chart, SA report, report template, watch window or calibration

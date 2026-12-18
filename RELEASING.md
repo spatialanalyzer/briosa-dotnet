@@ -1,7 +1,8 @@
 # Releasing NuGet clients
 
-Client `0.8.0` requires a server that declares compatibility major 4,
-revision 1 or later, for the same exact SpatialAnalyzer release. Client
+Client `0.8.0` targets the corrected Server `0.14.0` build. It requires
+compatibility major 4, revision 1 or later, for the same exact
+SpatialAnalyzer release. Client
 `0.7.0` targets Server `0.14.0` and accepts revision 0. Use Client `0.6.0`
 with Server `0.13.1`. Publish both exact-SA packages together.
 Client 0.8.0 pins the checkpoint `0.14.0-dev.4` from the exact server

@@ -13,8 +13,8 @@ Windows x64. Its full protocol identity is pinned in
 ## Moving to Client 0.8.0
 
 Client 0.8.0 changes the signatures of 90 methods. Their names stay the
-same. Rebuild every caller: an application compiled against Client 0.7.0
-cannot call these methods without a rebuild.
+same. Rebuild every application that calls these methods after updating
+its arguments and the type of the TCP fixture result.
 
 On 86 methods, 91 inputs that name a relationship, event, dimension, scale
 bar, chart, SA report, report template, watch window or calibration
@@ -96,14 +96,16 @@ The NuGet package and assembly are both named `Briosa.2026.1.0529.7`.
 
 ### Install Client 0.8.0
 
-Install the package from NuGet.org in your application project.
+Once 0.8.0 is published, install it from NuGet.org in your application project.
 
 ```powershell
 dotnet add package Briosa.2026.1.0529.7 --version 0.8.0
 ```
 
-Client 0.8.0 requires a server for SpatialAnalyzer `2026.1.0529.7` that
-declares compatibility 4.1 or a later revision of 4.
+Client 0.8.0 targets the corrected Server 0.14.0 build for SpatialAnalyzer
+`2026.1.0529.7`. It requires compatibility 4.1 or a later revision of 4.
+For development use the full `0.14.0-dev.4` checkpoint or its successor.
+The intermediate `0.14.0-dev.3` reports 4.1 but lacks 91 of the item inputs.
 
 If you tested a local build, check which package your project resolved.
 NuGet can reuse a cached package with the same name and version. Give
@@ -719,8 +721,8 @@ The [shared selection contract](https://github.com/spatialanalyzer/briosa/blob/m
 owns these rules and the [compatibility matrix](https://github.com/spatialanalyzer/briosa/blob/main/compatibility/matrix.json)
 distinguishes tested pairs from declared forward compatibility.
 
-This example selects the stable Server 0.14.0 release. For a prerelease
-server, use its full version and set `AllowPrerelease = true`.
+This example selects Server 0.14.0 once that release is installed. For a
+prerelease server, use its full version and set `AllowPrerelease = true`.
 
 ```csharp
 var selection = new BriosaServerSelection { Version = "0.14.0" };
