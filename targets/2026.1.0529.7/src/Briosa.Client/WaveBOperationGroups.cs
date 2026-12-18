@@ -6506,8 +6506,12 @@ public sealed class BriosaInstrumentOperations
     /// <remarks>
     /// Use <see cref="ItemType.TcpFixture"/>, and pass the returned reference to the
     /// other TCP fixture methods, because its name can differ from the requested one.
-    /// An invalid result throws <see cref="BriosaProtocolException"/> after the command
-    /// completed. Inspect the job then, and do not repeat the call to get the result.
+    /// If the server cannot read the fixture type after construction, the method throws
+    /// <see cref="BriosaOperationException"/> without calling <paramref name="onMpCompletion"/>.
+    /// Check the exception for <see cref="ExecutionDisposition.Completed"/> and
+    /// <see cref="ReplayGuidance.DoNotReplay"/>. An invalid item in a successful reply throws
+    /// <see cref="BriosaProtocolException"/> after the observer receives the valid completion.
+    /// In either case, inspect the job without repeating the call.
     /// </remarks>
     public Task<CollectionItemName> ConstructTcpFixtureAsync(
         CollectionItemName requestedTcpFixture,

@@ -8,7 +8,7 @@ generated gRPC types.
 The package does not include SpatialAnalyzer, the SA SDK, or a license. The
 current package targets SpatialAnalyzer `2024.1.0508.5` exactly and .NET 10 on
 Windows x64. Its full protocol identity is pinned in
-[`protocol.lock.json`](protocol.lock.json).
+[`protocol.lock.json`](https://github.com/spatialanalyzer/briosa-dotnet/blob/0474e2ba70ebc6a61749c8214d6ef573f8df0a79/targets/2024.1.0508.5/protocol.lock.json).
 
 ## Moving to Client 0.8.0
 
@@ -30,14 +30,28 @@ Four TCP fixture methods change too, for 95 changed inputs in all.
 and `GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixAsync` take one. Use
 `ItemType.TcpFixture`. See
 [TCP fixture references](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/docs/tcp-fixture-item-migration.md) for the code change
-and for what to do if a result is invalid.
+and for what to do if a call fails after the command runs.
 
 A single object or item that a method returns must include a nonblank
 collection and name, a type defined for this target and consistent
-retrieval details. Otherwise the method throws `BriosaProtocolException`
-after `onMpCompletion` runs. The command has completed, and the client does
-not repeat it. See
+retrieval details. If a successful reply breaks this rule, the method
+throws `BriosaProtocolException`. A valid completion reaches
+`onMpCompletion` first, if you pass one. The server reported that the
+command ran, and the client does not repeat it. See
 [results and nullability](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/targets/2024.1.0508.5/docs/design/v1-public-api-contract.md#results-and-nullability).
+
+The server can also reject a TCP fixture result after the MP command
+succeeds. This happens when SpatialAnalyzer returns the fixture without
+its type. It also happens when Client 0.7.0 calls
+`ConstructTcpFixtureAsync` on a server that declares 4.1 and the result is
+a TCP fixture, which an object reference cannot name. The method then
+throws `BriosaOperationException` and does not call `onMpCompletion`. The
+exception reports `ExecutionDisposition.Completed` and
+`ReplayGuidance.DoNotReplay`, so the command may already have changed the
+job. Inspect the job instead of calling the method again, even after you
+upgrade or roll back the client or server. Other failures can report
+other values, so check `ExecutionDisposition` and `ReplayGuidance` before
+you act.
 
 Client 0.8.0 requires a server for the same exact SpatialAnalyzer release
 that declares compatibility 4.1 or a later revision of 4. It checks during
@@ -394,7 +408,7 @@ With Server 0.10.0, which publishes no allowance, the budget stays two minutes:
 if you raise that server's `Briosa:Worker:StartupTimeout`,
 `Briosa:Worker:ReadinessProbeTimeout`, or
 `Briosa:SpatialAnalyzer:ApplicationStartupTimeout`, raise the client budget too;
-the [public API contract](docs/design/v1-public-api-contract.md#startup-and-lifecycle-time-budgets)
+the [public API contract](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/targets/2024.1.0508.5/docs/design/v1-public-api-contract.md#startup-and-lifecycle-time-budgets)
 shows how to size it. Lifecycle methods add no deadline of their own. If the
 budget expires or you cancel while the server is starting or connecting the
 SDK, read the SDK state before retrying: the server finishes a step it has

@@ -187,6 +187,54 @@ public sealed class TcpFixtureItemTests
     }
 
     [Theory]
+    [InlineData(2, MpExecutionState.Succeeded)]
+    [InlineData(4, MpExecutionState.PartialSuccess)]
+    public async Task ACompletedConstructionFailureReportsTheStepOnTheExceptionOnly(int code, MpExecutionState state)
+    {
+        await using var session = await PeerSession.StartAsync();
+        const string diagnostic = "sdk-output-collection-item-type-omitted";
+        var execution = Execution(code);
+        execution.OutputRetrievals.Add(new Transport.OutputRetrievalDetails
+        {
+            FieldName = ItemRow,
+            State = Transport.OutputRetrievalState.Failed,
+            DiagnosticCode = diagnostic,
+        });
+        session.Peer.Reply = new PeerReply
+        {
+            Status = StatusCode.DataLoss,
+            Error = new Transport.OperationError
+            {
+                OperationId = "instrument_operations.construct_tcp_fixture",
+                Kind = Transport.OperationFailureKind.OutputRetrievalFailure,
+                DiagnosticCode = diagnostic,
+                ExecutionDisposition = Transport.ExecutionDisposition.Completed,
+                RecoveryGuidance = Transport.RecoveryGuidance.None,
+                ReplayGuidance = Transport.ReplayGuidance.DoNotReplay,
+                ReplaySafety = Transport.ReplaySafety.Unsafe,
+                MpExecution = execution,
+            },
+        };
+        var completions = new List<MpCompletion>();
+
+        var error = await Assert.ThrowsAsync<BriosaOperationException>(
+            () => session.Instruments.ConstructTcpFixtureAsync(Requested, onMpCompletion: completions.Add));
+
+        Assert.Empty(completions);
+        Assert.Single(session.Peer.Operations);
+        Assert.Equal(ExecutionDisposition.Completed, error.ExecutionDisposition);
+        Assert.Equal(ReplayGuidance.DoNotReplay, error.ReplayGuidance);
+        Assert.Equal(ReplaySafety.Unsafe, error.ReplaySafety);
+        var reported = Assert.IsType<MpExecutionDetails>(error.MpExecution);
+        Assert.Equal(state, reported.State);
+        Assert.Equal(code, reported.MpResultCode);
+        var row = Assert.Single(reported.OutputRetrievals);
+        Assert.Equal(ItemRow, row.FieldName);
+        Assert.Equal(OutputRetrievalState.Failed, row.State);
+        Assert.Equal(diagnostic, row.DiagnosticCode);
+    }
+
+    [Theory]
     [MemberData(nameof(Methods))]
     public async Task ATypedFailureKeepsItsOutcomeWithoutReplay(string method)
     {

@@ -55,16 +55,52 @@ selection and again at discovery. Keep Client 0.7.0 for that server.
 
 ## If the result is invalid
 
-`ConstructTcpFixtureAsync` accepts only a complete item reference. It throws
-`BriosaProtocolException` if the server returns an object reference, both
-kinds, neither, or an item without a collection, name or type. The same
-exception applies unless exactly one retrieval marks `resulting_tcp_fixture_item`
-retrieved without a diagnostic code.
+`ConstructTcpFixtureAsync` can fail after the MP command has run, so the
+job may already hold a new or replaced fixture. The client never repeats
+the call. Inspect the job without repeating construction, even after you
+upgrade or roll back the client or server.
 
-By then the command has completed and the fixture may exist. Your
-`onMpCompletion` observer has already received the completion. Inspect the
-job before doing anything else. The client never repeats the call, and
-you should not repeat it just to get the reference.
+### The server rejects the result
+
+The server rejects a result that it cannot return as a complete reference.
+This happens when SpatialAnalyzer returns the fixture without its type. It
+also happens when Client 0.7.0 calls the method on a server that declares
+4.1 and the result is a TCP fixture, which an object reference cannot name.
+
+The method throws `BriosaOperationException` and does not call
+`onMpCompletion`. In these cases the exception reports
+`ExecutionDisposition.Completed` and `ReplayGuidance.DoNotReplay`. Other
+failures can report other values. For example,
+`ExecutionDisposition.StartedOutcomeUnknown` means the client cannot tell
+whether the command finished. Check both properties before you act.
+
+```csharp
+try
+{
+    CollectionItemName fixture =
+        await briosa.InstrumentOperations.ConstructTcpFixtureAsync(requested);
+    // Pass the returned reference to the other methods.
+}
+catch (BriosaOperationException failure) when (
+    failure.ExecutionDisposition == ExecutionDisposition.Completed &&
+    failure.ReplayGuidance == ReplayGuidance.DoNotReplay)
+{
+    // Stop the workflow. Inspect the job before using the fixture.
+    throw;
+}
+```
+
+### The reply is malformed
+
+In a successful reply, `ConstructTcpFixtureAsync` accepts only a complete
+item reference. It throws `BriosaProtocolException` if the reply holds an
+object reference, both kinds, neither, or an item without a collection,
+name or type. The same exception applies unless exactly one retrieval
+marks `resulting_tcp_fixture_item` retrieved without a diagnostic code.
+
+A valid completion reaches `onMpCompletion` first, if you pass one. The
+server reported that the command ran, so the fixture may exist. Do not
+call the method again just to get the reference.
 
 ## What has been checked
 
