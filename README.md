@@ -34,14 +34,28 @@ Four TCP fixture methods change too, for 95 changed inputs in all.
 and `GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixAsync` take one. Use
 `ItemType.TcpFixture`. See
 [TCP fixture references](docs/tcp-fixture-item-migration.md) for the code change
-and for what to do if a result is invalid.
+and for what to do if a call fails after the command runs.
 
 A single object or item that a method returns must include a nonblank
 collection and name, a type defined for the target and consistent
-retrieval details. Otherwise the method throws `BriosaProtocolException`
-after `onMpCompletion` runs. The command has completed, and the client does
-not repeat it. See
+retrieval details. If a successful reply breaks this rule, the method
+throws `BriosaProtocolException`. A valid completion reaches
+`onMpCompletion` first, if you pass one. The server reported that the
+command ran, and the client does not repeat it. See
 [results and nullability](docs/design/v1-public-api-contract.md#results-and-nullability).
+
+The server can also reject a TCP fixture result after the MP command
+succeeds. This happens when SpatialAnalyzer returns the fixture without
+its type. It also happens when Client 0.7.0 calls
+`ConstructTcpFixtureAsync` on a server that declares 4.1 and the result is
+a TCP fixture, which an object reference cannot name. The method then
+throws `BriosaOperationException` and does not call `onMpCompletion`. The
+exception reports `ExecutionDisposition.Completed` and
+`ReplayGuidance.DoNotReplay`, so the command may already have changed the
+job. Inspect the job instead of calling the method again, even after you
+upgrade or roll back the client or server. Other failures can report
+other values, so check `ExecutionDisposition` and `ReplayGuidance` before
+you act.
 
 Client 0.8.0 checks the compatibility during installation selection and
 again at live discovery. It rejects a server that declares 4.0, such as
