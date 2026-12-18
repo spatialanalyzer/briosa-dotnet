@@ -49,7 +49,7 @@ The importer also copies the server-owned installation selection fixtures.
 Runtime compatibility is independent of the generation artifact build.
 `Test-Conformance.ps1 -LockPath <lock> -EvidencePath <new-report.json>` runs
 another exact, hash-verified server fixture and retains portable evidence.
-Client 0.7.0 rejects each published baseline before launch. Pass
+Client 0.8.0 rejects each published baseline before launch. Pass
 `-ExpectIncompatible` with `conformance.lock.json` (Server 0.9.2),
 `released-conformance.lock.json` (0.10.0) or
 `previous-conformance.lock.json` (0.13.1).

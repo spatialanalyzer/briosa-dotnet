@@ -4,15 +4,21 @@
 
 Independent exact-target clients for the [Briosa SpatialAnalyzer bridge](https://github.com/spatialanalyzer/briosa).
 
-| SpatialAnalyzer target | Product and development guide | Client for Server 0.13.1 | Client for Server 0.14.0 |
-| --- | --- | --- | --- |
-| 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.6.0 | 0.7.0 |
-| 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.6.0 | 0.7.0 |
+| SpatialAnalyzer target | Product and development guide | Server 0.13.1 | Server 0.14.0 with object inputs | Server 0.14.0 with typed item inputs |
+| --- | --- | --- | --- | --- |
+| 2024.1.0508.5 | [SA 2024](targets/2024.1.0508.5/README.md) | 0.6.0 | 0.7.0 | 0.8.0 |
+| 2026.1.0529.7 | [SA 2026](targets/2026.1.0529.7/README.md) | 0.6.0 | 0.7.0 | 0.8.0 |
 
-## Unreleased changes after Client 0.7.0
+Client 0.8.0 targets the corrected Server 0.14.0 build for the same exact
+SpatialAnalyzer release. It requires compatibility 4.1 or a later revision
+of 4. Client 0.7.0 accepts 4.0 or a later revision of 4. Its object
+parameters cannot express item-only types such as TCP Fixture.
 
-The source in this repository changes 90 methods and needs a newer server
-than the published 0.7.0 packages. Rebuild every caller.
+## Moving to Client 0.8.0
+
+Client 0.8.0 changes the signatures of 90 methods. Their names stay the
+same. Rebuild every application that calls these methods after updating
+its arguments and the type of the TCP fixture result.
 
 On 86 methods, 91 inputs that name a relationship, event, dimension, scale
 bar, chart, SA report, report template, watch window or calibration
@@ -22,16 +28,25 @@ defaults and all other inputs are unchanged. Choose the `ItemType` by name
 and never cast an `ObjectType`, because the numbers differ. See
 [Item references](docs/item-reference-migration.md) for every method and the code change.
 
-Four TCP fixture methods change too. `ConstructTcpFixtureAsync`
-takes and returns a `CollectionItemName`. `AddNominalPointToTcpFixtureAsync`,
-`CalculateTcpFixtureUncertaintiesAsync` and
-`GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixAsync` take one. Use
+Four TCP fixture methods change too, for 95 changed inputs in all.
+`ConstructTcpFixtureAsync` takes and returns a `CollectionItemName`.
+`AddNominalPointToTcpFixtureAsync`, `CalculateTcpFixtureUncertaintiesAsync`
+and `GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixAsync` take one. Use
 `ItemType.TcpFixture`. See
 [TCP fixture references](docs/tcp-fixture-item-migration.md) for the code change
 and for what to do if a result is invalid.
 
-This source requires compatibility 4.1 or a later revision of 4, so it
-rejects Server 0.14.0-dev.2. Portable tests cover every changed input. No
+A single object or item that a method returns must include a nonblank
+collection and name, a type defined for the target and consistent
+retrieval details. Otherwise the method throws `BriosaProtocolException`
+after `onMpCompletion` runs. The command has completed, and the client does
+not repeat it. See
+[results and nullability](docs/design/v1-public-api-contract.md#results-and-nullability).
+
+Client 0.8.0 checks the compatibility during installation selection and
+again at live discovery. It rejects a server that declares 4.0, such as
+Server 0.14.0-dev.2, and Server 0.13.1 and earlier. Keep Client 0.7.0 for
+a server that declares 4.0. Portable tests cover every changed input. No
 licensed check of these changes has run from this client on either target.
 
 ## Moving to Client 0.7.0
@@ -134,8 +149,8 @@ client upgrade. Each release's notes state which client versions work with it;
 see the
 [server version convention and compatibility table](https://github.com/spatialanalyzer/briosa/blob/main/docs/versioning.md).
 
-The published 0.7.0 packages pin `0.14.0-dev.2`. The source after 0.7.0 pins
-`0.14.0-dev.4`. Each package must reject Server 0.9.2,
+Client 0.7.0 pins `0.14.0-dev.2`. Client 0.8.0 pins `0.14.0-dev.4` and
+also rejects Server 0.14.0-dev.2. Each package must reject Server 0.9.2,
 0.10.0 and 0.13.1 before launch and pass the simulator checks on the
 matching development server. Client package versions are independent of the Briosa
 server version. See [Releasing](RELEASING.md) for registry publishing and

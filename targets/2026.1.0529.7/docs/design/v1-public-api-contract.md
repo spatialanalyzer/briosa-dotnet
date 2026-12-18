@@ -181,7 +181,7 @@ the field. Each calibration selector has its own presence.
 
 ### Results and nullability
 
-After Client 0.7.0, a single returned object or item must include
+Starting with Client 0.8.0, a single returned object or item must include
 a nonblank collection and name, a type defined for that target and
 consistent retrieval details. This includes `FocusedItem` in a successful
 trapping status read. A stored variable can contain an explicit `Any`.

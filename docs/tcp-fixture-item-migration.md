@@ -1,10 +1,10 @@
-# TCP fixture references after Client 0.7.0
+# TCP fixture references in Client 0.8.0
 
 A TCP fixture is an item, not an object. Client 0.7.0 and earlier use
-`CollectionObjectName` for it, which has no TCP fixture type. The next
-client release uses `CollectionItemName` with `ItemType.TcpFixture`. The
-change is the same for SpatialAnalyzer 2024.1.0508.5 and 2026.1.0529.7.
-Another 86 methods change in the same release. See
+`CollectionObjectName` for it, which has no TCP fixture type. Client 0.8.0
+uses `CollectionItemName` with `ItemType.TcpFixture`. The change is the
+same for SpatialAnalyzer 2024.1.0508.5 and 2026.1.0529.7. Another 86
+methods change in the same release. See
 [Item references](item-reference-migration.md).
 
 ## What changes
@@ -49,9 +49,9 @@ unset, the server uses `Any`. A value outside the enum throws
 
 ## Server requirement
 
-The client requires compatibility 4.1 or a later revision of 4. It rejects
-Server 0.14.0-dev.2, which declares 4.0, during installation selection and
-again at discovery. Keep Client 0.7.0 for that server.
+Client 0.8.0 requires compatibility 4.1 or a later revision of 4. It
+rejects Server 0.14.0-dev.2, which declares 4.0, during installation
+selection and again at discovery. Keep Client 0.7.0 for that server.
 
 ## If the result is invalid
 

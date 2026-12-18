@@ -1,13 +1,15 @@
-# Item references after Client 0.7.0
+# Item references in Client 0.8.0
 
 Relationships, events, dimensions, reports and similar entries are items in
 SpatialAnalyzer, not objects. Client 0.7.0 and earlier take a
 `CollectionObjectName` for 91 inputs that name one. `ObjectType` has no value
-for these types, so the reference could not say what it named. The next
-client release takes a `CollectionItemName` instead.
+for these types, so the reference could not say what it named. Client 0.8.0
+takes a `CollectionItemName` instead.
 
 The change covers 86 methods and is the same for SpatialAnalyzer
-2024.1.0508.5 and 2026.1.0529.7. Four TCP fixture methods change too. See
+2024.1.0508.5 and 2026.1.0529.7. Four TCP fixture methods change too, so
+Client 0.8.0 changes 95 inputs on 90 methods and the reference that
+`ConstructTcpFixtureAsync` returns. See
 [TCP fixture references](tcp-fixture-item-migration.md).
 
 ## What changes
@@ -59,7 +61,7 @@ await briosa.SetRelationshipWeightingAsync(
     },
     weight: 2.0);
 
-// Next client
+// Client 0.8.0
 await briosa.SetRelationshipWeightingAsync(
     new CollectionItemName
     {
@@ -128,8 +130,8 @@ The signature shows which type each method takes.
 
 ## Server requirement
 
-The client requires compatibility 4.1 or a later revision of 4. It sends only
-the item fields, which a 4.0 server cannot read, so it rejects Server
+Client 0.8.0 requires compatibility 4.1 or a later revision of 4. It sends
+only the item fields, which a 4.0 server cannot read, so it rejects Server
 0.14.0-dev.2 during installation selection and again at discovery. Keep
 Client 0.7.0 for that server.
 
