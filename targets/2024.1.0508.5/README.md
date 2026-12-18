@@ -8,7 +8,7 @@ generated gRPC types.
 The package does not include SpatialAnalyzer, the SA SDK, or a license. The
 current package targets SpatialAnalyzer `2024.1.0508.5` exactly and .NET 10 on
 Windows x64. Its full protocol identity is pinned in
-[`protocol.lock.json`](protocol.lock.json).
+[`protocol.lock.json`](https://github.com/spatialanalyzer/briosa-dotnet/blob/0474e2ba70ebc6a61749c8214d6ef573f8df0a79/targets/2024.1.0508.5/protocol.lock.json).
 
 ## Moving to Client 0.8.0
 
@@ -408,7 +408,7 @@ With Server 0.10.0, which publishes no allowance, the budget stays two minutes:
 if you raise that server's `Briosa:Worker:StartupTimeout`,
 `Briosa:Worker:ReadinessProbeTimeout`, or
 `Briosa:SpatialAnalyzer:ApplicationStartupTimeout`, raise the client budget too;
-the [public API contract](docs/design/v1-public-api-contract.md#startup-and-lifecycle-time-budgets)
+the [public API contract](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/targets/2024.1.0508.5/docs/design/v1-public-api-contract.md#startup-and-lifecycle-time-budgets)
 shows how to size it. Lifecycle methods add no deadline of their own. If the
 budget expires or you cancel while the server is starting or connecting the
 SDK, read the SDK state before retrying: the server finishes a step it has

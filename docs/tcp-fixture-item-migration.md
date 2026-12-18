@@ -53,11 +53,11 @@ Client 0.8.0 requires compatibility 4.1 or a later revision of 4. It
 rejects Server 0.14.0-dev.2, which declares 4.0, during installation
 selection and again at discovery. Keep Client 0.7.0 for that server.
 
-## If a call fails after the command runs
+## If the result is invalid
 
 `ConstructTcpFixtureAsync` can fail after the MP command has run, so the
 job may already hold a new or replaced fixture. The client never repeats
-the call. Inspect the job before you call the method again, even after you
+the call. Inspect the job without repeating construction, even after you
 upgrade or roll back the client or server.
 
 ### The server rejects the result
@@ -85,7 +85,8 @@ catch (BriosaOperationException failure) when (
     failure.ExecutionDisposition == ExecutionDisposition.Completed &&
     failure.ReplayGuidance == ReplayGuidance.DoNotReplay)
 {
-    // The command ran. Find the fixture in the job instead of calling again.
+    // Stop the workflow. Inspect the job before using the fixture.
+    throw;
 }
 ```
 

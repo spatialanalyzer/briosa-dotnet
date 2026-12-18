@@ -185,9 +185,17 @@ Starting with Client 0.8.0, a single returned object or item must include
 a nonblank collection and name, a type defined for that target and
 consistent retrieval details. This includes `FocusedItem` in a successful
 trapping status read. A stored variable can contain an explicit `Any`.
-A concrete reporting frame cannot. An invalid result raises
-`BriosaProtocolException` after `onMpCompletion` runs. The client does
-not retry. Request selectors and members of lists retain their own rules.
+A concrete reporting frame cannot. An invalid reference in an otherwise
+successful reply raises `BriosaProtocolException`. A valid completion
+reaches the optional `onMpCompletion` observer before result mapping.
+Request selectors and members of lists retain their own rules.
+
+A typed server failure raises `BriosaOperationException` without calling
+that observer. Check the exception's `ExecutionDisposition`, `MpExecution`
+and `ReplayGuidance`. For example, if the server cannot retrieve the type
+of a fixture after construction succeeds, the exception reports
+`ExecutionDisposition.Completed` and `ReplayGuidance.DoNotReplay`. Inspect
+the job without repeating construction. The client never retries the call.
 
 Top-level MP output cardinality maps to C# as follows:
 
