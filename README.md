@@ -27,8 +27,10 @@ appliance node now take a `CollectionItemName`. They include the
 `geometryRelationships` list of `LocateInstrumentBestFitNominalGeometryAsync`
 and the optional `saReportTemplate` of `MakeNewSaReportAsync`. The
 `itemsToReport` list of `DefineReportTemplateAsync` has the same name and
-still takes `CollectionObjectName` entries. Parameter names,
-defaults and all other inputs are unchanged. Choose the `ItemType` by name
+still takes `CollectionObjectName` entries. Its `reportTemplateName` also
+remains a `CollectionObjectName`. Check each method signature before
+changing a reference. Parameter names, defaults and all other inputs are
+unchanged. Choose the `ItemType` by name
 and never cast an `ObjectType`, because the numbers differ. See
 [Item references](docs/item-reference-migration.md) for every method and the code change.
 
