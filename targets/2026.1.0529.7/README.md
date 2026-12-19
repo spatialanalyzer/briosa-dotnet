@@ -849,10 +849,11 @@ worker response budget, received whole. The harness disables Control Center auto
 restores the prior setting afterward. These checks use a fake SDK, without a
 SpatialAnalyzer installation or license.
 
-The public relationship-reference inputs use `CollectionItemName`, including
-the item name and optional item type; they are not geometric object references.
-This corrects earlier pre-publication facade annotations that disagreed with the
-protocol. Existing callers of those methods must pass the item-name value.
+Check the type of each relationship argument in the
+[item migration guide](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/docs/item-reference-migration.md).
+In Client 0.8.0, `GetPipeRelationshipWeightsAsync` takes a `CollectionItemName`
+for `relationshipName`. The same argument in `SetPipeRelationshipWeightsAsync`
+still takes a `CollectionObjectName`.
 
 Broader licensed runtime coverage and protected runtime CI remain outstanding.
 Enterprise Artifactory integration is also unverified. This package remains v0.x;
