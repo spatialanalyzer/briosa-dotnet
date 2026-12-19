@@ -849,7 +849,7 @@ worker response budget, received whole. The harness disables Control Center auto
 restores the prior setting afterward. These checks use a fake SDK, without a
 SpatialAnalyzer installation or license.
 
-Check the type of each relationship argument in the
+For the relationship arguments that changed in 0.8.0, see the
 [item migration guide](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/docs/item-reference-migration.md).
 In Client 0.8.0, `GetPipeRelationshipWeightsAsync` takes a `CollectionItemName`
 for `relationshipName`. The same argument in `SetPipeRelationshipWeightsAsync`
