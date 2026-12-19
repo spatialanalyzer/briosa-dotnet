@@ -22,8 +22,12 @@ its arguments and the type of the TCP fixture result.
 
 On 86 methods, 91 inputs that name a relationship, event, dimension, scale
 bar, chart, SA report, report template, watch window or calibration
-appliance node now take a `CollectionItemName`. They include `itemsToReport`,
-`geometryRelationships` and the optional `saReportTemplate`. Parameter names,
+appliance node now take a `CollectionItemName`. They include the
+`itemsToReport` list of `AppendItemsToSaReportAsync`, the
+`geometryRelationships` list of `LocateInstrumentBestFitNominalGeometryAsync`
+and the optional `saReportTemplate` of `MakeNewSaReportAsync`. The
+`itemsToReport` list of `DefineReportTemplateAsync` has the same name and
+still takes `CollectionObjectName` entries. Parameter names,
 defaults and all other inputs are unchanged. Choose the `ItemType` by name
 and never cast an `ObjectType`, because the numbers differ. See
 [Item references](docs/item-reference-migration.md) for every method and the code change.
